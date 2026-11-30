@@ -9,4 +9,5 @@
 # /src/pages/que-creemos.astro          @ORGANIZACION/consistorio
 # /src/pages/quienes-somos.astro        @ORGANIZACION/consistorio
 # /src/pages/culto-y-sacramentos.astro  @ORGANIZACION/consistorio
+# /src/pages/ofrendas.astro             @ORGANIZACION/consistorio @ORGANIZACION/equipo-tecnico
 # /src/pages/privacidad.astro           @ORGANIZACION/consistorio @ORGANIZACION/equipo-tecnico

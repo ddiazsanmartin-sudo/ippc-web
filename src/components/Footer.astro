@@ -88,7 +88,9 @@ const year = new Date().getFullYear();
       <ul class="site-footer__list site-footer__nav" role="list">
         {footerNav.map((item) => (
           <li>
-            <a href={item.href}>{item.label}</a>
+            <a href={item.href} class={item.href === '/ofrendas' ? marca(inventado.ofrendas) : undefined}>
+              {item.label}
+            </a>
           </li>
         ))}
       </ul>

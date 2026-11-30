@@ -16,6 +16,7 @@ export const visitLink: NavItem = { href: '/visitanos', label: 'Visítanos' };
 export const footerNav: NavItem[] = [
   ...mainNav,
   { href: '/actividades', label: 'Actividades' },
+  { href: '/ofrendas', label: 'Ofrendas' },
   visitLink,
   { href: '/privacidad', label: 'Privacidad' },
 ];

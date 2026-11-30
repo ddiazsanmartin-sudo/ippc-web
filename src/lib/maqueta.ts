@@ -41,6 +41,8 @@ export const inventado = {
   horariosDescripcion: new Set([1]),
   /** Redes sociales: enlaces genéricos a completar. */
   redes: true,
+  /** Sección completa de ofrendas (textos y datos bancarios): propuesta de maqueta pendiente de aprobación. */
+  ofrendas: true,
 } as const;
 
 /** Clase CSS para marcar un elemento como inventado (o nada si la marca está desactivada). */

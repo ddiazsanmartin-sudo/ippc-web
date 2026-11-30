@@ -177,7 +177,7 @@ en la protección de `main`; los nombres de equipo son de ejemplo hasta crear la
 | --- | --- |
 | `src/content/` | Comunicaciones + equipo técnico |
 | `src/pages/que-creemos.astro`, `quienes-somos.astro`, `culto-y-sacramentos.astro` | Consistorio |
-| `src/pages/privacidad.astro` | Consistorio + equipo técnico |
+| `src/pages/ofrendas.astro`, `privacidad.astro` | Consistorio + equipo técnico |
 | `public/_headers`, `public/admin/`, `astro.config.mjs`, `wrangler.jsonc`, `.github/`, `src/lib/contact/` | Equipo técnico |
 
 Nota: los commits que hace el panel van directo a `main`; si se exige revisión también para `src/content/`, hay que
@@ -230,4 +230,5 @@ el plan pagado de Workers parte en USD 5/mes.
 | Logos | Los archivos «SVG» entregados contienen imágenes PNG incrustadas; conviene obtener los vectoriales originales |
 | Recursos | PDFs autorizados de la Confesión y los Catecismos de Westminster; validar lecturas recomendadas |
 | Política de privacidad | Revisión por el Consistorio y, idealmente, asesoría legal |
+| Ofrendas (datos bancarios) | Confirmar RUT, banco, tipo y número de cuenta institucional y correo de tesorería en `src/pages/ofrendas.astro` |
 | Equipo editorial | Quiénes tendrán acceso al panel y quién aprueba cambios doctrinales (`CODEOWNERS`) |

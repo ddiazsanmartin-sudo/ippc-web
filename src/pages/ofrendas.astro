@@ -1,0 +1,520 @@
+---
+import cultoBendicion from '@/assets/fotos/culto-bendicion.jpg';
+import Icon from '@/components/Icon.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionHead from '@/components/SectionHead.astro';
+import SubNav from '@/components/SubNav.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getSitio } from '@/lib/content';
+import { inventado, marca } from '@/lib/maqueta';
+
+const sitio = await getSitio();
+
+/**
+ * Datos bancarios institucionales de la iglesia.
+ *
+ * Se mantienen deliberadamente en código (fuera del panel /admin) y protegidos por CODEOWNERS
+ * para impedir modificaciones sin revisión del Consistorio y Tesorería.
+ * Reemplazar los marcadores por los datos reales y desactivar `inventado.ofrendas` en
+ * `src/lib/maqueta.ts` antes de pasar a producción.
+ */
+const cuenta = {
+  titular: sitio.nombre,
+  rut: 'XX.XXX.XXX-X',
+  banco: 'Banco por confirmar',
+  tipoCuenta: 'Cuenta Corriente',
+  numeroCuenta: '00-000-00000-00',
+  email: sitio.contacto.email,
+} as const;
+
+const camposTransferencia = [
+  { label: 'Titular', valor: cuenta.titular, copiable: false },
+  { label: 'RUT', valor: cuenta.rut, copiable: true },
+  { label: 'Banco', valor: cuenta.banco, copiable: false },
+  { label: 'Tipo de cuenta', valor: cuenta.tipoCuenta, copiable: false },
+  { label: 'Número de cuenta', valor: cuenta.numeroCuenta, copiable: true },
+  { label: 'Correo de tesorería', valor: cuenta.email, copiable: true },
+] as const;
+
+const resumenTransferencia = [
+  `Titular: ${cuenta.titular}`,
+  `RUT: ${cuenta.rut}`,
+  `Banco: ${cuenta.banco}`,
+  `Tipo de cuenta: ${cuenta.tipoCuenta}`,
+  `Número de cuenta: ${cuenta.numeroCuenta}`,
+  `Correo: ${cuenta.email}`,
+].join('\n');
+
+const transparencia = [
+  {
+    numero: '1',
+    titulo: 'Informe semanal',
+    texto: 'Cada semana, el boletín de la congregación informa el avance de las ofrendas recibidas.',
+  },
+  {
+    numero: '2',
+    titulo: 'Rendición de cuentas semestral',
+    texto: 'Dos veces al año se presenta a la congregación una rendición formal y detallada del uso de los recursos.',
+  },
+  {
+    numero: '3',
+    titulo: 'Información disponible',
+    texto:
+      'Toda la información financiera que se requiera está a disposición de los miembros oficiales de la iglesia. Basta con solicitarla al liderazgo o a Tesorería.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Ofrendas"
+  description="Dar como parte de la adoración: datos para transferir tus ofrendas a la Iglesia Presbiteriana Pacto de Cristo y cómo informamos el uso de los recursos."
+>
+  <PageHeader
+    eyebrow="Ofrendas"
+    title="Dar como parte de la adoración"
+    lead="Sostenemos la obra de la iglesia con las ofrendas voluntarias de quienes formamos parte de ella. Aquí encontrarás los datos para transferir y cómo informamos el uso de esos recursos."
+    image={cultoBendicion}
+    alt="La congregación reunida durante el culto dominical."
+    position="center"
+    titleInventado={inventado.ofrendas}
+    leadInventado={inventado.ofrendas}
+  />
+
+  <SubNav
+    items={[
+      { href: '#por-que', label: 'Por qué ofrendamos' },
+      { href: '#transferencia', label: 'Datos para transferir' },
+      { href: '#transparencia', label: 'Transparencia' },
+    ]}
+  />
+
+  <!-- Por qué ofrendamos -->
+  <section class:list={['section', marca(inventado.ofrendas)]} aria-labelledby="por-que">
+    <div class="container why">
+      <div class="why__body">
+        <SectionHead eyebrow="Por qué ofrendamos" title="Todo lo recibimos primero" id="por-que" />
+        <p class="lead">
+          Ofrendar no es pagar por un servicio ni cumplir una obligación. Es reconocer que todo lo que tenemos viene de la mano de Dios, y
+          devolver una parte con gratitud, alegría y libertad.
+        </p>
+        <p>
+          Con lo que se reúne se sostiene el ministerio de la iglesia local: el cuidado del templo, la enseñanza de la Palabra, el sustento
+          pastoral, el trabajo con niños y jóvenes, y la ayuda diaconal a familias que lo necesitan.
+        </p>
+      </div>
+
+      <aside class="scripture" aria-label="Cita bíblica sobre la generosidad">
+        <blockquote>
+          <p>«Pues todo es tuyo, y de lo recibido de tu mano te damos.»</p>
+          <footer>
+            <cite>1 Crónicas 29:14</cite>
+          </footer>
+        </blockquote>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Transferencia bancaria -->
+  <section class:list={['section', 'section--cream', marca(inventado.ofrendas)]} aria-labelledby="transferencia">
+    <div class="container">
+      <SectionHead eyebrow="Transferencia electrónica" title="Datos de la cuenta" id="transferencia" center>
+        <p class="lead">Puedes realizar tu ofrenda mediante transferencia directa a la cuenta institucional de la iglesia.</p>
+      </SectionHead>
+
+      <div class="bank-card" data-copy-root>
+        <dl class="bank-list">
+          {camposTransferencia.map((campo) => (
+            <div class="bank-list__row">
+              <dt>{campo.label}</dt>
+              <dd class="bank-list__value">
+                <span class="bank-list__text">{campo.valor}</span>
+                {campo.copiable && (
+                  <button
+                    type="button"
+                    class="copy-chip"
+                    data-copy-text={campo.valor}
+                    data-copy-label={campo.label}
+                    aria-label={`Copiar ${campo.label.toLowerCase()}`}
+                  >
+                    <Icon name="copy" size={16} class="copy-chip__icon-copy" />
+                    <Icon name="check" size={16} class="copy-chip__icon-done" />
+                    <span data-copy-btn-text>Copiar</span>
+                  </button>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="bank-card__actions">
+          <button type="button" class="btn" data-copy-text={resumenTransferencia} data-copy-label="Todos los datos de la cuenta">
+            <Icon name="copy" size={18} class="copy-chip__icon-copy" />
+            <Icon name="check" size={18} class="copy-chip__icon-done" />
+            <span data-copy-btn-text>Copiar todos los datos</span>
+          </button>
+          <p class="bank-card__status" role="status" aria-live="polite" data-copy-status></p>
+        </div>
+
+        <div class="bank-card__notes">
+          <p>
+            Después de transferir, envía el comprobante a <a href={`mailto:${cuenta.email}`}>{cuenta.email}</a>. Si tu ofrenda es para un
+            propósito específico (por ejemplo, diezmo, ofrenda general o ayuda diaconal), puedes indicarlo en el asunto o comentario de la
+            transferencia.
+          </p>
+          <p class="bank-card__safety">
+            <Icon name="shield" size={18} />
+            <span>
+              Verifica siempre que el titular y el RUT correspondan a <strong>{cuenta.titular}</strong>. La iglesia nunca solicita
+              transferencias a cuentas personales.
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparencia -->
+  <section class:list={['section', marca(inventado.ofrendas)]} aria-labelledby="transparencia">
+    <div class="container">
+      <SectionHead eyebrow="Transparencia" title="Cómo informamos el uso" id="transparencia" center>
+        <p class="lead">Administramos las ofrendas con responsabilidad y rendición de cuentas delante de Dios y de la congregación.</p>
+      </SectionHead>
+
+      <ol class="transparency" role="list">
+        {transparencia.map((item) => (
+          <li class="transparency__card">
+            <span class="transparency__num" aria-hidden="true">
+              {item.numero}
+            </span>
+            <h3>{item.titulo}</h3>
+            <p>{item.texto}</p>
+          </li>
+        ))}
+      </ol>
+
+      <aside class="visitor-note" aria-label="Nota para quienes visitan por primera vez">
+        <div class="visitor-note__icon">
+          <Icon name="heart" size={24} />
+        </div>
+        <div>
+          <h3>¿Nos visitas por primera vez?</h3>
+          <p>
+            "¿Es tu primera vez aquí? <strong>No te sientas obligado a ofrendar</strong>. La ofrenda es una expresión voluntaria de quienes
+            forman parte de nuestra familia en la fe. Hoy solo queremos que disfrutes el mensaje y nos conozcas sin ningún compromiso.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-copy-root]');
+  const statusEl = root?.querySelector<HTMLElement>('[data-copy-status]');
+
+  const copyText = async (text: string): Promise<boolean> => {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fallback abajo si el navegador restringe Clipboard API.
+      }
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.className = 'visually-hidden';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      // Mantiene ok = false si el navegador bloquea execCommand.
+    }
+    document.body.removeChild(ta);
+    return ok;
+  };
+
+  if (root) {
+    const timers = new WeakMap<HTMLButtonElement, number>();
+
+    root.addEventListener('click', async (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest<HTMLButtonElement>('button[data-copy-text]');
+      if (!btn) return;
+
+      const text = btn.dataset.copyText ?? '';
+      const label = btn.dataset.copyLabel ?? 'Datos';
+      const textSpan = btn.querySelector<HTMLElement>('[data-copy-btn-text]');
+      const originalLabel = textSpan?.dataset.original ?? textSpan?.textContent ?? '';
+      if (textSpan && !textSpan.dataset.original) {
+        textSpan.dataset.original = originalLabel;
+      }
+
+      const ok = await copyText(text);
+      if (ok) {
+        btn.setAttribute('data-copied', 'true');
+        if (textSpan) textSpan.textContent = 'Copiado';
+        if (statusEl) statusEl.textContent = `${label} copiado al portapapeles.`;
+
+        const prev = timers.get(btn);
+        if (prev) window.clearTimeout(prev);
+        const timer = window.setTimeout(() => {
+          btn.removeAttribute('data-copied');
+          if (textSpan && textSpan.dataset.original) {
+            textSpan.textContent = textSpan.dataset.original;
+          }
+        }, 2400);
+        timers.set(btn, timer);
+      } else if (statusEl) {
+        statusEl.textContent = 'No se pudo copiar automáticamente. Puedes seleccionar y copiar el texto directamente.';
+      }
+    });
+  }
+</script>
+
+<style>
+  /* ---------- Por qué ofrendamos ---------- */
+  .why {
+    display: grid;
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .why {
+      grid-template-columns: 1.35fr 0.9fr;
+    }
+  }
+  .why__body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .scripture {
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    border-radius: var(--radius-lg);
+    background: var(--cream-50);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold-500);
+  }
+  .scripture blockquote p {
+    font-family: var(--font-serif), Georgia, serif;
+    font-size: var(--step-2);
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--navy-900);
+    margin-bottom: 0.75rem;
+  }
+  .scripture cite {
+    font-style: normal;
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-700);
+  }
+
+  /* ---------- Tarjeta de datos bancarios ---------- */
+  .bank-card {
+    max-width: 720px;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .bank-list {
+    margin: 0;
+  }
+  .bank-list__row {
+    display: grid;
+    gap: 0.3rem 1rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+  }
+  .bank-list__row:first-child {
+    padding-top: 0;
+  }
+  @media (min-width: 600px) {
+    .bank-list__row {
+      grid-template-columns: 12rem 1fr;
+    }
+  }
+  .bank-list dt {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-500);
+  }
+  .bank-list__value {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+  }
+  .bank-list__text {
+    font-weight: 600;
+    color: var(--navy-900);
+    word-break: break-word;
+  }
+
+  /* Botón de copiado por campo */
+  .copy-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--cream-50);
+    color: var(--blue-700);
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease),
+      border-color 0.2s var(--ease),
+      color 0.2s var(--ease);
+  }
+  .copy-chip:hover {
+    background: var(--blue-50);
+    border-color: var(--blue-300);
+  }
+  .copy-chip[data-copied='true'],
+  .btn[data-copied='true'] {
+    background: var(--navy-900);
+    border-color: var(--navy-900);
+    color: var(--white);
+  }
+  :global(.copy-chip__icon-done) {
+    display: none;
+  }
+  [data-copied='true'] :global(.copy-chip__icon-copy) {
+    display: none;
+  }
+  [data-copied='true'] :global(.copy-chip__icon-done) {
+    display: block;
+  }
+
+  .bank-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .bank-card__status {
+    margin: 0;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--blue-700);
+    min-height: 1.4em;
+  }
+
+  .bank-card__notes {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.96rem;
+    color: var(--ink-700);
+  }
+  .bank-card__notes p:last-child {
+    margin-bottom: 0;
+  }
+  .bank-card__safety {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--blue-50);
+    color: var(--navy-900);
+    font-size: var(--step--1);
+  }
+  .bank-card__safety :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.12rem;
+    color: var(--blue-700);
+  }
+
+  /* ---------- Transparencia ---------- */
+  .transparency {
+    display: grid;
+    gap: 1.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  @media (min-width: 780px) {
+    .transparency {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .transparency__card {
+    padding: clamp(1.5rem, 2.5vw, 2rem);
+    background: var(--cream-50);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .transparency__num {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: var(--navy-900);
+    color: var(--gold-400);
+    font-family: var(--font-serif), Georgia, serif;
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+  .transparency__card h3 {
+    font-size: var(--step-1);
+    margin-bottom: 0.45rem;
+  }
+  .transparency__card p {
+    margin: 0;
+    font-size: 0.96rem;
+  }
+
+  /* ---------- Nota para visitantes ---------- */
+  .visitor-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 760px;
+    margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+    padding: clamp(1.25rem, 3vw, 1.85rem);
+    border-radius: var(--radius);
+    background: var(--blue-50);
+    border: 1px solid var(--blue-100);
+  }
+  .visitor-note__icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--blue-700);
+    box-shadow: var(--shadow-sm);
+  }
+  .visitor-note h3 {
+    font-size: var(--step-1);
+    margin-bottom: 0.35rem;
+  }
+  .visitor-note p {
+    margin: 0;
+  }
+</style>
