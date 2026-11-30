@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '@/components/Icon.astro';
+import SectionHead from '@/components/SectionHead.astro';
+import { formatDateYear } from '@/lib/dates';
+import { inventado, marca } from '@/lib/maqueta';
+import type { SocialPost } from '@/lib/social/schema';
+
+interface Props {
+  posts: SocialPost[];
+  profileUrl?: string | undefined;
+  isMock?: boolean;
+}
+
+const { posts, profileUrl, isMock = false } = Astro.props;
+const mockClass = marca(isMock && inventado.feedInstagram);
+---
+
+{posts.length > 0 && (
+  <section class="section section--cream" aria-labelledby="instagram-feed">
+    <div class="container">
+      <div class="split-head">
+        <SectionHead eyebrow="Instagram" title="Últimas publicaciones" id="instagram-feed" titleInventado={isMock}>
+          <p class="lead">Avisos recientes, momentos de comunión y vida de nuestra congregación.</p>
+        </SectionHead>
+        {profileUrl && (
+          <a class="btn btn--outline btn--sm" href={profileUrl} rel="noopener noreferrer" target="_blank">
+            <Icon name="instagram" size={18} /> Ver perfil en Instagram
+          </a>
+        )}
+      </div>
+
+      <ul class="social-feed" role="list">
+        {posts.map((post) => (
+          <li class:list={['social-card', mockClass]}>
+            <a
+              href={post.permalink}
+              rel="noopener noreferrer"
+              target="_blank"
+              class="social-card__link"
+              aria-label={`${post.alt} — Ver en Instagram`}
+            >
+              <div class="social-card__media">
+                {typeof post.image === 'string' ? (
+                  <Image
+                    src={post.image}
+                    alt={post.alt}
+                    width={post.width ?? 640}
+                    height={post.height ?? 640}
+                    loading="lazy"
+                    decoding="async"
+                    class="social-card__img"
+                  />
+                ) : (
+                  <Image
+                    src={post.image}
+                    alt={post.alt}
+                    width={640}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    class="social-card__img"
+                  />
+                )}
+                {post.mediaType === 'VIDEO' && (
+                  <span class="social-card__badge" aria-hidden="true">
+                    <Icon name="play" size={13} /> Video
+                  </span>
+                )}
+                {post.mediaType === 'CAROUSEL_ALBUM' && (
+                  <span class="social-card__badge" aria-hidden="true">
+                    <Icon name="layers" size={13} /> Galería
+                  </span>
+                )}
+              </div>
+              <div class="social-card__body">
+                <time class="social-card__date" datetime={post.timestamp.toISOString()}>
+                  {formatDateYear(post.timestamp)}
+                </time>
+                {post.excerpt && <p class="social-card__excerpt">{post.excerpt}</p>}
+                <span class="social-card__cta">
+                  Ver en Instagram <Icon name="external" size={15} />
+                </span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .social-feed {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 900px) {
+    .social-feed {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .social-feed {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1rem;
+      padding-bottom: 0.75rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .social-card {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+  }
+
+  .social-card {
+    display: flex;
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+  .social-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .social-card__link {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+  .social-card__link:focus-visible {
+    outline: 3px solid var(--gold-500);
+    outline-offset: -3px;
+  }
+
+  .social-card__media {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--cream-100);
+  }
+  .social-card__media :global(.social-card__img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s var(--ease);
+  }
+  .social-card:hover .social-card__media :global(.social-card__img) {
+    transform: scale(1.03);
+  }
+
+  .social-card__badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: rgb(14 21 48 / 0.82);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(4px);
+  }
+
+  .social-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.55rem;
+    padding: 1.25rem 1.35rem 1.35rem;
+  }
+  .social-card__date {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-500);
+  }
+  .social-card__excerpt {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--ink-700);
+  }
+  .social-card__cta {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--blue-700);
+  }
+  .social-card:hover .social-card__cta {
+    color: var(--navy-900);
+  }
+</style>

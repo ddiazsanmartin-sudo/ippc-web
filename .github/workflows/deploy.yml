@@ -51,6 +51,8 @@ jobs:
           SITE_URL: https://www.pactodecristo.cl
           # Clave PÚBLICA de Turnstile: se incrusta en el HTML durante el build.
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+          # URL opcional del feed JSON de Behold.so (se consulta solo en build time).
+          BEHOLD_FEED_URL: ${{ vars.BEHOLD_FEED_URL }}
           # Solo para validar el esquema en build; el Worker lee el valor real desde sus secretos.
           TURNSTILE_SECRET_KEY: build-placeholder
 

@@ -41,6 +41,8 @@ export const inventado = {
   horariosDescripcion: new Set([1]),
   /** Redes sociales: enlaces genéricos a completar. */
   redes: true,
+  /** Publicaciones de ejemplo del feed de Instagram (hasta conectar Behold.so). */
+  feedInstagram: true,
 } as const;
 
 /** Clase CSS para marcar un elemento como inventado (o nada si la marca está desactivada). */

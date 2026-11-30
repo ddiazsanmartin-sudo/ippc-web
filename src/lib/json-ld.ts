@@ -23,7 +23,9 @@ const DAY_CODES: Record<string, string> = {
 
 /** Datos estructurados schema.org/Church para buscadores (Google, mapas, asistentes de voz). */
 export function churchJsonLd(sitio: CollectionEntry<'sitio'>['data'], siteUrl: URL) {
-  const sameAs = Object.values(sitio.redes).filter((u): u is string => !!u && new URL(u).pathname.length > 1);
+  const sameAs = [sitio.redes.youtube, sitio.redes.instagram, sitio.redes.facebook].filter(
+    (u): u is string => typeof u === 'string' && u.length > 0 && new URL(u).pathname.length > 1,
+  );
   return {
     '@context': 'https://schema.org',
     '@type': 'Church',

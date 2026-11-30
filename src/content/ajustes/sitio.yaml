@@ -20,6 +20,7 @@ redes:
   youtube: https://www.youtube.com/
   instagram: https://www.instagram.com/
   facebook: https://www.facebook.com/
+  mostrar_feed_instagram: true
 horarios:
   - nombre: Culto Público
     dia: Domingo

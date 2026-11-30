@@ -1,15 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
+import { BEHOLD_FEED_URL } from 'astro:env/server';
 import biblia from '@/assets/fotos/biblia-abierta.jpg';
 import Icon, { type IconName } from '@/components/Icon.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import SermonPlayer from '@/components/SermonPlayer.astro';
+import SocialFeed from '@/components/SocialFeed.astro';
 import SubNav from '@/components/SubNav.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { inventado, marca } from '@/lib/maqueta';
+import { inventado, marca, MARCAR_INVENTADO } from '@/lib/maqueta';
 import { formatCalendarDate } from '@/lib/dates';
 import { getSitio } from '@/lib/content';
+import { fetchInstagramFeed } from '@/lib/social/behold';
+import { getMockInstagramPosts } from '@/lib/social/mock';
 
 const sitio = await getSitio();
 const sermones = (await getCollection('sermones')).sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
@@ -25,6 +29,11 @@ const redes = (
     ['facebook', 'Facebook', 'Noticias y actividades', sitio.redes.facebook],
   ] as [IconName, string, string, string | undefined][]
 ).filter(([, , , url]) => !!url);
+
+const mostrarFeed = sitio.redes.mostrar_feed_instagram;
+const feedResult = mostrarFeed ? await fetchInstagramFeed(BEHOLD_FEED_URL) : { status: 'unconfigured' as const, posts: [] };
+const usarMaquetaFeed = mostrarFeed && feedResult.status === 'unconfigured' && MARCAR_INVENTADO;
+const publicacionesInstagram = usarMaquetaFeed ? getMockInstagramPosts(sitio.redes.instagram) : feedResult.posts;
 ---
 
 <BaseLayout
@@ -147,6 +156,8 @@ const redes = (
       </div>
     </section>
   )}
+
+  <SocialFeed posts={publicacionesInstagram} profileUrl={sitio.redes.instagram} isMock={usarMaquetaFeed} />
 </BaseLayout>
 
 <style>

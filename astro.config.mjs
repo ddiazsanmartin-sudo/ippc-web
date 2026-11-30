@@ -38,6 +38,12 @@ export default defineConfig({
   image: {
     layout: 'constrained',
     responsiveStyles: true,
+    // Permite descargar y re-codificar a AVIF/WebP en build time las imágenes del feed JSON de Behold.so
+    // (`imageService: 'compile'`). El navegador del visitante solo carga assets propios (`img-src 'self' data:`).
+    remotePatterns: [
+      { protocol: 'https', hostname: 'behold.pictures' },
+      { protocol: 'https', hostname: '**.behold.pictures' },
+    ],
   },
   fonts: [
     {
@@ -68,6 +74,8 @@ export default defineConfig({
       CONTACT_TO_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
       CONTACT_FROM_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
       RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // URL del JSON Feed de Behold.so (https://feeds.behold.so/<ID>). Opcional: se consulta solo en build time.
+      BEHOLD_FEED_URL: envField.string({ context: 'server', access: 'public', optional: true }),
     },
     validateSecrets: true,
   },

@@ -144,6 +144,10 @@ Todas las respuestas llevan `Cache-Control: no-store`, `X-Content-Type-Options: 
 - **YouTube:** patrón *facade*: la portada es una imagen local; hasta el clic no hay ninguna petición a Google. Al hacer
   clic se inserta (vía DOM, sin `innerHTML`) un iframe de `youtube-nocookie.com` con `sandbox` y el ID revalidado.
 - **Mapa:** iframe de OpenStreetMap con `sandbox="allow-scripts allow-same-origin"` y carga diferida.
+- **Instagram (Behold.so):** el JSON Feed (`BEHOLD_FEED_URL`) se consulta **solo en build time** (`src/lib/social/behold.ts`),
+  validando que el origen sea `https://feeds.behold.so/`, los enlaces permanentes apunten a `https://instagram.com` /
+  `https://www.instagram.com` y las imágenes provengan de `behold.pictures` (Astro las descarga y re-codifica a AVIF/WebP
+  locales sin metadatos EXIF). El navegador del visitante no realiza peticiones a Meta ni a Behold y la CSP permanece intacta.
 - **Enlaces externos:** `rel="noopener noreferrer"`.
 
 ### 3.6 Imágenes

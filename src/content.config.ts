@@ -54,6 +54,7 @@ const sitio = defineCollection({
       youtube: optionalHttpsUrl,
       instagram: optionalHttpsUrl,
       facebook: optionalHttpsUrl,
+      mostrar_feed_instagram: z.boolean().default(true),
     }),
     horarios: z
       .array(

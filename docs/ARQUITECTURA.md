@@ -122,6 +122,18 @@ Lectura del diagrama:
 - Sin cookies de seguimiento. YouTube se carga solo tras el clic (`youtube-nocookie.com`); la portada del video es una
   imagen local. Mapa de OpenStreetMap. Fuentes autoalojadas (sin Google Fonts).
 
+### ADR-06 · Feed de Instagram en build time (Behold.so)
+
+- **Decisión:** consumir el JSON Feed gratuito de Behold.so (`BEHOLD_FEED_URL`) **exclusivamente durante el build de
+  Astro** (`src/lib/social/`) y mostrar hasta 6 publicaciones en `/recursos`, debajo de «Redes sociales».
+- **Motivos:** mantiene el costo en \$0/mes (~30–60 vistas/mes por build frente al límite gratuito de 1.200), evita
+  scripts/cookies de Meta o terceros en el navegador, preserva la CSP estricta (`img-src 'self' data:` porque Astro
+  descarga y re-codifica las imágenes a AVIF/WebP en build time) y delega en Behold la renovación de tokens de la
+  Instagram Graph API.
+- **Resiliencia y control editorial:** cualquier fallo de red o esquema se captura sin bloquear el despliegue (se omite
+  el bloque limpiamente). Desde `/admin` (`sitio.redes.mostrar_feed_instagram`), el community manager puede ocultar la
+  galería en ~2 minutos sin tocar código.
+
 ## 5. Flujo editorial
 
 ```mermaid

@@ -35,6 +35,10 @@ Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **ho
 - La hora se escribe en formato 24 horas: `11:00`, `20:30`.
 - El **primer horario** de la lista es el culto principal: aparece destacado en la portada.
 - Las redes sociales deben empezar con `https://`.
+- **Galería de Instagram en Recursos:** el interruptor **«Mostrar últimas publicaciones de Instagram»** permite activar u
+  ocultar la galería en ~2 minutos sin tocar código. Recuerda que todo lo publicado en el Instagram oficial aparecerá en
+  el sitio en la siguiente actualización diaria: verifica siempre la autorización de imagen (especialmente en fotos con
+  niños o niñas).
 - Latitud y longitud son para el mapa: en Google Maps, haz clic derecho sobre el templo y copia los números.
 
 ### 2.3 Actividades

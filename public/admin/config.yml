@@ -172,6 +172,13 @@ singletons:
               pattern: ['^(https://.+)?$', 'Debe empezar con https://'],
             }
           - { name: facebook, label: Facebook, widget: string, required: false, pattern: ['^(https://.+)?$', 'Debe empezar con https://'] }
+          - {
+              name: mostrar_feed_instagram,
+              label: Mostrar últimas publicaciones de Instagram,
+              widget: boolean,
+              default: true,
+              hint: 'Desmárcalo para ocultar temporalmente la galería de Instagram en la página de Recursos',
+            }
       - name: horarios
         label: Horarios de culto
         widget: list
