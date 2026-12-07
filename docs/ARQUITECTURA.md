@@ -224,10 +224,11 @@ el plan pagado de Workers parte en USD 5/mes.
 | --- | --- |
 | Dominio | Nombre definitivo (la maqueta usa `pactodecristo.cl` como marcador; *por definir*) |
 | GitHub | Crear la organización de la iglesia y traspasarle este repositorio (hoy público en `ddiazsanmartin-sudo/ippc-web`) |
-| Correo | Se publica `ip.pactodecristo@gmail.com`. Cuando exista el dominio, evaluar una casilla `@pactodecristo.cl` reenviada a ese Gmail |
+| Correo | Se publica `consistorio.ippc@gmail.com` (pedido del Consistorio, dic. 2026), que también recibe el formulario de contacto. Cuando exista el dominio, evaluar una casilla `@pactodecristo.cl` reenviada a ese Gmail. El contacto de seguridad (`security.txt`) sigue siendo `ip.pactodecristo@gmail.com` |
 | Redes sociales | URLs reales de YouTube, Instagram y Facebook (*por definir*) |
 | Teléfono | ¿Se publica un teléfono de contacto? |
 | Logos | Los archivos «SVG» entregados contienen imágenes PNG incrustadas; conviene obtener los vectoriales originales |
+| Oficiales | Falta la foto de Mauricio Jaque (hoy se muestran sus iniciales). Basta guardarla como `src/assets/oficiales/mauricio-jaque.jpg` (cuadrada, busto) |
 | Recursos | PDFs autorizados de la Confesión y los Catecismos de Westminster; validar lecturas recomendadas |
 | Política de privacidad | Revisión por el Consistorio y, idealmente, asesoría legal |
 | Equipo editorial | Quiénes tendrán acceso al panel y quién aprueba cambios doctrinales (`CODEOWNERS`) |

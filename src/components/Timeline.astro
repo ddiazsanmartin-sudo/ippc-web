@@ -8,16 +8,19 @@ interface Props {
   items: Item[];
   /** Variante sobre fondo oscuro. */
   dark?: boolean;
+  /** Nivel de los títulos: h4 cuando la línea de tiempo va dentro de una subsección con h3. */
+  as?: 'h3' | 'h4';
 }
-const { items, dark = false } = Astro.props;
+const { items, dark = false, as: Title = 'h3' } = Astro.props;
 ---
 
 <ol class:list={['timeline', { 'timeline--dark': dark }]} role="list">
   {items.map((item) => (
     <li class="timeline__item">
-      <span class="timeline__mark">{item.marca}</span>
+      {/* Rangos como "1940-1982" no caben a tamaño completo en la columna de marcas. */}
+      <span class:list={['timeline__mark', { 'timeline__mark--long': item.marca.length > 6 }]}>{item.marca}</span>
       <div class="timeline__body">
-        <h3 class="timeline__title">{item.titulo}</h3>
+        <Title class="timeline__title">{item.titulo}</Title>
         <p>{item.texto}</p>
       </div>
     </li>
@@ -76,6 +79,10 @@ const { items, dark = false } = Astro.props;
     line-height: 1.3;
     color: var(--gold-700);
     text-align: right;
+  }
+  .timeline__mark--long {
+    font-size: 1.1rem;
+    padding-top: 0.2rem;
   }
   .timeline--dark .timeline__mark {
     color: var(--gold-400);

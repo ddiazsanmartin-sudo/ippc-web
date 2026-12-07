@@ -136,6 +136,7 @@ const elementos: { icon: IconName; titulo: string; texto: string; destacado?: bo
               Confesamos que, por la fe y la obra del Espíritu Santo, tenemos verdadera comunión con Cristo al participar de ella. Es un
               medio de gracia mediante el cual el Señor alimenta y fortalece la fe de su pueblo.
             </p>
+            <p class="sacrament__note">No practicamos la paidocomunión.</p>
           </div>
         </article>
       </div>
@@ -281,6 +282,14 @@ const elementos: { icon: IconName; titulo: string; texto: string; destacado?: bo
   }
   .sacrament h3 {
     font-size: var(--step-3);
+  }
+  .sacrament__note {
+    margin: 1.25rem 0 0;
+    padding-left: 1rem;
+    border-left: 3px solid var(--gold-500);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy-900);
   }
   @media (max-width: 520px) {
     .sacrament {

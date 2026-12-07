@@ -63,7 +63,7 @@ const gracia = [
 ];
 
 const confesiones = [
-  { nombre: 'Confesión de Fe de Westminster', texto: 'Fiel resumen sistemático de la doctrina bíblica.' },
+  { nombre: 'Confesión de Fe de Westminster (1788)', texto: 'Fiel resumen sistemático de la doctrina bíblica.' },
   { nombre: 'Catecismo Mayor de Westminster', texto: 'Exposición amplia de la fe para la enseñanza pública.', inv: true },
   { nombre: 'Catecismo Menor de Westminster', texto: 'Instrucción esencial para niños y nuevos creyentes.', inv: true },
   { nombre: 'Otros catecismos y confesiones', texto: 'Documentos históricos de la fe reformada.', inv: true },
@@ -225,13 +225,21 @@ const confesiones = [
           </div>
         </div>
       </div>
-      <Image
-        src={crismon}
-        alt="Crismón: las letras griegas Ji y Ro, con Alfa y Omega."
-        width={320}
-        height={410}
-        class="illustration split__img split__img--small"
-      />
+      <figure class="catholic">
+        <Image
+          src={crismon}
+          alt="Crismón: las letras griegas Ji y Ro, con Alfa y Omega."
+          width={320}
+          height={410}
+          class="illustration catholic__img"
+        />
+        <figcaption>
+          El término griego <em>catholicós</em> (<span lang="el">καθολικός</span>) significa “en su totalidad”, “según el todo” o “en
+          general”, de allí el significado “universal”. La palabra <em>católica</em> hace referencia a la iglesia de todos los tiempos y en
+          todos los lugares que han abrazado el único y verdadero evangelio. Los atributos de la Iglesia son: una, santa, católica y
+          apostólica.
+        </figcaption>
+      </figure>
     </div>
   </section>
 </BaseLayout>
@@ -406,6 +414,26 @@ const confesiones = [
   .note {
     padding-left: 1rem;
     border-left: 3px solid var(--gold-500);
+  }
+
+  .catholic {
+    margin: 0;
+    max-width: 24rem;
+    justify-self: center;
+  }
+  .catholic :global(.catholic__img) {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    margin-inline: auto;
+  }
+  .catholic figcaption {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--gold-400);
+    font-size: 0.92rem;
+    color: var(--ink-500);
   }
 
   .creeds {
