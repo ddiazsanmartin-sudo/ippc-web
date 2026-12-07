@@ -76,7 +76,7 @@ Lectura del diagrama:
 
 ### ADR-01 · Generador estático: Astro 7
 
-- **Decisión:** Astro 7.4.2 con salida estática y una ruta *on-demand*.
+- **Decisión:** Astro 7 con salida estática y una ruta *on-demand*.
 - **Motivos:** cero JavaScript por defecto (solo 4 scripts propios y pequeños: menú móvil, reproductor de sermones, formulario y ocultar actividades pasadas; más Turnstile en «Visítanos»), CSP estable por hashes
   (`security.csp`), optimización de imágenes en build, API de fuentes autoalojadas, colecciones de contenido con Zod.
   Adaptador oficial para Cloudflare.

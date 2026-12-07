@@ -155,8 +155,11 @@ Astro las re-codifica a AVIF/WebP, lo que también descarta metadatos de imágen
 
 - npm 11 con `allowScripts`: solo `workerd` y `esbuild` pueden ejecutar scripts de instalación (`package.json`).
 - Versiones exactas (`.npmrc`: `save-exact=true`, `engine-strict=true`), `package-lock.json` versionado, `npm ci` en CI.
-- `overrides` de `undici` a 7.30.1 dentro de `miniflare` por GHSA-4qv8-2p9j-2685 (afecta solo al simulador local de
-  desarrollo, no al runtime de producción). Resultado: `npm audit` → **0 vulnerabilidades**.
+- `overrides`: `undici` 7.30.5 dentro de `miniflare` por GHSA-4qv8-2p9j-2685 (afecta solo al simulador local de
+  desarrollo, no al runtime de producción) y `minimatch` 11.0.11 por GHSA-hqmv-qgp3-jx75 y avisos relacionados (lo
+  usan ESLint y `typescript-eslint`, solo en desarrollo). Resultado: `npm audit` → **0 vulnerabilidades** (7-dic-2026).
+- `wrangler` se fija en la misma versión que trae `@astrojs/cloudflare` (vía `@cloudflare/vite-plugin`) para que
+  haya un solo `workerd` instalado y un solo script de instalación que aprobar en `allowScripts`.
 - CI (`.github/workflows/ci.yml`) ejecuta `npm audit --audit-level=high` en cada PR y push a `main`; los workflows
   corren con `permissions: contents: read`.
 - Dependabot (`.github/dependabot.yml`): actualizaciones semanales de npm (agrupadas: Astro / herramientas) y de
