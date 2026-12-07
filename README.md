@@ -25,8 +25,8 @@ con panel de administración para el community manager.
 | Pieza | Versión | Rol |
 | --- | --- | --- |
 | Node.js | 24 LTS («Krypton», ver `.nvmrc`) | Runtime de build (Astro 7 exige ≥ 22.23.4) |
-| Astro | 7.4.2 | Generador de sitio estático, CSP por hashes, optimización de imágenes, API de fuentes |
-| @astrojs/cloudflare | 14.4.2 | Adaptador: estáticos + Worker para `/api/contacto` |
+| Astro | 7.4.14 | Generador de sitio estático, CSP por hashes, optimización de imágenes, API de fuentes |
+| @astrojs/cloudflare | 14.4.10 | Adaptador: estáticos + Worker para `/api/contacto` |
 | Wrangler / workerd | 4.x | Vista previa local en el mismo runtime de producción, despliegue |
 | Sveltia CMS | 0.252.0 | Panel de administración Git-based (compatible con la configuración de Decap CMS) |
 | TypeScript | 6.0.3 | `astro/tsconfigs/strictest` (TS 7 aún no es compatible con `astro check` ni `typescript-eslint`) |
