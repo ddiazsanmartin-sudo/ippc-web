@@ -1,9 +1,11 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import coro from '@/assets/fotos/coro.jpg';
 import fachada from '@/assets/fotos/templo-fachada.jpg';
 import cruzCelta from '@/assets/ilustraciones/cruz-celta.png';
-import estandarte from '@/assets/marca/estandarte.png';
+import logoIpach from '@/assets/marca/logo-ipach.png';
+import logoVertical from '@/assets/marca/logo-vertical.png';
 import Icon from '@/components/Icon.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import SectionHead from '@/components/SectionHead.astro';
@@ -30,12 +32,42 @@ const mision = [
   },
 ] as const;
 
+const { nombre: denominacion, sigla } = sitio.denominacion;
+
+// Historia entregada por el Consistorio ("cambios pagina web ippc.pdf", dic. 2026).
 const historia = [
   {
-    marca: '2009',
-    titulo: 'Plantación en Maipú',
+    marca: '1940-1982',
+    titulo: 'Raíces misioneras',
     texto:
-      'La congregación nace como una plantación bajo el nombre de «Iglesia Reformada de Maipú», y ese mismo año se constituye como Iglesia Particular con su primer Consistorio.',
+      'La obra presbiteriana en Chile recibe el impulso de la misión World Presbyterian Mission (WPM), cuyos misioneros apoyaron el surgimiento y desarrollo de la Iglesia Presbiteriana Nacional (IPNA). En 1982, esta misión fue integrada a Mission to the World (MTW).',
+  },
+  {
+    marca: '1980',
+    titulo: 'Nueva visión',
+    texto:
+      'A mediados de los años 1980, la MAM reformuló su enfoque en Chile, formando un equipo con familias misioneras que se retiraron de la IPNA, junto a nuevos enviados. Su misión fue plantar iglesias en sectores acomodados y no alcanzados por el evangelio.',
+  },
+  {
+    marca: '2000',
+    titulo: 'Presbiterio provisional',
+    texto:
+      'Los pastores y presbíteros de los equipos plantadores crearon un presbiterio provisional bajo la cobertura de la Iglesia Presbiteriana en América (PCA), con la meta de establecer una denominación chilena y plantar iglesias.',
+  },
+  {
+    marca: '2008',
+    titulo: 'Plantación en Maipú',
+    texto: 'En agosto, el Presbiterio provisional comienza una obra de plantación en Maipú bajo el nombre de “Iglesia Reformada de Maipú”.',
+  },
+  {
+    marca: '2009',
+    titulo: 'Primer Consistorio',
+    texto: 'La congregación de Maipú se constituye como Iglesia Particular con su primer Consistorio.',
+  },
+  {
+    marca: '2011',
+    titulo: 'Presbiterio Nacional',
+    texto: `En abril de 2011, el Presbiterio provisional se constituyó formalmente como ${denominacion} (${sigla}), con cinco iglesias particularizadas y tres congregaciones adicionales.`,
   },
   { marca: '2012', titulo: 'Renovación', texto: 'Renovamos nuestro consistorio y vivimos el traslado del pastor plantador.' },
   {
@@ -45,7 +77,8 @@ const historia = [
       'Tras la desintegración del consistorio, la congregación pasa a ser Iglesia Misión a cargo de su Pastor Titular. Comienza un profundo proceso de refundación y revitalización teológica, litúrgica y ministerial.',
   },
   {
-    marca: '—',
+    // Año confirmado por el pastor en la reunión del 17-nov-2026.
+    marca: '2017',
     titulo: 'Nuevos oficiales',
     texto:
       'La revitalización avanza hacia la elección y ratificación de presbíteros, y luego de diáconos y asistentes diaconales: la congregación vuelve a constituirse como Iglesia Particular.',
@@ -56,6 +89,38 @@ const historia = [
     texto:
       'El 15 de marzo, en asamblea congregacional, los miembros votan adoptar el nombre que llevamos hoy: Iglesia Presbiteriana «Pacto de Cristo».',
   },
+  {
+    marca: '2020 →',
+    titulo: 'Vida de iglesia',
+    texto:
+      'Nuestra congregación continúa creciendo en membresía y fortaleciendo su vida eclesiástica mediante la incorporación de nuevos oficiales, entre ellos presbíteros gobernantes y diáconos.',
+  },
+];
+
+// Obra misionera de la IPPC: dos proyectos, cada uno con su propia línea de tiempo.
+const obraMisionera = [
+  [
+    {
+      marca: '2020-2022',
+      titulo: 'Plantación en Chiloé',
+      texto:
+        'Un grupo de hermanos de Chiloé, provenientes de la IEP, experimenta un despertar a las doctrinas de la gracia. En su búsqueda de enseñanza bíblica, llegan por providencia de Dios a los estudios online de nuestra congregación. Ante el crecimiento del grupo y su necesidad de acompañamiento pastoral, el Honorable Consistorio realiza una primera visita presencial y comienza a impulsar el proyecto de plantación en el archipiélago.',
+    },
+    {
+      marca: '2023-2025',
+      titulo: 'Iglesia Misión',
+      texto:
+        'En su responsabilidad como Iglesia Madre, la IPPC brinda apoyo económico y pastoral a la obra en Chiloé, enviando a un presbítero como suplente de púlpito. En 2025, este es instalado como pastor principal de la Iglesia Misión, que adopta el nombre de “Iglesia Presbiteriana de Chiloé”.',
+    },
+  ],
+  [
+    {
+      marca: '2025-2026',
+      titulo: 'Plantación en Los Andes',
+      texto:
+        'En 2025, un grupo de hermanos de la ciudad de Los Andes solicita al Consistorio acompañamiento espiritual y manifiesta su deseo de establecer una comunidad presbiteriana en la ciudad. En 2026, se formaliza el proyecto de plantación, mediante un equipo de hermanos de la IPPC que visita la ciudad y dirige cultos y estudios bíblicos, con miras a consolidar una nueva iglesia particular.',
+    },
+  ],
 ];
 
 const raices = [
@@ -79,9 +144,15 @@ const raices = [
   },
   {
     marca: 'América',
-    titulo: 'Hasta nosotros',
+    titulo: 'Nuevo continente',
     texto:
-      'Presbiterianos escoceses e irlandeses emigran a América, donde el presbiterianismo se convierte en una de las tradiciones más influyentes del continente.',
+      'El presbiterianismo se establece en América del Norte con la organización de sus primeros presbiterios en 1706. En 1789 se constituye formalmente la Iglesia Presbiteriana en Estados Unidos (PCUSA). Tras divisiones institucionales durante el siglo XIX, las ramas del norte y del sur siguen caminos separados. En 1973, un sector conservador de la Iglesia Presbiteriana del Sur (PCUS) funda la Iglesia Presbiteriana en América (PCA), buscando preservar la fidelidad a las Escrituras y la herencia confesional reformada.',
+  },
+  {
+    marca: 'Chile',
+    titulo: 'La expansión de la tradición presbiteriana',
+    texto:
+      'La herencia reformada y presbiteriana llega a Chile mediante el trabajo misionero estadounidense. Posteriormente, la PCA, a través de su obra misionera Mission to the World (MTW), impulsa el establecimiento y fortalecimiento de iglesias presbiterianas en el país, contribuyendo al desarrollo de una nueva obra reformada en Chile.',
   },
 ];
 
@@ -91,15 +162,53 @@ const tribunales = [
   { nombre: 'Sínodo', texto: 'La reunión de presbiterios.', inv: true },
   { nombre: 'Asamblea General', texto: 'El cuerpo mayor que reúne a toda la denominación.' },
 ];
+
+// Oficiales: la foto se busca por slug en src/assets/oficiales/<slug>.jpg; si falta, se muestran las iniciales.
+const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/oficiales/*.jpg', { eager: true });
+const fotoDe = (slug: string) => fotos[`../assets/oficiales/${slug}.jpg`]?.default;
+const iniciales = (nombre: string) =>
+  nombre
+    .replace(/^Rev\.\s*/, '')
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p.charAt(0))
+    .join('');
+
+interface Oficial {
+  slug: string;
+  nombre: string;
+  cargo: string;
+  funcion?: string;
+}
+const grupos: { titulo: string; oficiales: Oficial[] }[] = [
+  {
+    titulo: 'Presbíteros',
+    oficiales: [
+      { slug: 'nestor-rubilar', nombre: 'Rev. Néstor Rubilar', cargo: 'Presbítero docente' },
+      { slug: 'elias-jeraldo', nombre: 'Elías Jeraldo', cargo: 'Presbítero gobernante' },
+      { slug: 'dario-diaz', nombre: 'Darío Díaz', cargo: 'Presbítero gobernante' },
+      { slug: 'percy-perez', nombre: 'Percy Pérez', cargo: 'Presbítero gobernante' },
+    ],
+  },
+  {
+    titulo: 'Diáconos',
+    oficiales: [
+      { slug: 'claudio-albornoz', nombre: 'Claudio Albornoz', cargo: 'Diácono', funcion: 'Presidente de la Junta Diaconal' },
+      { slug: 'efrain-carroza', nombre: 'Efraín Carroza', cargo: 'Diácono' },
+      { slug: 'gabriel-diaz', nombre: 'Gabriel Díaz', cargo: 'Diácono', funcion: 'Tesorero' },
+      { slug: 'mauricio-jaque', nombre: 'Mauricio Jaque', cargo: 'Diácono' },
+    ],
+  },
+];
 ---
 
 <BaseLayout
   title="Quiénes somos"
-  description="Identidad, misión, visión e historia de la Iglesia Presbiteriana Pacto de Cristo en Maipú: una iglesia joven dentro de una tradición muy antigua."
+  description="Identidad, misión, visión, historia y oficiales de la Iglesia Presbiteriana Pacto de Cristo en Maipú, Santiago de Chile."
 >
   <PageHeader
     eyebrow="Quiénes somos"
-    title="Una iglesia joven en una tradición muy antigua"
+    title="Una Iglesia Presbiteriana"
     lead="Reformados, confesionales y presbiterianos: herederos de la fe que la Iglesia ha confesado desde los apóstoles hasta hoy."
     image={coro}
     alt="Hermanos de la congregación cantando junto a la mesa de la comunión."
@@ -110,8 +219,10 @@ const tribunales = [
       { href: '#identidad', label: 'Identidad' },
       { href: '#mision', label: 'Misión y visión' },
       { href: '#historia', label: 'Historia' },
+      { href: '#obra-misionera', label: 'Obra misionera' },
       { href: '#raices', label: 'Raíces' },
       { href: '#gobierno', label: 'Gobierno' },
+      { href: '#oficiales', label: 'Oficiales' },
     ]}
   />
 
@@ -142,16 +253,15 @@ const tribunales = [
           reformada en el mundo entero.
         </p>
       </div>
-      <figure class="banner-figure">
+      <div class="logos">
         <Image
-          src={estandarte}
-          alt="Estandarte azul con la inscripción «Por el Pacto y la Corona de Cristo»."
-          width={420}
-          height={494}
-          class="illustration"
+          src={logoVertical}
+          alt="Logo de la Iglesia Presbiteriana Pacto de Cristo: el Cordero con la cruz y la aureola, rodeado por una corona de espinas."
+          width={300}
+          class="illustration logos__ippc"
         />
-        <figcaption>«Por el Pacto y la Corona de Cristo» — el lema de los presbiterianos escoceses (covenanters).</figcaption>
-      </figure>
+        <Image src={logoIpach} alt={`Logo de la ${denominacion}.`} width={360} class="illustration logos__ipach" />
+      </div>
     </div>
   </section>
 
@@ -202,6 +312,13 @@ const tribunales = [
           fidelidad, y comprometidos a seguir siendo una iglesia <strong>bíblica, confesional, evangélica y misionera</strong>, basada y
           empoderada por la presencia del Espíritu Santo.
         </p>
+
+        <div class="mission-work">
+          <SectionHead as="h3" title="Obra misionera" id="obra-misionera" />
+          {obraMisionera.map((proyecto) => (
+            <Timeline items={proyecto} as="h4" />
+          ))}
+        </div>
       </div>
       <aside class="sticky-media">
         <Image src={fachada} alt="Fachada del templo en Alberto Llona 456, Maipú." width={560} height={380} class="rounded" />
@@ -276,6 +393,37 @@ const tribunales = [
       </div>
     </div>
   </section>
+
+  <!-- 4.1 Oficiales -->
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="Consistorio y Junta Diaconal" title="Nuestros oficiales" id="oficiales" center />
+      {grupos.map((g) => (
+        <div class="officers-group">
+          <h3 class="officers-group__title">{g.titulo}</h3>
+          <ul class="officers" role="list">
+            {g.oficiales.map((o) => {
+              const foto = fotoDe(o.slug);
+              return (
+                <li class="officer">
+                  {foto ? (
+                    <Image src={foto} alt={`Retrato de ${o.nombre}.`} width={320} height={320} class="officer__photo" />
+                  ) : (
+                    <span class="officer__photo officer__photo--empty" aria-hidden="true">
+                      {iniciales(o.nombre)}
+                    </span>
+                  )}
+                  <h4 class="officer__name">{o.nombre}</h4>
+                  <p class="officer__role">{o.cargo}</p>
+                  {o.funcion && <p class="officer__extra">{o.funcion}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -294,13 +442,20 @@ const tribunales = [
       grid-template-columns: 1fr;
     }
   }
-  .banner-figure {
-    margin: 0;
-    text-align: center;
+  .logos {
+    display: grid;
+    justify-items: center;
+    gap: 2rem;
   }
-  .banner-figure :global(img) {
-    margin-inline: auto;
-    max-width: min(100%, 360px);
+  .logos :global(.logos__ippc) {
+    width: min(100%, 260px);
+    height: auto;
+  }
+  .logos :global(.logos__ipach) {
+    width: min(100%, 320px);
+    height: auto;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
   }
   figcaption {
     margin-top: 1rem;
@@ -369,6 +524,14 @@ const tribunales = [
     border-left: 4px solid var(--gold-500);
     background: var(--cream-50);
     border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .mission-work {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .mission-work :global(.timeline + .timeline) {
+    margin-top: 2.25rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--line);
   }
   .sticky-media {
     position: sticky;
@@ -463,5 +626,65 @@ const tribunales = [
     .courts__item {
       margin-left: 0 !important;
     }
+  }
+
+  .officers-group + .officers-group {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .officers-group__title {
+    margin: 0 0 1.75rem;
+    font-size: var(--step-1);
+    text-align: center;
+    color: var(--gold-700);
+  }
+  .officers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.25rem 1.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  @media (max-width: 860px) {
+    .officers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .officer {
+    text-align: center;
+  }
+  .officer :global(.officer__photo) {
+    display: block;
+    width: min(100%, 180px);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0 auto 1.1rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow:
+      0 0 0 4px var(--white),
+      0 0 0 6px var(--gold-400);
+  }
+  .officer .officer__photo--empty {
+    display: grid;
+    place-items: center;
+    background: var(--cream-100);
+    font-family: var(--font-serif), serif;
+    font-size: 2.6rem;
+    color: var(--gold-700);
+  }
+  .officer__name {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .officer__role,
+  .officer__extra {
+    margin: 0.2rem 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-500);
+  }
+  .officer__extra {
+    font-weight: 600;
+    color: var(--blue-700);
   }
 </style>

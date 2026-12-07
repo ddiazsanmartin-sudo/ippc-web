@@ -153,7 +153,7 @@ reales, sí.
 
 Para la maqueta se cargaron datos de ejemplo que deben reemplazarse antes de publicar: sermones con
 `youtube_id: XXXXXXXXXXX`, actividades de noviembre–diciembre 2026, lecturas recomendadas y enlaces genéricos de redes
-sociales. El correo (`ip.pactodecristo@gmail.com`) y las coordenadas del mapa (`-33.5230223, -70.7559147`) ya son los reales.
+sociales. El correo (`consistorio.ippc@gmail.com`) y las coordenadas del mapa (`-33.5230223, -70.7559147`) ya son los reales.
 
 ### Marcas rojas de maqueta
 
