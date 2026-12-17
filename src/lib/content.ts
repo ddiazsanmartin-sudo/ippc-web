@@ -17,6 +17,15 @@ export async function getInicio(): Promise<Inicio> {
   return entry.data;
 }
 
+export type Visitanos = CollectionEntry<'visitanos'>['data'];
+
+/** Textos y foto de la página Visítanos (src/content/ajustes/visitanos.yaml). */
+export async function getVisitanos(): Promise<Visitanos> {
+  const entry = await getEntry('visitanos', 'visitanos');
+  if (!entry) throw new Error('Falta src/content/ajustes/visitanos.yaml');
+  return entry.data;
+}
+
 /** El primer horario es el culto principal (el esquema exige al menos uno). */
 export function cultoPrincipal(sitio: Sitio): Sitio['horarios'][number] {
   const [culto] = sitio.horarios;

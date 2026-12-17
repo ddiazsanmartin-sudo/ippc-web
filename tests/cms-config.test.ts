@@ -8,6 +8,7 @@ import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
 import { describe, expect, it } from 'vitest';
 import YAML from 'yaml';
+import { ICONOS_PANEL } from '../src/lib/iconos';
 
 const root = join(import.meta.dirname, '..');
 const read = (p: string) => readFileSync(join(root, p), 'utf8');
@@ -81,6 +82,22 @@ describe('configuración del panel (Sveltia CMS)', () => {
       expect(f.accept, `campo ${f.name}`).toBeDefined();
       expect(f.accept).not.toMatch(/svg/i);
     }
+  });
+
+  it('los íconos que ofrece el panel son los del esquema y existen en el sitio', () => {
+    const iconFields = [...config.singletons, ...config.collections]
+      .flatMap((c) => c.fields)
+      .flatMap(function flat(f: Field): Field[] {
+        return [f, ...(f.fields ?? []).flatMap(flat)];
+      })
+      .filter((f) => f.name === 'icono') as (Field & { options?: { value: string }[] })[];
+    expect(iconFields.length).toBeGreaterThan(0);
+    const definidos = new Set([...read('src/components/Icon.astro').matchAll(/^\s+(\w+):/gm)].map((m) => m[1]));
+    for (const f of iconFields) {
+      expect(f.widget).toBe('select');
+      expect(f.options?.map((o) => o.value)).toEqual([...ICONOS_PANEL]);
+    }
+    for (const nombre of ICONOS_PANEL) expect(definidos, `ícono "${nombre}"`).toContain(nombre);
   });
 
   it.each(config.singletons.map((s) => [s.name, s] as const))(

@@ -1,5 +1,4 @@
 ---
-import fachada from '@/assets/fotos/templo-fachada.jpg';
 import ContactForm from '@/components/ContactForm.astro';
 import Icon from '@/components/Icon.astro';
 import MapEmbed from '@/components/MapEmbed.astro';
@@ -7,26 +6,14 @@ import PageHeader from '@/components/PageHeader.astro';
 import ScheduleCards from '@/components/ScheduleCards.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { marca } from '@/lib/maqueta';
-import Inventado from '@/components/Inventado.astro';
-import { getSitio } from '@/lib/content';
+import { inventado, marca } from '@/lib/maqueta';
+import { getSitio, getVisitanos } from '@/lib/content';
 
+// Textos y foto: src/content/ajustes/visitanos.yaml (panel: "Página Visítanos").
+// Horarios, dirección, mapa y correo: src/content/ajustes/sitio.yaml (panel: "Datos generales y horarios").
 const sitio = await getSitio();
-
-const esperar = [
-  { icon: 'heart', titulo: 'Un ambiente cálido', texto: 'Una familia de fe que se alegra de recibirte, seas quien seas.', inv: true },
-  {
-    icon: 'book',
-    titulo: 'Un culto centrado en la Palabra',
-    texto: 'La lectura y la predicación de la Escritura ocupan el centro de nuestra adoración.',
-  },
-  {
-    icon: 'users',
-    titulo: 'Personas dispuestas a ayudarte',
-    texto: 'Habrá hermanos que te recibirán y responderán tus preguntas con gusto.',
-  },
-  { icon: 'sparkle', titulo: 'Ven como eres', texto: 'No necesitas saber nada de antemano. Simplemente acompáñanos.' },
-] as const;
+const pagina = await getVisitanos();
+const { encabezado, horarios, que_esperar, como_llegar, contacto } = pagina;
 ---
 
 <BaseLayout
@@ -34,31 +21,31 @@ const esperar = [
   description={`Horarios, dirección (${sitio.direccion.calle}, ${sitio.direccion.comuna}) y contacto de la Iglesia Presbiteriana Pacto de Cristo.`}
 >
   <PageHeader
-    eyebrow="Visítanos"
-    title="Nos encantaría recibirte"
+    eyebrow={encabezado.antetitulo}
+    title={encabezado.titulo}
     lead={`${sitio.direccion.calle}, ${sitio.direccion.comuna}, ${sitio.direccion.ciudad}.`}
-    image={fachada}
-    alt="Fachada del templo de la iglesia en Maipú."
+    image={encabezado.imagen}
+    alt={encabezado.alt}
   />
 
   <section class="section">
     <div class="container">
-      <SectionHead eyebrow="Horarios" title="Cuándo nos reunimos" />
+      <SectionHead eyebrow={horarios.antetitulo} title={horarios.titulo} />
       <ScheduleCards sitio={sitio} />
     </div>
   </section>
 
   <section class="section section--cream" aria-labelledby="esperar">
     <div class="container">
-      <SectionHead eyebrow="Tu primera visita" title="Qué esperar" id="esperar" center />
+      <SectionHead eyebrow={que_esperar.antetitulo} title={que_esperar.titulo} id="esperar" center />
       <ul class="expect" role="list">
-        {esperar.map((e) => (
+        {que_esperar.puntos.map((e, i) => (
           <li class="card">
             <span class="expect__icon">
-              <Icon name={e.icon} size={26} />
+              <Icon name={e.icono} size={26} />
             </span>
             <h3>{e.titulo}</h3>
-            <p class={marca('inv' in e)}>{e.texto}</p>
+            <p class={marca(inventado.visitanosEsperar.has(i))}>{e.texto}</p>
           </li>
         ))}
       </ul>
@@ -68,7 +55,7 @@ const esperar = [
   <section class="section" aria-labelledby="como-llegar">
     <div class="container location">
       <div>
-        <SectionHead eyebrow="Ubicación" title="Cómo llegar" id="como-llegar" />
+        <SectionHead eyebrow={como_llegar.antetitulo} title={como_llegar.titulo} id="como-llegar" />
         <address class="address">
           <Icon name="mapPin" size={26} />
           <span>
@@ -87,11 +74,9 @@ const esperar = [
   <section class="section section--soft" aria-labelledby="contacto">
     <div class="container contact">
       <div>
-        <SectionHead eyebrow="Contacto" title="Escríbenos" id="contacto">
+        <SectionHead eyebrow={contacto.antetitulo} title={contacto.titulo} id="contacto">
           <p class="lead">
-            <Inventado>
-              ¿Tienes preguntas, una petición de oración o quieres conversar con un pastor? Déjanos tu mensaje y te responderemos.
-            </Inventado>
+            <span class={marca(inventado.visitanosContacto)}>{contacto.texto}</span>
           </p>
         </SectionHead>
         <ul class="contact__info" role="list">
