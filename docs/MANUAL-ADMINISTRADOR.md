@@ -20,13 +20,25 @@ No necesitas saber programar.
 
 ### 2.1 Página de inicio
 
-| Campo | Para qué sirve | Consejo |
+Todos los textos, botones y fotos de la portada, en el mismo orden en que se ven en el sitio. Salvo el aviso y la
+portada, las secciones vienen plegadas: haz clic en la flecha de cada una para abrirla.
+
+| Sección | Qué puedes cambiar | Consejo |
 | --- | --- | --- |
-| **Aviso destacado** | Barra azul en la parte superior de todas las páginas | Márcalo como «Mostrar aviso» solo cuando haya algo importante. Máximo 140 caracteres. El enlace puede ser una página del sitio (ej. `/actividades`) o una dirección que empiece con `https://` |
-| **Versículo de portada** | La frase grande sobre la foto principal | Texto y referencia por separado (ej. «Apocalipsis 7:17») |
-| **Foto de portada** | Imagen de fondo de la portada | Ver §4. Siempre completa la «Descripción de la imagen» |
-| **Texto de bienvenida** | Título y texto bajo la portada | Deja una línea en blanco para separar párrafos |
-| **Identidad** | Las tarjetas «Reformada», «Confesional»… | Entre 1 y 6 elementos |
+| **Aviso destacado** | Barra azul en la parte superior de todas las páginas | Márcalo como "Mostrar aviso" solo cuando haya algo importante. Máximo 140 caracteres. El enlace puede ser una página del sitio (ej. `/actividades`) o una dirección que empiece con `https://` |
+| **Portada: foto, antetítulo y botones** | Foto de fondo, el texto pequeño de arriba y los dos botones (texto y enlace) | Ver §4. Siempre completa la "Descripción de la foto" |
+| **Portada: versículo** | La frase grande sobre la foto principal | Texto y referencia por separado (ej. "Apocalipsis 7:17"). Sin comillas: el sitio las agrega |
+| **Bienvenida** | Antetítulo, título, texto y el enlace de abajo | Deja una línea en blanco para separar párrafos |
+| **Nuestra identidad** | Título del recuadro y sus puntos ("Reformada", "Confesional"...) | Entre 1 y 6 puntos |
+| **Horarios de culto** | Antetítulo, título, texto y botón | Los horarios se cambian en "Datos generales y horarios" (§2.3). La dirección se agrega sola al final del texto |
+| **Conócenos** | Antetítulo, título, texto y las tarjetas con foto (título, texto, enlace y foto) | Hasta 4 tarjetas. Arrástralas desde la barra gris para cambiar el orden |
+| **Nuestro ministerio** | Antetítulo, título, texto y los tres oficios (ícono, título, subtítulo y texto) | Siempre son tres. El ícono se elige de una lista |
+| **Último sermón** | Antetítulo, título, texto y el enlace de abajo | El video, el pasaje y el predicador salen solos del sermón más reciente (§2.5) |
+| **Próximas actividades** | Antetítulo, título y botón | Las actividades salen solas de su colección (§2.4) |
+| **¿Primera vez?** | Antetítulo, título, foto, los puntos con ícono y los dos botones | Entre 1 y 6 puntos |
+
+Los enlaces de los botones pueden ser una página del sitio (empiezan con `/`, por ejemplo `/visitanos#contacto`) o una
+dirección completa que empiece con `https://`.
 
 ### 2.2 Página Visítanos
 

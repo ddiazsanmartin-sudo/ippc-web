@@ -58,9 +58,10 @@ singletons:
     label: Página de inicio
     icon: home
     file: src/content/ajustes/inicio.yaml
+    # Las secciones siguen el orden en que aparecen en la portada del sitio.
     fields:
       - name: aviso
-        label: Aviso destacado (barra superior)
+        label: Aviso destacado (barra superior de todas las páginas)
         widget: object
         fields:
           - { name: activo, label: Mostrar aviso, widget: boolean, default: false }
@@ -71,47 +72,202 @@ singletons:
             required: false
             hint: 'Una página del sitio (ej. /actividades) o una dirección que empiece con https://'
             pattern: ['^(https://.+|/[A-Za-z0-9_#/-]*)?$', 'Debe empezar con / o con https://']
-      - name: versiculo
-        label: Versículo de portada
-        widget: object
-        fields:
-          - { name: texto, label: Texto, widget: text, maxlength: 320 }
-          - { name: referencia, label: Referencia, widget: string, maxlength: 60, hint: 'Ej. Apocalipsis 7:17' }
       - name: portada
-        label: Foto de portada
+        label: 'Portada: foto, antetítulo y botones'
         widget: object
         fields:
+          - { name: antetitulo, label: Antetítulo, widget: string, maxlength: 60, hint: 'Texto pequeño sobre el versículo' }
           - {
               name: imagen,
-              label: Imagen,
+              label: Foto de fondo,
               widget: image,
               media_folder: '',
               public_folder: '',
               accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
               hint: 'Horizontal, idealmente 1600 px de ancho o más',
             }
-          - {
-              name: alt,
-              label: Descripción de la imagen,
-              widget: string,
-              maxlength: 200,
-              hint: 'Qué se ve en la foto (para personas ciegas y buscadores)',
-            }
-      - name: bienvenida
-        label: Texto de bienvenida
+          - &alt
+            name: alt
+            label: Descripción de la foto
+            widget: string
+            maxlength: 200
+            hint: 'Qué se ve en la foto (para personas ciegas y buscadores)'
+          - name: boton_principal
+            label: Botón principal (dorado)
+            widget: object
+            fields: &boton
+              - { name: texto, label: Texto del botón, widget: string, maxlength: 40 }
+              - name: enlace
+                label: Enlace
+                widget: string
+                hint: 'Una página del sitio (ej. /visitanos o /visitanos#contacto) o una dirección que empiece con https://'
+                pattern: ['^(https://.+|/[A-Za-z0-9_#/-]*)$', 'Debe empezar con / o con https://']
+          - { name: boton_secundario, label: Botón secundario, widget: object, fields: *boton }
+      - name: versiculo
+        label: 'Portada: versículo'
         widget: object
         fields:
+          - { name: texto, label: Texto, widget: text, maxlength: 320, hint: 'Sin comillas: el sitio las agrega' }
+          - { name: referencia, label: Referencia, widget: string, maxlength: 60, hint: 'Ej. Apocalipsis 7:17' }
+      - name: bienvenida
+        label: Bienvenida
+        widget: object
+        collapsed: true
+        fields:
+          - { name: antetitulo, label: Antetítulo, widget: string, maxlength: 40 }
           - { name: titulo, label: Título, widget: string, maxlength: 120 }
           - { name: texto, label: Texto, widget: text, maxlength: 1200, hint: 'Deja una línea en blanco para separar párrafos' }
+          - { name: enlace, label: Enlace bajo el texto, widget: object, fields: *boton }
       - name: identidad
-        label: Identidad (resumen)
-        widget: list
-        min: 1
-        max: 6
-        summary: '{{fields.titulo}}'
+        label: Recuadro "Nuestra identidad"
+        widget: object
+        collapsed: true
         fields:
-          - { name: titulo, label: Título, widget: string, maxlength: 40 }
-          - { name: texto, label: Texto, widget: string, maxlength: 140 }
+          - { name: titulo, label: Título del recuadro, widget: string, maxlength: 40 }
+          - name: puntos
+            label: Puntos
+            label_singular: Punto
+            widget: list
+            min: 1
+            max: 6
+            summary: '{{fields.titulo}}'
+            fields:
+              - { name: titulo, label: Título, widget: string, maxlength: 40 }
+              - { name: texto, label: Texto, widget: string, maxlength: 140 }
+      - name: horarios
+        label: Sección "Horarios de culto"
+        widget: object
+        collapsed: true
+        hint: 'Los horarios se cambian en "Datos generales y horarios". Al final del texto se agrega sola la dirección.'
+        fields:
+          - &antetitulo { name: antetitulo, label: Antetítulo, widget: string, maxlength: 40, hint: 'Texto pequeño sobre el título' }
+          - &titulo { name: titulo, label: Título, widget: string, maxlength: 80 }
+          - { name: texto, label: Texto, widget: text, maxlength: 200 }
+          - { name: boton, label: Botón, widget: object, fields: *boton }
+      - name: conocenos
+        label: Sección "Conócenos" (tarjetas con foto)
+        widget: object
+        collapsed: true
+        fields:
+          - *antetitulo
+          - *titulo
+          - { name: texto, label: Texto, widget: text, maxlength: 200 }
+          - name: tarjetas
+            label: Tarjetas
+            label_singular: Tarjeta
+            widget: list
+            min: 1
+            max: 4
+            summary: '{{fields.titulo}}'
+            hint: 'Hasta 4 tarjetas. Arrástralas para cambiar el orden.'
+            fields:
+              - { name: titulo, label: Título, widget: string, maxlength: 40 }
+              - { name: texto, label: Texto, widget: text, maxlength: 140 }
+              - name: enlace
+                label: Enlace
+                widget: string
+                hint: 'Una página del sitio (ej. /quienes-somos) o una dirección que empiece con https://'
+                pattern: ['^(https://.+|/[A-Za-z0-9_#/-]*)$', 'Debe empezar con / o con https://']
+              - {
+                  name: imagen,
+                  label: Foto,
+                  widget: image,
+                  media_folder: '',
+                  public_folder: '',
+                  accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+                  hint: 'Se recorta en formato horizontal',
+                }
+              - *alt
+      - name: ministerio
+        label: Sección "Nuestro ministerio" (tres oficios)
+        widget: object
+        collapsed: true
+        fields:
+          - *antetitulo
+          - *titulo
+          - { name: texto, label: Texto, widget: text, maxlength: 200 }
+          - name: oficios
+            label: Oficios
+            label_singular: Oficio
+            widget: list
+            min: 3
+            max: 3
+            summary: '{{fields.titulo}} ({{fields.subtitulo}})'
+            hint: 'Siempre son tres: Profeta, Sacerdote y Rey.'
+            fields:
+              - &icono
+                name: icono
+                label: Ícono
+                widget: select
+                options:
+                  - { label: Corazón, value: heart }
+                  - { label: Libro (Biblia), value: book }
+                  - { label: Personas, value: users }
+                  - { label: Destello, value: sparkle }
+                  - { label: Templo, value: church }
+                  - { label: Manos, value: hands }
+                  - { label: Música, value: music }
+                  - { label: Pergamino, value: scroll }
+                  - { label: Megáfono, value: megaphone }
+                  - { label: Calendario, value: calendar }
+                  - { label: Reloj, value: clock }
+                  - { label: Ubicación, value: mapPin }
+                  - { label: Correo, value: mail }
+                  - { label: Teléfono, value: phone }
+                  - { label: Corona, value: crown }
+                  - { label: Gota (bautismo), value: droplet }
+                  - { label: Escudo, value: shield }
+                  - { label: Visto bueno, value: check }
+              - { name: titulo, label: Título, widget: string, maxlength: 30 }
+              - { name: subtitulo, label: Subtítulo, widget: string, maxlength: 40 }
+              - { name: texto, label: Texto, widget: text, maxlength: 160 }
+      - name: sermon
+        label: Sección "Último sermón"
+        widget: object
+        collapsed: true
+        hint: 'El video, el pasaje y el predicador salen solos del sermón más reciente (colección "Sermones").'
+        fields:
+          - *antetitulo
+          - *titulo
+          - { name: texto, label: Texto, widget: text, maxlength: 240 }
+          - { name: enlace, label: Enlace bajo el texto, widget: object, fields: *boton }
+      - name: actividades
+        label: Sección "Próximas actividades"
+        widget: object
+        collapsed: true
+        hint: 'Las tres próximas actividades salen solas de la colección "Actividades".'
+        fields:
+          - *antetitulo
+          - *titulo
+          - { name: boton, label: Botón, widget: object, fields: *boton }
+      - name: visita
+        label: Sección "¿Primera vez?"
+        widget: object
+        collapsed: true
+        fields:
+          - *antetitulo
+          - *titulo
+          - {
+              name: imagen,
+              label: Foto,
+              widget: image,
+              media_folder: '',
+              public_folder: '',
+              accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+            }
+          - *alt
+          - name: puntos
+            label: Puntos
+            label_singular: Punto
+            widget: list
+            min: 1
+            max: 6
+            summary: '{{fields.texto}}'
+            fields:
+              - *icono
+              - { name: texto, label: Texto, widget: string, maxlength: 120 }
+          - { name: boton_principal, label: Botón principal, widget: object, fields: *boton }
+          - { name: boton_secundario, label: Botón secundario, widget: object, fields: *boton }
 
   - name: visitanos
     label: Página Visítanos
@@ -163,29 +319,7 @@ singletons:
             max: 6
             summary: '{{fields.titulo}}'
             fields:
-              - &icono
-                name: icono
-                label: Ícono
-                widget: select
-                options:
-                  - { label: Corazón, value: heart }
-                  - { label: Libro (Biblia), value: book }
-                  - { label: Personas, value: users }
-                  - { label: Destello, value: sparkle }
-                  - { label: Templo, value: church }
-                  - { label: Manos, value: hands }
-                  - { label: Música, value: music }
-                  - { label: Pergamino, value: scroll }
-                  - { label: Megáfono, value: megaphone }
-                  - { label: Calendario, value: calendar }
-                  - { label: Reloj, value: clock }
-                  - { label: Ubicación, value: mapPin }
-                  - { label: Correo, value: mail }
-                  - { label: Teléfono, value: phone }
-                  - { label: Corona, value: crown }
-                  - { label: Gota (bautismo), value: droplet }
-                  - { label: Escudo, value: shield }
-                  - { label: Visto bueno, value: check }
+              - *icono
               - { name: titulo, label: Título, widget: string, maxlength: 60 }
               - { name: texto, label: Texto, widget: text, maxlength: 160 }
       - name: como_llegar

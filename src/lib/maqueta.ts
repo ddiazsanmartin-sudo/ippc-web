@@ -33,7 +33,7 @@ export const inventado = {
     'reunion-en-casa',
     'evangelismo',
   ]),
-  /** Textos bajo cada ítem de «Nuestra identidad» (los títulos sí vienen del documento). */
+  /** Textos bajo cada ítem de «Nuestra identidad» en Inicio (los títulos sí vienen del documento). */
   identidadTexto: true,
   /** Texto de la barra de aviso. */
   aviso: true,
@@ -41,6 +41,10 @@ export const inventado = {
   horariosDescripcion: new Set([1]),
   /** Redes sociales: enlaces genéricos a completar. */
   redes: true,
+  /** Inicio: título de la sección de horarios, textos de los tres oficios y título del último sermón. */
+  inicioHorariosTitulo: true,
+  inicioOficiosTexto: true,
+  inicioSermonTitulo: true,
   /** Visítanos: puntos de "Qué esperar" redactados (por posición en visitanos.yaml) y texto de contacto. */
   visitanosEsperar: new Set([0]),
   visitanosContacto: true,
