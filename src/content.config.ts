@@ -19,6 +19,9 @@ const textoCorto = (max: number) => z.string().trim().min(1).max(max);
 /** Encabezado de una sección de página: antetítulo pequeño + título. */
 const seccion = { antetitulo: textoCorto(40), titulo: textoCorto(80) };
 const icono = z.enum(ICONOS_PANEL);
+/** Enlace de botón: una página del sitio (`/visitanos`, `/visitanos#contacto`) o una dirección `https://`. */
+const enlace = z.union([httpsUrl, z.string().regex(/^\/[\w\-/#]*$/, { error: 'Debe empezar con / o con https://' })]);
+const boton = z.object({ texto: textoCorto(40), enlace });
 
 /** Carga un único archivo YAML como "singleton". */
 const singleton = (file: string) => glob({ pattern: `${file}.yaml`, base: './src/content/ajustes' });
@@ -82,24 +85,67 @@ const inicio = defineCollection({
       aviso: z.object({
         activo: z.boolean(),
         texto: z.string().trim().max(140).optional(),
-        enlace: z.union([httpsUrl, z.string().regex(/^\/[\w\-/#]*$/), z.literal('')]).optional(),
+        enlace: z.union([enlace, z.literal('')]).optional(),
+      }),
+      portada: z.object({
+        antetitulo: textoCorto(60),
+        imagen: image(),
+        alt: textoCorto(200),
+        boton_principal: boton,
+        boton_secundario: boton,
       }),
       versiculo: z.object({
         texto: textoCorto(320),
         referencia: textoCorto(60),
       }),
-      portada: z.object({
-        imagen: image(),
-        alt: textoCorto(200),
-      }),
       bienvenida: z.object({
+        antetitulo: textoCorto(40),
         titulo: textoCorto(120),
         texto: textoCorto(1200),
+        enlace: boton,
       }),
-      identidad: z
-        .array(z.object({ titulo: textoCorto(40), texto: textoCorto(140) }))
-        .min(1)
-        .max(6),
+      identidad: z.object({
+        titulo: textoCorto(40),
+        puntos: z
+          .array(z.object({ titulo: textoCorto(40), texto: textoCorto(140) }))
+          .min(1)
+          .max(6),
+      }),
+      horarios: z.object({ ...seccion, texto: textoCorto(200), boton }),
+      conocenos: z.object({
+        ...seccion,
+        texto: textoCorto(200),
+        tarjetas: z
+          .array(
+            z.object({
+              titulo: textoCorto(40),
+              texto: textoCorto(140),
+              enlace,
+              imagen: image(),
+              alt: textoCorto(200),
+            }),
+          )
+          .min(1)
+          .max(4),
+      }),
+      ministerio: z.object({
+        ...seccion,
+        texto: textoCorto(200),
+        oficios: z.array(z.object({ icono, titulo: textoCorto(30), subtitulo: textoCorto(40), texto: textoCorto(160) })).length(3),
+      }),
+      sermon: z.object({ ...seccion, texto: textoCorto(240), enlace: boton }),
+      actividades: z.object({ ...seccion, boton }),
+      visita: z.object({
+        ...seccion,
+        imagen: image(),
+        alt: textoCorto(200),
+        puntos: z
+          .array(z.object({ icono, texto: textoCorto(120) }))
+          .min(1)
+          .max(6),
+        boton_principal: boton,
+        boton_secundario: boton,
+      }),
     }),
 });
 

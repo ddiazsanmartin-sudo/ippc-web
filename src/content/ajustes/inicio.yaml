@@ -2,24 +2,119 @@ aviso:
   activo: true
   texto: 'Domingo 1 de noviembre: Culto de Acción de Gracias por la Reforma Protestante'
   enlace: /actividades
+portada:
+  antetitulo: Iglesia Presbiteriana · Maipú, Santiago
+  imagen: portada.jpg
+  alt: La congregación reunida en el culto dominical escuchando la predicación de la Palabra.
+  boton_principal:
+    texto: Planifica tu visita
+    enlace: /visitanos
+  boton_secundario:
+    texto: Conoce lo que creemos
+    enlace: /que-creemos
 versiculo:
   texto: El Cordero que está en medio del trono los pastoreará, y los guiará a fuentes de aguas de vida; y Dios enjugará toda lágrima de los ojos de ellos.
   referencia: Apocalipsis 7:17
-portada:
-  imagen: portada.jpg
-  alt: La congregación reunida en el culto dominical escuchando la predicación de la Palabra.
 bienvenida:
+  antetitulo: Bienvenido
   titulo: Bienvenido a la Iglesia Presbiteriana «Pacto de Cristo»
   texto: |-
     Somos una congregación reformada y confesional, comprometida con la predicación fiel de la Escritura y con vivir en comunidad bajo el pacto de gracia de Dios.
 
     Somos miembros de la Iglesia Presbiteriana en América, Chile (IPaCh), en continuidad con la fe histórica que la Iglesia ha confesado desde los apóstoles hasta hoy.
+  enlace:
+    texto: Conoce nuestra historia
+    enlace: /quienes-somos
 identidad:
-  - titulo: Reformada
-    texto: Herederos de la Reforma protestante del siglo XVI y de su redescubrimiento del evangelio.
-  - titulo: Confesional
-    texto: Recibimos la Confesión de Fe de Westminster como fiel resumen de la doctrina bíblica.
-  - titulo: Presbiteriana
-    texto: Gobernada por ancianos, en el orden que la Escritura enseña para el pueblo de Dios.
-  - titulo: Miembro de la IPaCh
-    texto: Unidos a congregaciones hermanas bajo un mismo gobierno eclesiástico.
+  titulo: Nuestra identidad
+  puntos:
+    - titulo: Reformada
+      texto: Herederos de la Reforma protestante del siglo XVI y de su redescubrimiento del evangelio.
+    - titulo: Confesional
+      texto: Recibimos la Confesión de Fe de Westminster como fiel resumen de la doctrina bíblica.
+    - titulo: Presbiteriana
+      texto: Gobernada por ancianos, en el orden que la Escritura enseña para el pueblo de Dios.
+    - titulo: Miembro de la IPaCh
+      texto: Unidos a congregaciones hermanas bajo un mismo gobierno eclesiástico.
+horarios:
+  antetitulo: Horarios de culto
+  titulo: Te esperamos este domingo
+  texto: 'No necesitas saber nada de antemano: solo ven como eres.'
+  boton:
+    texto: Cómo llegar
+    enlace: /visitanos#como-llegar
+conocenos:
+  antetitulo: Conócenos
+  titulo: Una Iglesia Presbiteriana
+  texto: Bíblica, confesional, evangélica y misionera. Descubre quiénes somos y lo que confesamos.
+  tarjetas:
+    - titulo: Quiénes somos
+      texto: Nuestra identidad, historia, obra misionera y los oficiales que sirven a la congregación.
+      enlace: /quienes-somos
+      imagen: inicio-templo.jpg
+      alt: Fachada del templo de ladrillo rojo en Alberto Llona 456, Maipú.
+    - titulo: Qué creemos
+      texto: La Escritura como autoridad final, la teología del pacto y las doctrinas de la gracia.
+      enlace: /que-creemos
+      imagen: inicio-que-creemos.jpg
+      alt: Biblia abierta sobre la mesa, frente al púlpito.
+    - titulo: Culto y sacramentos
+      texto: 'Adoramos a Dios como Él lo ha ordenado: Palabra, oración, canto y sacramentos.'
+      enlace: /culto-y-sacramentos
+      imagen: inicio-culto.jpg
+      alt: Pan, copas y una Biblia abierta preparados para la Cena del Señor.
+    - titulo: Vida de iglesia
+      texto: Escuela dominical, catecismo, estudios bíblicos, pastorales y evangelismo.
+      enlace: /vida-de-iglesia
+      imagen: inicio-vida-de-iglesia.jpg
+      alt: Niños trabajando en una actividad de Escuela Dominical.
+ministerio:
+  antetitulo: Nuestro ministerio
+  titulo: 'Como Cristo: Profeta, Sacerdote y Rey'
+  texto: Entendemos el ministerio de la iglesia en tres dimensiones que reflejan los tres oficios de Cristo.
+  oficios:
+    - icono: book
+      titulo: Enseña
+      subtitulo: Cristo, Profeta
+      texto: Como Cristo enseña a su pueblo, proclamamos y enseñamos fielmente toda la Escritura.
+    - icono: heart
+      titulo: Ministra
+      subtitulo: Cristo, Sacerdote
+      texto: Como Cristo ama y sirve a su pueblo, nos cuidamos unos a otros en amor.
+    - icono: crown
+      titulo: Pastorea
+      subtitulo: Cristo, Rey
+      texto: Como Cristo dirige y pastorea a su iglesia, servimos bajo su gobierno y su Palabra.
+sermon:
+  antetitulo: Último sermón
+  titulo: La Palabra predicada
+  texto: 'La predicación expositiva ocupa el lugar central de nuestro culto: la Palabra de Dios, explicada fielmente texto por texto.'
+  enlace:
+    texto: Más sermones
+    enlace: /recursos#sermones
+actividades:
+  antetitulo: Calendario
+  titulo: Próximas actividades
+  boton:
+    texto: Ver calendario
+    enlace: /actividades
+visita:
+  antetitulo: ¿Primera vez?
+  titulo: Nos encantaría recibirte
+  imagen: inicio-templo.jpg
+  alt: Entrada del templo de la Iglesia Presbiteriana Pacto de Cristo en Maipú.
+  puntos:
+    - icono: heart
+      texto: Un ambiente cálido y familiar.
+    - icono: book
+      texto: Un culto centrado en la Palabra de Dios.
+    - icono: users
+      texto: Personas dispuestas a recibirte y responder tus preguntas.
+    - icono: sparkle
+      texto: 'No necesitas saber nada de antemano: solo ven como eres.'
+  boton_principal:
+    texto: Planifica tu visita
+    enlace: /visitanos
+  boton_secundario:
+    texto: Escríbenos
+    enlace: /visitanos#contacto
