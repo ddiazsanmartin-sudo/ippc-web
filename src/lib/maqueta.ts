@@ -41,6 +41,9 @@ export const inventado = {
   horariosDescripcion: new Set([1]),
   /** Redes sociales: enlaces genéricos a completar. */
   redes: true,
+  /** Visítanos: puntos de "Qué esperar" redactados (por posición en visitanos.yaml) y texto de contacto. */
+  visitanosEsperar: new Set([0]),
+  visitanosContacto: true,
 } as const;
 
 /** Clase CSS para marcar un elemento como inventado (o nada si la marca está desactivada). */

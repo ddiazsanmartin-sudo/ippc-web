@@ -113,6 +113,99 @@ singletons:
           - { name: titulo, label: Título, widget: string, maxlength: 40 }
           - { name: texto, label: Texto, widget: string, maxlength: 140 }
 
+  - name: visitanos
+    label: Página Visítanos
+    icon: location_on
+    file: src/content/ajustes/visitanos.yaml
+    fields:
+      - name: encabezado
+        label: Encabezado (arriba de todo)
+        widget: object
+        fields:
+          - { name: antetitulo, label: Antetítulo, widget: string, maxlength: 40, hint: 'Texto pequeño sobre el título' }
+          - { name: titulo, label: Título, widget: string, maxlength: 80 }
+          - {
+              name: imagen,
+              label: Foto de fondo,
+              widget: image,
+              media_folder: '',
+              public_folder: '',
+              accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+              hint: 'Horizontal, idealmente 1600 px de ancho o más. Bajo el título se muestra la dirección (viene de "Datos generales").',
+            }
+          - {
+              name: alt,
+              label: Descripción de la foto,
+              widget: string,
+              maxlength: 200,
+              hint: 'Qué se ve en la foto (para personas ciegas y buscadores)',
+            }
+      - name: horarios
+        label: Sección "Horarios"
+        widget: object
+        collapsed: true
+        hint: 'Los horarios se cambian en "Datos generales y horarios".'
+        fields:
+          - { name: antetitulo, label: Antetítulo, widget: string, maxlength: 40 }
+          - { name: titulo, label: Título, widget: string, maxlength: 80 }
+      - name: que_esperar
+        label: Sección "Qué esperar"
+        widget: object
+        collapsed: true
+        fields:
+          - { name: antetitulo, label: Antetítulo, widget: string, maxlength: 40 }
+          - { name: titulo, label: Título, widget: string, maxlength: 80 }
+          - name: puntos
+            label: Tarjetas
+            label_singular: Tarjeta
+            widget: list
+            min: 1
+            max: 6
+            summary: '{{fields.titulo}}'
+            fields:
+              - &icono
+                name: icono
+                label: Ícono
+                widget: select
+                options:
+                  - { label: Corazón, value: heart }
+                  - { label: Libro (Biblia), value: book }
+                  - { label: Personas, value: users }
+                  - { label: Destello, value: sparkle }
+                  - { label: Templo, value: church }
+                  - { label: Manos, value: hands }
+                  - { label: Música, value: music }
+                  - { label: Pergamino, value: scroll }
+                  - { label: Megáfono, value: megaphone }
+                  - { label: Calendario, value: calendar }
+                  - { label: Reloj, value: clock }
+                  - { label: Ubicación, value: mapPin }
+                  - { label: Correo, value: mail }
+                  - { label: Teléfono, value: phone }
+                  - { label: Corona, value: crown }
+                  - { label: Gota (bautismo), value: droplet }
+                  - { label: Escudo, value: shield }
+                  - { label: Visto bueno, value: check }
+              - { name: titulo, label: Título, widget: string, maxlength: 60 }
+              - { name: texto, label: Texto, widget: text, maxlength: 160 }
+      - name: como_llegar
+        label: Sección "Cómo llegar"
+        widget: object
+        collapsed: true
+        hint: 'La dirección y el mapa se cambian en "Datos generales y horarios".'
+        fields:
+          - { name: antetitulo, label: Antetítulo, widget: string, maxlength: 40 }
+          - { name: titulo, label: Título, widget: string, maxlength: 80 }
+      - name: contacto
+        label: Sección "Escríbenos"
+        widget: object
+        collapsed: true
+        hint: 'El correo se cambia en "Datos generales y horarios". El aviso de privacidad y el formulario son fijos.'
+        fields:
+          - { name: antetitulo, label: Antetítulo, widget: string, maxlength: 40 }
+          - { name: titulo, label: Título, widget: string, maxlength: 80 }
+          - { name: texto, label: Texto, widget: text, maxlength: 300 }
+
   - name: sitio
     label: Datos generales y horarios
     icon: settings

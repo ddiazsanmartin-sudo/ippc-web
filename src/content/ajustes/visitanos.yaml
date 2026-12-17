@@ -1,0 +1,31 @@
+encabezado:
+  antetitulo: Visítanos
+  titulo: Nos encantaría recibirte
+  imagen: visitanos-encabezado.jpg
+  alt: Fachada del templo de la iglesia en Maipú.
+horarios:
+  antetitulo: Horarios
+  titulo: Cuándo nos reunimos
+que_esperar:
+  antetitulo: Tu primera visita
+  titulo: Qué esperar
+  puntos:
+    - icono: heart
+      titulo: Un ambiente cálido
+      texto: Una familia de fe que se alegra de recibirte, seas quien seas.
+    - icono: book
+      titulo: Un culto centrado en la Palabra
+      texto: La lectura y la predicación de la Escritura ocupan el centro de nuestra adoración.
+    - icono: users
+      titulo: Personas dispuestas a ayudarte
+      texto: Habrá hermanos que te recibirán y responderán tus preguntas con gusto.
+    - icono: sparkle
+      titulo: Ven como eres
+      texto: No necesitas saber nada de antemano. Simplemente acompáñanos.
+como_llegar:
+  antetitulo: Ubicación
+  titulo: Cómo llegar
+contacto:
+  antetitulo: Contacto
+  titulo: Escríbenos
+  texto: ¿Tienes preguntas, una petición de oración o quieres conversar con un pastor? Déjanos tu mensaje y te responderemos.

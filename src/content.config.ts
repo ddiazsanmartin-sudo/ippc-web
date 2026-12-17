@@ -8,12 +8,17 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { ICONOS_PANEL } from './lib/iconos';
 
 /** Solo enlaces https: impide `javascript:`, `data:` y otros esquemas peligrosos en atributos href. */
 const httpsUrl = z.url({ protocol: /^https$/, error: 'Debe ser una URL que comience con https://' });
 const optionalHttpsUrl = z.union([httpsUrl, z.literal('')]).optional();
 const hora = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, { error: 'Formato HH:MM (24 h)' });
 const textoCorto = (max: number) => z.string().trim().min(1).max(max);
+
+/** Encabezado de una sección de página: antetítulo pequeño + título. */
+const seccion = { antetitulo: textoCorto(40), titulo: textoCorto(80) };
+const icono = z.enum(ICONOS_PANEL);
 
 /** Carga un único archivo YAML como "singleton". */
 const singleton = (file: string) => glob({ pattern: `${file}.yaml`, base: './src/content/ajustes' });
@@ -98,6 +103,30 @@ const inicio = defineCollection({
     }),
 });
 
+/** Textos y foto de la página Visítanos. Horarios, dirección, mapa y correo vienen de `sitio`. */
+const visitanos = defineCollection({
+  loader: singleton('visitanos'),
+  schema: ({ image }) =>
+    z.object({
+      encabezado: z.object({
+        antetitulo: textoCorto(40),
+        titulo: textoCorto(80),
+        imagen: image(),
+        alt: textoCorto(200),
+      }),
+      horarios: z.object(seccion),
+      que_esperar: z.object({
+        ...seccion,
+        puntos: z
+          .array(z.object({ icono, titulo: textoCorto(60), texto: textoCorto(160) }))
+          .min(1)
+          .max(6),
+      }),
+      como_llegar: z.object(seccion),
+      contacto: z.object({ ...seccion, texto: textoCorto(300) }),
+    }),
+});
+
 const actividades = defineCollection({
   loader: folderPerEntry('./src/content/actividades'),
   schema: ({ image }) =>
@@ -166,4 +195,4 @@ const recursos = defineCollection({
   }),
 });
 
-export const collections = { sitio, inicio, actividades, ministerios, sermones, recursos };
+export const collections = { sitio, inicio, visitanos, actividades, ministerios, sermones, recursos };

@@ -28,7 +28,20 @@ No necesitas saber programar.
 | **Texto de bienvenida** | Título y texto bajo la portada | Deja una línea en blanco para separar párrafos |
 | **Identidad** | Las tarjetas «Reformada», «Confesional»… | Entre 1 y 6 elementos |
 
-### 2.2 Datos generales y horarios
+### 2.2 Página Visítanos
+
+Los textos y la foto de la página Visítanos, ordenados como se ven en el sitio. Las secciones vienen plegadas: haz clic
+en la flecha de cada una para abrirla.
+
+| Sección | Qué puedes cambiar | Consejo |
+| --- | --- | --- |
+| **Encabezado** | Antetítulo (el texto pequeño sobre el título), título y foto de fondo | Bajo el título se muestra sola la dirección. Siempre completa la "Descripción de la foto" |
+| **Horarios** | Antetítulo y título | Los horarios se cambian en "Datos generales y horarios" (§2.3) |
+| **Qué esperar** | Antetítulo, título y las tarjetas (ícono, título y texto) | Entre 1 y 6 tarjetas. Arrástralas desde la barra gris para cambiar el orden. El ícono se elige de una lista |
+| **Cómo llegar** | Antetítulo y título | La dirección y el mapa se cambian en "Datos generales y horarios" |
+| **Escríbenos** | Antetítulo, título y texto | El correo se cambia en "Datos generales y horarios". El aviso de privacidad y el formulario son fijos |
+
+### 2.3 Datos generales y horarios
 
 Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **horarios de culto**.
 
@@ -37,7 +50,7 @@ Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **ho
 - Las redes sociales deben empezar con `https://`.
 - Latitud y longitud son para el mapa: en Google Maps, haz clic derecho sobre el templo y copia los números.
 
-### 2.3 Actividades
+### 2.4 Actividades
 
 El calendario congregacional. Las tres próximas aparecen en la portada.
 
@@ -48,7 +61,7 @@ El calendario congregacional. Las tres próximas aparecen en la portada.
 
 Las actividades que ya pasaron **se ocultan solas**; no necesitas borrarlas.
 
-### 2.4 Sermones
+### 2.5 Sermones
 
 Cada sermón enlaza a su video de YouTube. El más reciente aparece en la portada.
 
@@ -59,12 +72,12 @@ Cada sermón enlaza a su video de YouTube. El más reciente aparece en la portad
 3. Si el enlace es corto (`https://youtu.be/AbCdEfGhIjK`), el código es lo que va después de la última `/`.
 4. Pega solo esos 11 caracteres en el campo **«Código del video de YouTube»**.
 
-### 2.5 Ministerios y pastorales
+### 2.6 Ministerios y pastorales
 
 Las tarjetas de la página «Vida de iglesia». Cada una lleva nombre, descripción breve, horario opcional y una foto con su
 descripción. El campo **Orden** define la posición (1 aparece primero).
 
-### 2.6 Recursos y lecturas
+### 2.7 Recursos y lecturas
 
 Documentos, enlaces y libros de la página «Recursos». Puedes subir un **PDF** o poner un enlace externo (`https://`).
 Si no hay ninguno, el sitio mostrará «disponible próximamente».
