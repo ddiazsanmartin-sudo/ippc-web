@@ -173,6 +173,25 @@ const visitanos = defineCollection({
     }),
 });
 
+/** Textos y fotos de Vida de iglesia. Las tarjetas salen de `ministerios`; las actividades, de `actividades`. */
+const vidaDeIglesia = defineCollection({
+  loader: singleton('vida-de-iglesia'),
+  schema: ({ image }) =>
+    z.object({
+      encabezado: z.object({
+        antetitulo: textoCorto(40),
+        titulo: textoCorto(80),
+        bajada: textoCorto(240),
+        imagen: image(),
+        alt: textoCorto(200),
+      }),
+      ministerios: z.object({ ...seccion, texto: textoCorto(240) }),
+      actividades: z.object({ ...seccion, boton }),
+      // Exactamente 4: la galería tiene 4 columnas con anchos fijos (la 3.ª es vertical).
+      galeria: z.array(z.object({ imagen: image(), alt: textoCorto(200) })).length(4),
+    }),
+});
+
 const actividades = defineCollection({
   loader: folderPerEntry('./src/content/actividades'),
   schema: ({ image }) =>
@@ -241,4 +260,4 @@ const recursos = defineCollection({
   }),
 });
 
-export const collections = { sitio, inicio, visitanos, actividades, ministerios, sermones, recursos };
+export const collections = { sitio, inicio, visitanos, vidaDeIglesia, actividades, ministerios, sermones, recursos };

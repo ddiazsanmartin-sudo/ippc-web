@@ -45,6 +45,9 @@ export const inventado = {
   inicioHorariosTitulo: true,
   inicioOficiosTexto: true,
   inicioSermonTitulo: true,
+  /** Vida de iglesia: título y texto de la sección de ministerios. */
+  vidaMinisteriosTitulo: true,
+  vidaMinisteriosTexto: true,
   /** Visítanos: puntos de "Qué esperar" redactados (por posición en visitanos.yaml) y texto de contacto. */
   visitanosEsperar: new Set([0]),
   visitanosContacto: true,

@@ -30,11 +30,11 @@ portada, las secciones vienen plegadas: haz clic en la flecha de cada una para a
 | **Portada: versículo** | La frase grande sobre la foto principal | Texto y referencia por separado (ej. "Apocalipsis 7:17"). Sin comillas: el sitio las agrega |
 | **Bienvenida** | Antetítulo, título, texto y el enlace de abajo | Deja una línea en blanco para separar párrafos |
 | **Nuestra identidad** | Título del recuadro y sus puntos ("Reformada", "Confesional"...) | Entre 1 y 6 puntos |
-| **Horarios de culto** | Antetítulo, título, texto y botón | Los horarios se cambian en "Datos generales y horarios" (§2.3). La dirección se agrega sola al final del texto |
+| **Horarios de culto** | Antetítulo, título, texto y botón | Los horarios se cambian en "Datos generales y horarios". La dirección se agrega sola al final del texto |
 | **Conócenos** | Antetítulo, título, texto y las tarjetas con foto (título, texto, enlace y foto) | Hasta 4 tarjetas. Arrástralas desde la barra gris para cambiar el orden |
 | **Nuestro ministerio** | Antetítulo, título, texto y los tres oficios (ícono, título, subtítulo y texto) | Siempre son tres. El ícono se elige de una lista |
-| **Último sermón** | Antetítulo, título, texto y el enlace de abajo | El video, el pasaje y el predicador salen solos del sermón más reciente (§2.5) |
-| **Próximas actividades** | Antetítulo, título y botón | Las actividades salen solas de su colección (§2.4) |
+| **Último sermón** | Antetítulo, título, texto y el enlace de abajo | El video, el pasaje y el predicador salen solos del sermón más reciente (colección "Sermones") |
+| **Próximas actividades** | Antetítulo, título y botón | Las actividades salen solas de la colección "Actividades" |
 | **¿Primera vez?** | Antetítulo, título, foto, los puntos con ícono y los dos botones | Entre 1 y 6 puntos |
 
 Los enlaces de los botones pueden ser una página del sitio (empiezan con `/`, por ejemplo `/visitanos#contacto`) o una
@@ -48,12 +48,21 @@ en la flecha de cada una para abrirla.
 | Sección | Qué puedes cambiar | Consejo |
 | --- | --- | --- |
 | **Encabezado** | Antetítulo (el texto pequeño sobre el título), título y foto de fondo | Bajo el título se muestra sola la dirección. Siempre completa la "Descripción de la foto" |
-| **Horarios** | Antetítulo y título | Los horarios se cambian en "Datos generales y horarios" (§2.3) |
+| **Horarios** | Antetítulo y título | Los horarios se cambian en "Datos generales y horarios" |
 | **Qué esperar** | Antetítulo, título y las tarjetas (ícono, título y texto) | Entre 1 y 6 tarjetas. Arrástralas desde la barra gris para cambiar el orden. El ícono se elige de una lista |
 | **Cómo llegar** | Antetítulo y título | La dirección y el mapa se cambian en "Datos generales y horarios" |
 | **Escríbenos** | Antetítulo, título y texto | El correo se cambia en "Datos generales y horarios". El aviso de privacidad y el formulario son fijos |
 
-### 2.3 Datos generales y horarios
+### 2.3 Página Vida de iglesia
+
+| Sección | Qué puedes cambiar | Consejo |
+| --- | --- | --- |
+| **Encabezado** | Antetítulo, título, bajada (texto bajo el título) y foto de fondo | Siempre completa la "Descripción de la foto" |
+| **Ministerios y pastorales** | Antetítulo, título y texto | Las tarjetas de cada ministerio se editan en la colección "Ministerios y pastorales" |
+| **Próximas actividades** | Antetítulo, título y botón | Las 6 próximas actividades salen solas de la colección "Actividades" |
+| **Galería de fotos** | Las 4 fotos del final de la página y sus descripciones | Siempre son 4, en este orden: la 1.ª y la 2.ª horizontales, la 3.ª vertical y la 4.ª horizontal |
+
+### 2.4 Datos generales y horarios
 
 Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **horarios de culto**.
 
@@ -62,7 +71,7 @@ Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **ho
 - Las redes sociales deben empezar con `https://`.
 - Latitud y longitud son para el mapa: en Google Maps, haz clic derecho sobre el templo y copia los números.
 
-### 2.4 Actividades
+### 2.5 Actividades
 
 El calendario congregacional. Las tres próximas aparecen en la portada.
 
@@ -73,7 +82,7 @@ El calendario congregacional. Las tres próximas aparecen en la portada.
 
 Las actividades que ya pasaron **se ocultan solas**; no necesitas borrarlas.
 
-### 2.5 Sermones
+### 2.6 Sermones
 
 Cada sermón enlaza a su video de YouTube. El más reciente aparece en la portada.
 
@@ -84,12 +93,12 @@ Cada sermón enlaza a su video de YouTube. El más reciente aparece en la portad
 3. Si el enlace es corto (`https://youtu.be/AbCdEfGhIjK`), el código es lo que va después de la última `/`.
 4. Pega solo esos 11 caracteres en el campo **«Código del video de YouTube»**.
 
-### 2.6 Ministerios y pastorales
+### 2.7 Ministerios y pastorales
 
 Las tarjetas de la página «Vida de iglesia». Cada una lleva nombre, descripción breve, horario opcional y una foto con su
 descripción. El campo **Orden** define la posición (1 aparece primero).
 
-### 2.7 Recursos y lecturas
+### 2.8 Recursos y lecturas
 
 Documentos, enlaces y libros de la página «Recursos». Puedes subir un **PDF** o poner un enlace externo (`https://`).
 Si no hay ninguno, el sitio mostrará «disponible próximamente».

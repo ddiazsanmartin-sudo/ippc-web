@@ -26,6 +26,15 @@ export async function getVisitanos(): Promise<Visitanos> {
   return entry.data;
 }
 
+export type VidaDeIglesia = CollectionEntry<'vidaDeIglesia'>['data'];
+
+/** Textos y fotos de Vida de iglesia (src/content/ajustes/vida-de-iglesia.yaml). */
+export async function getVidaDeIglesia(): Promise<VidaDeIglesia> {
+  const entry = await getEntry('vidaDeIglesia', 'vida-de-iglesia');
+  if (!entry) throw new Error('Falta src/content/ajustes/vida-de-iglesia.yaml');
+  return entry.data;
+}
+
 /** El primer horario es el culto principal (el esquema exige al menos uno). */
 export function cultoPrincipal(sitio: Sitio): Sitio['horarios'][number] {
   const [culto] = sitio.horarios;

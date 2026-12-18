@@ -340,6 +340,66 @@ singletons:
           - { name: titulo, label: Título, widget: string, maxlength: 80 }
           - { name: texto, label: Texto, widget: text, maxlength: 300 }
 
+  - name: vida-de-iglesia
+    label: Página Vida de iglesia
+    icon: diversity_3
+    file: src/content/ajustes/vida-de-iglesia.yaml
+    fields:
+      - name: encabezado
+        label: Encabezado (arriba de todo)
+        widget: object
+        fields:
+          - *antetitulo
+          - *titulo
+          - { name: bajada, label: Bajada, widget: text, maxlength: 240, hint: 'Texto bajo el título' }
+          - {
+              name: imagen,
+              label: Foto de fondo,
+              widget: image,
+              media_folder: '',
+              public_folder: '',
+              accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+              hint: 'Horizontal, idealmente 1600 px de ancho o más',
+            }
+          - *alt
+      - name: ministerios
+        label: Sección "Ministerios y pastorales"
+        widget: object
+        collapsed: true
+        hint: 'Las tarjetas de cada ministerio se editan en la colección "Ministerios y pastorales".'
+        fields:
+          - *antetitulo
+          - *titulo
+          - { name: texto, label: Texto, widget: text, maxlength: 240 }
+      - name: actividades
+        label: Sección "Próximas actividades"
+        widget: object
+        collapsed: true
+        hint: 'Las próximas 6 actividades salen solas de la colección "Actividades".'
+        fields:
+          - *antetitulo
+          - *titulo
+          - { name: boton, label: Botón, widget: object, fields: *boton }
+      - name: galeria
+        label: Galería de fotos (al final de la página)
+        label_singular: Foto
+        widget: list
+        min: 4
+        max: 4
+        collapsed: true
+        summary: '{{fields.alt}}'
+        hint: 'Siempre son 4 fotos, en este orden: 1.ª y 2.ª horizontales, 3.ª vertical, 4.ª horizontal. Arrástralas para cambiar el orden.'
+        fields:
+          - {
+              name: imagen,
+              label: Foto,
+              widget: image,
+              media_folder: '',
+              public_folder: '',
+              accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+            }
+          - *alt
+
   - name: sitio
     label: Datos generales y horarios
     icon: settings
