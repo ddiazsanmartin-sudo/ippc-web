@@ -342,6 +342,69 @@ const quienesSomos = defineCollection({
     }),
 });
 
+/** Ítem con nombre y texto (pactos, doctrinas de la gracia, documentos confesionales). */
+const nombreTexto = (max: number) => z.object({ nombre: textoCorto(80), texto: textoCorto(max) });
+
+/** Textos e ilustraciones de Qué creemos (src/content/ajustes/que-creemos.yaml). */
+const queCreemos = defineCollection({
+  loader: singleton('que-creemos'),
+  schema: ({ image }) =>
+    z.object({
+      encabezado: z.object({
+        antetitulo: textoCorto(40),
+        titulo: textoCorto(80),
+        bajada: textoCorto(240),
+        imagen: image(),
+        alt: textoCorto(200),
+      }),
+      escritura: z.object({
+        menu,
+        ...seccion,
+        bajada: textoCorto(400),
+        lema: textoCorto(60),
+        imagen: image(),
+        alt: textoCorto(200),
+        atributos: z
+          .array(z.object({ titulo: textoCorto(60), texto: textoCorto(300) }))
+          .min(1)
+          .max(8),
+      }),
+      // Exactamente 3: se numeran I, II y III, y el tercero (Pacto de Gracia) va destacado.
+      pacto: z.object({
+        menu,
+        ...seccion,
+        bajada: textoCorto(400),
+        pactos: z.array(nombreTexto(400)).length(3),
+        cita: textoCorto(160),
+        nota: textoCorto(800),
+      }),
+      gracia: z.object({ menu, ...seccion, doctrinas: z.array(nombreTexto(300)).min(1).max(8) }),
+      confesiones: z.object({
+        menu,
+        ...seccion,
+        texto: textoCorto(200),
+        documentos: z.array(nombreTexto(200)).min(1).max(8),
+        nota: textoCorto(600),
+        boton,
+        imagen: image(),
+        alt: textoCorto(200),
+      }),
+      catolicidad: z.object({
+        menu,
+        ...seccion,
+        bajada: textoCorto(500),
+        texto: textoCorto(300),
+        credos: z
+          .array(z.object({ nombre: textoCorto(80) }))
+          .min(1)
+          .max(6),
+        imagen: image(),
+        alt: textoCorto(200),
+        pie: textoCorto(800),
+      }),
+    }),
+});
+
 const actividades = defineCollection({
   loader: folderPerEntry('./src/content/actividades'),
   schema: ({ image }) =>
@@ -418,6 +481,7 @@ export const collections = {
   paginaRecursos,
   paginaActividades,
   quienesSomos,
+  queCreemos,
   actividades,
   ministerios,
   sermones,

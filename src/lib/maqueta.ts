@@ -52,6 +52,10 @@ export const inventado = {
   quienesMisionTitulo: true,
   quienesGobiernoTitulo: true,
   quienesTribunales: new Set([2]),
+  /** Qué creemos: título y bajada del encabezado, y descripciones de documentos redactadas (por posición). */
+  queCreemosTitulo: true,
+  queCreemosBajada: true,
+  queCreemosDocumentos: new Set([1, 2, 3]),
 } as const;
 
 /** Clase CSS para marcar un elemento como inventado (o nada si la marca está desactivada). */

@@ -3,7 +3,7 @@
 # - Cada cambio guardado aquí es un commit en GitHub → CI valida → se publica solo.
 # - Los nombres de campos y límites DEBEN coincidir con src/content.config.ts:
 #   si algo no cuadra, el build falla y el sitio publicado no cambia.
-# - Desde dic. 2026 las páginas doctrinales también pasan al panel (Quiénes somos ya está): el CM es dueño
+# - Desde dic. 2026 las páginas doctrinales también pasan al panel (Quiénes somos y Qué creemos ya están): el CM es dueño
 #   de la app y publica sin aprobación previa del Consistorio (ver docs/ARQUITECTURA.md § Gobernanza).
 
 backend:
@@ -553,7 +553,7 @@ singletons:
                   label: Texto,
                   widget: text,
                   maxlength: 900,
-                  hint: 'Para destacar palabras, enciérralas entre dos asteriscos: **así** (negrita). Entre un asterisco: *así* (cursiva).',
+                  hint: &formato 'Para destacar palabras, enciérralas entre dos asteriscos: **así** (negrita). Entre un asterisco: *así* (cursiva).',
                 }
               - {
                   name: cita,
@@ -589,13 +589,7 @@ singletons:
         collapsed: true
         fields:
           - *antetitulo
-          - {
-              name: texto,
-              label: Texto,
-              widget: text,
-              maxlength: 600,
-              hint: 'Para destacar palabras, enciérralas entre dos asteriscos: **así** (negrita). Entre un asterisco: *así* (cursiva).',
-            }
+          - { name: texto, label: Texto, widget: text, maxlength: 600, hint: *formato }
           - { name: lema, label: Lema en latín, widget: string, maxlength: 120 }
       - name: historia
         label: Sección "Nuestra historia"
@@ -618,13 +612,7 @@ singletons:
               - { name: marca, label: Año o lugar, widget: string, maxlength: 12, hint: 'Por ejemplo: 2009, 1940-1982 o Ginebra' }
               - { name: titulo, label: Título, widget: string, maxlength: 80 }
               - { name: texto, label: Texto, widget: text, maxlength: 900 }
-          - {
-              name: cierre,
-              label: Texto final,
-              widget: text,
-              maxlength: 600,
-              hint: 'Para destacar palabras, enciérralas entre dos asteriscos: **así** (negrita). Entre un asterisco: *así* (cursiva).',
-            }
+          - { name: cierre, label: Texto final, widget: text, maxlength: 600, hint: *formato }
           - {
               name: imagen,
               label: Foto al costado,
@@ -780,6 +768,152 @@ singletons:
                       accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
                       hint: 'Cuadrada, de busto. Sin foto se muestran las iniciales.',
                     }
+
+  - name: que-creemos
+    label: Página Qué creemos
+    icon: menu_book
+    file: src/content/ajustes/que-creemos.yaml
+    fields:
+      - name: encabezado
+        label: Encabezado (arriba de todo)
+        widget: object
+        fields:
+          - *antetitulo
+          - *titulo
+          - { name: bajada, label: Bajada, widget: text, maxlength: 240, hint: 'Texto bajo el título' }
+          - {
+              name: imagen,
+              label: Foto de fondo,
+              widget: image,
+              media_folder: '',
+              public_folder: '',
+              accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+              hint: 'Horizontal, idealmente 1600 px de ancho o más',
+            }
+          - *alt
+      - name: escritura
+        label: Sección "La Escritura"
+        widget: object
+        collapsed: true
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - { name: bajada, label: Bajada, widget: text, maxlength: 400, hint: 'Texto bajo el título' }
+          - { name: lema, label: Lema en latín, widget: string, maxlength: 60 }
+          - &ilustracion {
+              name: imagen,
+              label: Ilustración,
+              widget: image,
+              media_folder: '',
+              public_folder: '',
+              accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+              hint: 'Las ilustraciones del sitio son dibujos en tonos azules sobre fondo transparente (PNG).',
+            }
+          - *alt
+          - name: atributos
+            label: Tarjetas
+            label_singular: Tarjeta
+            widget: list
+            min: 1
+            max: 8
+            summary: '{{fields.titulo}}'
+            fields:
+              - { name: titulo, label: Título, widget: string, maxlength: 60 }
+              - { name: texto, label: Texto, widget: text, maxlength: 300 }
+      - name: pacto
+        label: Sección "Teología pactual"
+        widget: object
+        collapsed: true
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - { name: bajada, label: Bajada, widget: text, maxlength: 400, hint: 'Texto bajo el título' }
+          - name: pactos
+            label: Pactos
+            label_singular: Pacto
+            widget: list
+            min: 3
+            max: 3
+            summary: '{{fields.nombre}}'
+            hint: 'Siempre son tres: se numeran I, II y III, y el tercero va destacado.'
+            fields:
+              - { name: nombre, label: Nombre, widget: string, maxlength: 80 }
+              - { name: texto, label: Texto, widget: text, maxlength: 400 }
+          - { name: cita, label: Cita destacada, widget: string, maxlength: 160 }
+          - { name: nota, label: Texto final, widget: text, maxlength: 800 }
+      - name: gracia
+        label: Sección "Doctrinas de la gracia"
+        widget: object
+        collapsed: true
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - name: doctrinas
+            label: Doctrinas
+            label_singular: Doctrina
+            widget: list
+            min: 1
+            max: 8
+            summary: '{{fields.nombre}}'
+            hint: 'Se numeran solas en el orden de la lista.'
+            fields:
+              - { name: nombre, label: Nombre, widget: string, maxlength: 80 }
+              - { name: texto, label: Texto, widget: text, maxlength: 300 }
+      - name: confesiones
+        label: Sección "Confesionalidad"
+        widget: object
+        collapsed: true
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - { name: texto, label: Texto bajo el título, widget: string, maxlength: 200 }
+          - name: documentos
+            label: Documentos
+            label_singular: Documento
+            widget: list
+            min: 1
+            max: 8
+            summary: '{{fields.nombre}}'
+            hint: 'Los archivos para descargar se cargan en la colección "Recursos y lecturas".'
+            fields:
+              - { name: nombre, label: Nombre, widget: string, maxlength: 80 }
+              - { name: texto, label: Texto, widget: string, maxlength: 200 }
+          - { name: nota, label: Texto final, widget: text, maxlength: 600, hint: *formato }
+          - { name: boton, label: Enlace, widget: object, fields: *boton }
+          - *ilustracion
+          - *alt
+      - name: catolicidad
+        label: Sección "Catolicidad"
+        widget: object
+        collapsed: true
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - { name: bajada, label: Bajada, widget: text, maxlength: 500, hint: 'Texto bajo el título' }
+          - { name: texto, label: Texto antes de los credos, widget: text, maxlength: 300 }
+          - name: credos
+            label: Credos
+            label_singular: Credo
+            widget: list
+            min: 1
+            max: 6
+            summary: '{{fields.nombre}}'
+            fields:
+              - { name: nombre, label: Nombre, widget: string, maxlength: 80 }
+          - *ilustracion
+          - *alt
+          - {
+              name: pie,
+              label: Texto bajo la ilustración,
+              widget: text,
+              maxlength: 800,
+              hint: 'Para destacar palabras: **negrita** o *cursiva*. Las palabras en griego se marcan solas para los lectores de pantalla.',
+            }
 
   - name: sitio
     label: Datos generales y horarios

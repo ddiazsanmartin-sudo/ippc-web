@@ -96,7 +96,20 @@ entre dos asteriscos se ven en negrita (`**Iglesia Presbiteriana**`) y entre un 
 **Citas bíblicas.** En los párrafos de Identidad y Gobierno, escribe la cita en su propio campo y sin paréntesis
 (por ejemplo `Hechos 20:17; Tito 1:5-9`). El sitio la pone entre paréntesis antes del punto final del párrafo.
 
-### 2.7 Datos generales y horarios
+### 2.7 Página Qué creemos
+
+| Sección | Qué puedes cambiar | Consejo |
+| --- | --- | --- |
+| **Encabezado** | Antetítulo, título, bajada y foto de fondo | Siempre completa la "Descripción de la foto" |
+| **La Escritura** | Nombre en el menú de la página, antetítulo, título, bajada, lema en latín, ilustración y tarjetas | |
+| **Teología pactual** | Bajada, los tres pactos, la cita destacada y el texto final | Siempre son tres pactos: se numeran I, II y III, y el tercero va destacado |
+| **Doctrinas de la gracia** | Las doctrinas (nombre y texto) | Se numeran solas en el orden de la lista |
+| **Confesionalidad** | Texto, documentos (nombre y texto), texto final, enlace e ilustración | Los PDF para descargar se cargan en "Recursos y lecturas" |
+| **Catolicidad** | Bajada, texto, credos, ilustración y el texto bajo ella | Las palabras en griego se marcan solas para los lectores de pantalla |
+
+Negrita y cursiva funcionan igual que en Quiénes somos: `**así**` y `*así*`.
+
+### 2.8 Datos generales y horarios
 
 Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **horarios de culto**.
 
@@ -105,7 +118,7 @@ Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **ho
 - Las redes sociales deben empezar con `https://`. Una red sin enlace no se muestra en el sitio (así partieron todas al lanzar).
 - Latitud y longitud son para el mapa: en Google Maps, haz clic derecho sobre el templo y copia los números.
 
-### 2.8 Actividades
+### 2.9 Actividades
 
 El calendario congregacional. Las tres próximas aparecen en la portada. Al lanzar el sitio la lista partió vacía: mientras no
 haya actividades próximas, el sitio muestra un aviso que invita a los cultos.
@@ -117,7 +130,7 @@ haya actividades próximas, el sitio muestra un aviso que invita a los cultos.
 
 Las actividades que ya pasaron **se ocultan solas**; no necesitas borrarlas.
 
-### 2.9 Sermones
+### 2.10 Sermones
 
 Cada sermón enlaza a su video de YouTube. El más reciente aparece en la portada. Al lanzar el sitio la lista partió vacía:
 mientras no haya sermones, esa sección no se muestra (ni en la portada ni en Recursos).
@@ -129,12 +142,12 @@ mientras no haya sermones, esa sección no se muestra (ni en la portada ni en Re
 3. Si el enlace es corto (`https://youtu.be/AbCdEfGhIjK`), el código es lo que va después de la última `/`.
 4. Pega solo esos 11 caracteres en el campo **«Código del video de YouTube»**.
 
-### 2.10 Ministerios y pastorales
+### 2.11 Ministerios y pastorales
 
 Las tarjetas de la página «Vida de iglesia». Cada una lleva nombre, descripción breve, horario opcional y una foto con su
 descripción. El campo **Orden** define la posición (1 aparece primero).
 
-### 2.11 Recursos y lecturas
+### 2.12 Recursos y lecturas
 
 Documentos, enlaces y libros de la página «Recursos». Puedes subir un **PDF** o poner un enlace externo (`https://`).
 Si no hay ninguno, el sitio mostrará «disponible próximamente».
@@ -143,8 +156,8 @@ Si no hay ninguno, el sitio mostrará «disponible próximamente».
 
 ## 3. Qué NO se edita desde el panel (y por qué)
 
-Los textos de **Qué creemos** y **Culto y sacramentos** todavía no están en el panel: se están sumando, igual que
-ya se hizo con **Quiénes somos**. Mientras tanto, si quieres cambiar algo en esas páginas, avísale al equipo técnico (§7).
+Los textos de **Culto y sacramentos** todavía no están en el panel: se están sumando, igual que ya se hizo con
+**Quiénes somos** y **Qué creemos**. Mientras tanto, si quieres cambiar algo en esa página, avísale al equipo técnico (§7).
 
 ---
 
