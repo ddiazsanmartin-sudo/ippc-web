@@ -46,6 +46,8 @@ export const inventado = {
   /** Visítanos: puntos de "Qué esperar" redactados (por posición en visitanos.yaml) y texto de contacto. */
   visitanosEsperar: new Set([0]),
   visitanosContacto: true,
+  /** Actividades: bajada del encabezado. */
+  actividadesBajada: true,
 } as const;
 
 /** Clase CSS para marcar un elemento como inventado (o nada si la marca está desactivada). */

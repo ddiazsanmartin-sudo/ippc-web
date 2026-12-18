@@ -469,6 +469,43 @@ singletons:
           - { name: instagram, label: Descripción de Instagram, widget: string, maxlength: 60 }
           - { name: facebook, label: Descripción de Facebook, widget: string, maxlength: 60 }
 
+  - name: pagina-actividades
+    label: Página Actividades
+    icon: event
+    file: src/content/ajustes/actividades.yaml
+    fields:
+      - name: encabezado
+        label: Encabezado (arriba de todo)
+        widget: object
+        fields:
+          - *antetitulo
+          - *titulo
+          - { name: bajada, label: Bajada, widget: text, maxlength: 240, hint: 'Texto bajo el título' }
+          - {
+              name: imagen,
+              label: Foto de fondo,
+              widget: image,
+              media_folder: '',
+              public_folder: '',
+              accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+              hint: 'Horizontal, idealmente 1600 px de ancho o más',
+            }
+          - *alt
+      - {
+          name: sin_actividades,
+          label: Aviso cuando no hay actividades próximas,
+          widget: text,
+          maxlength: 200,
+          hint: 'Se muestra en lugar del calendario. Las actividades se agregan en la colección "Actividades".',
+        }
+      - {
+          name: anteriores,
+          label: Título de la lista de actividades pasadas,
+          widget: string,
+          maxlength: 40,
+          hint: 'Se muestra al final, con la cantidad entre paréntesis, por ejemplo "Actividades anteriores (3)".',
+        }
+
   - name: sitio
     label: Datos generales y horarios
     icon: settings
