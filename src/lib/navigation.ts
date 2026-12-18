@@ -20,5 +20,11 @@ export const footerNav: NavItem[] = [
   { href: '/privacidad', label: 'Privacidad' },
 ];
 
+/**
+ * Ruta pública de una página. Con `build.format: 'file'`, Astro entrega en el build la ruta del archivo
+ * (`/index.html`, `/visitanos.html`), pero el sitio se sirve sin extensión (`/`, `/visitanos`).
+ */
+export const rutaLimpia = (pathname: string) => pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/') || '/';
+
 /** Marca como activo el ítem cuya ruta coincide o es prefijo de la actual. */
 export const isActive = (href: string, pathname: string) => pathname === href || pathname.startsWith(`${href}/`);
