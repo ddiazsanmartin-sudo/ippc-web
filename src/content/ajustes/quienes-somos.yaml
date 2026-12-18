@@ -1,0 +1,180 @@
+encabezado:
+  antetitulo: Quiénes somos
+  titulo: Una Iglesia Presbiteriana
+  bajada: 'Reformados, confesionales y presbiterianos: herederos de la fe que la Iglesia ha confesado desde los apóstoles hasta hoy.'
+  imagen: quienes-somos-encabezado.jpg
+  alt: Hermanos de la congregación cantando junto a la mesa de la comunión.
+identidad:
+  menu: Identidad
+  antetitulo: Nuestra identidad
+  titulo: Presbiterianos, reformados y confesionales
+  parrafos:
+    - texto: 'Somos una **Iglesia Presbiteriana**: gobernada por ancianos, en el orden que la Escritura enseña para el pueblo de Dios.'
+      cita: Hechos 20:17; Tito 1:5-9
+    - texto: 'Somos **confesionalmente reformados**: recibimos la Confesión de Fe de Westminster y sus catecismos como fiel resumen de la doctrina bíblica, siempre subordinados a la Escritura misma.'
+    - texto: Somos miembros de la **Iglesia Presbiteriana en América, Chile (IPaCh)**, unidos a otras congregaciones hermanas bajo un mismo gobierno eclesiástico.
+    - texto: Y nos reconocemos herederos de la tradición reformada histórica que nace de la Reforma protestante del siglo XVI, con Juan Calvino y los reformadores que le sucedieron, y que llegó a nuestras tierras a través de siglos de fidelidad de la iglesia presbiteriana y reformada en el mundo entero.
+mision:
+  menu: Misión y visión
+  antetitulo: Nuestra misión
+  titulo: Para qué existimos
+  puntos:
+    - icono: sparkle
+      titulo: Glorificar a Dios
+      texto: En todo lo que hacemos como iglesia y como creyentes.
+    - icono: megaphone
+      titulo: Proclamar el Evangelio
+      texto: De Jesucristo a nuestra ciudad y más allá.
+    - icono: book
+      titulo: Discipular
+      texto: En la sana doctrina, formando seguidores maduros de Cristo que conocen y aman la Palabra de Dios.
+    - icono: users
+      titulo: Vivir en comunidad pactual
+      texto: Como familia de fe unida por el pacto de gracia, cuidándonos unos a otros en amor.
+vision:
+  antetitulo: Nuestra visión
+  texto: Aspiramos a ser una iglesia *fiel a la Escritura* en cada área de su vida y enseñanza; *centrada en Cristo*, de modo que Él sea el corazón de nuestra predicación, adoración y vida comunitaria; y *reformada y siempre reformándose* según la Palabra de Dios.
+  lema: Ecclesia reformata, semper reformanda secundum verbum Dei
+historia:
+  menu: Historia
+  antetitulo: Nuestra historia
+  titulo: Dios siempre fiel a su Iglesia
+  bajada: No buscamos importar una visión ajena, sino redescubrir, a la luz de la Escritura, los dones que Dios ya había puesto en la iglesia local.
+  hitos:
+    - marca: 1940-1982
+      titulo: Raíces misioneras
+      texto: La obra presbiteriana en Chile recibe el impulso de la misión World Presbyterian Mission (WPM), cuyos misioneros apoyaron el surgimiento y desarrollo de la Iglesia Presbiteriana Nacional (IPNA). En 1982, esta misión fue integrada a Mission to the World (MTW).
+    - marca: '1980'
+      titulo: Nueva visión
+      texto: A mediados de los años 1980, la MAM reformuló su enfoque en Chile, formando un equipo con familias misioneras que se retiraron de la IPNA, junto a nuevos enviados. Su misión fue plantar iglesias en sectores acomodados y no alcanzados por el evangelio.
+    - marca: '2000'
+      titulo: Presbiterio provisional
+      texto: Los pastores y presbíteros de los equipos plantadores crearon un presbiterio provisional bajo la cobertura de la Iglesia Presbiteriana en América (PCA), con la meta de establecer una denominación chilena y plantar iglesias.
+    - marca: '2008'
+      titulo: Plantación en Maipú
+      texto: En agosto, el Presbiterio provisional comienza una obra de plantación en Maipú bajo el nombre de “Iglesia Reformada de Maipú”.
+    - marca: '2009'
+      titulo: Primer Consistorio
+      texto: La congregación de Maipú se constituye como Iglesia Particular con su primer Consistorio.
+    - marca: '2011'
+      titulo: Presbiterio Nacional
+      texto: En abril de 2011, el Presbiterio provisional se constituyó formalmente como Iglesia Presbiteriana en América, Chile (IPaCh), con cinco iglesias particularizadas y tres congregaciones adicionales.
+    - marca: '2012'
+      titulo: Renovación
+      texto: Renovamos nuestro consistorio y vivimos el traslado del pastor plantador.
+    - marca: '2015'
+      titulo: Iglesia Misión y refundación
+      texto: Tras la desintegración del consistorio, la congregación pasa a ser Iglesia Misión a cargo de su Pastor Titular. Comienza un profundo proceso de refundación y revitalización teológica, litúrgica y ministerial.
+    - marca: '2017'
+      titulo: Nuevos oficiales
+      texto: 'La revitalización avanza hacia la elección y ratificación de presbíteros, y luego de diáconos y asistentes diaconales: la congregación vuelve a constituirse como Iglesia Particular.'
+    - marca: '2019'
+      titulo: Un nuevo nombre
+      texto: 'El 15 de marzo, en asamblea congregacional, los miembros votan adoptar el nombre que llevamos hoy: Iglesia Presbiteriana «Pacto de Cristo».'
+    - marca: 2020 →
+      titulo: Vida de iglesia
+      texto: Nuestra congregación continúa creciendo en membresía y fortaleciendo su vida eclesiástica mediante la incorporación de nuevos oficiales, entre ellos presbíteros gobernantes y diáconos.
+  cierre: 'Seguimos, hasta hoy, en desarrollo: conscientes de que aún no somos todo lo que Dios quiere que seamos, pero agradecidos por su fidelidad, y comprometidos a seguir siendo una iglesia **bíblica, confesional, evangélica y misionera**, basada y empoderada por la presencia del Espíritu Santo.'
+  imagen: quienes-somos-templo.jpg
+  alt: Fachada del templo en Alberto Llona 456, Maipú.
+  ministerio:
+    titulo: Un ministerio en tres dimensiones
+    puntos:
+      - verbo: Enseña
+        texto: como Cristo, Profeta, enseña a su pueblo.
+      - verbo: Ministra
+        texto: como Cristo, Sacerdote, ama y sirve a su pueblo.
+      - verbo: Pastorea
+        texto: como Cristo, Rey, dirige y pastorea a su iglesia.
+obra_misionera:
+  menu: Obra misionera
+  titulo: Obra misionera
+  proyectos:
+    - hitos:
+        - marca: 2020-2022
+          titulo: Plantación en Chiloé
+          texto: Un grupo de hermanos de Chiloé, provenientes de la IEP, experimenta un despertar a las doctrinas de la gracia. En su búsqueda de enseñanza bíblica, llegan por providencia de Dios a los estudios online de nuestra congregación. Ante el crecimiento del grupo y su necesidad de acompañamiento pastoral, el Honorable Consistorio realiza una primera visita presencial y comienza a impulsar el proyecto de plantación en el archipiélago.
+        - marca: 2023-2025
+          titulo: Iglesia Misión
+          texto: En su responsabilidad como Iglesia Madre, la IPPC brinda apoyo económico y pastoral a la obra en Chiloé, enviando a un presbítero como suplente de púlpito. En 2025, este es instalado como pastor principal de la Iglesia Misión, que adopta el nombre de “Iglesia Presbiteriana de Chiloé”.
+    - hitos:
+        - marca: 2025-2026
+          titulo: Plantación en Los Andes
+          texto: En 2025, un grupo de hermanos de la ciudad de Los Andes solicita al Consistorio acompañamiento espiritual y manifiesta su deseo de establecer una comunidad presbiteriana en la ciudad. En 2026, se formaliza el proyecto de plantación, mediante un equipo de hermanos de la IPPC que visita la ciudad y dirige cultos y estudios bíblicos, con miras a consolidar una nueva iglesia particular.
+raices:
+  menu: Raíces
+  antetitulo: Nuestras raíces
+  titulo: De Ginebra a Escocia, y de allí a América
+  bajada: 'Nuestra historia como congregación se inserta en una historia mucho más larga: la de la Reforma protestante del siglo XVI.'
+  hitos:
+    - marca: '1520'
+      titulo: Martín Lutero
+      texto: Buscando ser fiel a la autoridad de la Escritura, se separa de la Iglesia de Roma e inicia un movimiento de renovación que pronto se extiende por toda Europa.
+    - marca: Ginebra
+      titulo: Juan Calvino
+      texto: El pastor francés se convierte en el gran maestro de las Iglesias Reformadas. Su enseñanza, centrada en la autoridad de la Escritura y la soberanía de Dios, forma a generaciones de líderes.
+    - marca: '1559'
+      titulo: John Knox y Escocia
+      texto: 'Discípulo de Calvino, regresa a Escocia para llevar la Reforma a su nación y da origen a la Iglesia de Escocia: raíz directa de nuestra herencia presbiteriana.'
+    - marca: América
+      titulo: Nuevo continente
+      texto: El presbiterianismo se establece en América del Norte con la organización de sus primeros presbiterios en 1706. En 1789 se constituye formalmente la Iglesia Presbiteriana en Estados Unidos (PCUSA). Tras divisiones institucionales durante el siglo XIX, las ramas del norte y del sur siguen caminos separados. En 1973, un sector conservador de la Iglesia Presbiteriana del Sur (PCUS) funda la Iglesia Presbiteriana en América (PCA), buscando preservar la fidelidad a las Escrituras y la herencia confesional reformada.
+    - marca: Chile
+      titulo: La expansión de la tradición presbiteriana
+      texto: La herencia reformada y presbiteriana llega a Chile mediante el trabajo misionero estadounidense. Posteriormente, la PCA, a través de su obra misionera Mission to the World (MTW), impulsa el establecimiento y fortalecimiento de iglesias presbiterianas en el país, contribuyendo al desarrollo de una nueva obra reformada en Chile.
+  imagen: quienes-somos-raices.png
+  alt: Cruz celta tallada en madera, símbolo de la herencia escocesa e irlandesa del presbiterianismo.
+  pie: De esa larga cadena de fidelidad heredamos nuestra confesión, nuestro gobierno por ancianos y nuestro compromiso con la Escritura como única autoridad.
+gobierno:
+  menu: Gobierno
+  antetitulo: Nuestro gobierno
+  titulo: Gobernados por ancianos, conectados entre iglesias
+  parrafos:
+    - texto: 'Nuestra iglesia se gobierna bajo el **sistema presbiteriano**, según el patrón del Nuevo Testamento: una pluralidad de ancianos gobierna cada congregación local, en lugar de un solo pastor o líder con autoridad absoluta.'
+    - texto: 'Es un gobierno **representativo y conexional**: cada congregación no actúa aislada, sino que está conectada y es responsable ante cuerpos eclesiásticos mayores, conforme al modelo del Concilio de Jerusalén.'
+      cita: Hechos 15
+  tribunales_titulo: Tribunales eclesiásticos de la IPaCh
+  tribunales:
+    - nombre: Sesión
+      texto: El gobierno de ancianos en cada congregación local.
+    - nombre: Presbiterio
+      texto: La unión regional de congregaciones.
+    - nombre: Sínodo
+      texto: La reunión de presbiterios.
+    - nombre: Asamblea General
+      texto: El cuerpo mayor que reúne a toda la denominación.
+oficiales:
+  menu: Oficiales
+  antetitulo: Consistorio y Junta Diaconal
+  titulo: Nuestros oficiales
+  grupos:
+    - titulo: Presbíteros
+      oficiales:
+        - nombre: Rev. Néstor Rubilar
+          cargo: Presbítero docente
+          foto: oficial-nestor-rubilar.jpg
+        - nombre: Elías Jeraldo
+          cargo: Presbítero gobernante
+          funcion: Presidente del Consistorio
+          foto: oficial-elias-jeraldo.jpg
+        - nombre: Darío Díaz
+          cargo: Presbítero gobernante
+          foto: oficial-dario-diaz.jpg
+        - nombre: Percy Pérez
+          cargo: Presbítero gobernante
+          foto: oficial-percy-perez.jpg
+    - titulo: Diáconos
+      oficiales:
+        - nombre: Claudio Albornoz
+          cargo: Diácono
+          foto: oficial-claudio-albornoz.jpg
+        - nombre: Efraín Carroza
+          cargo: Diácono
+          funcion: Presidente de la Junta Diaconal
+          foto: oficial-efrain-carroza.jpg
+        - nombre: Gabriel Díaz
+          cargo: Diácono
+          funcion: Tesorero
+          foto: oficial-gabriel-diaz.jpg
+        - nombre: Mauricio Jaque
+          cargo: Diácono

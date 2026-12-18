@@ -166,12 +166,14 @@ servidor de build (cubierto por tests).
 
 | Contenido | Quién lo edita | Cómo |
 | --- | --- | --- |
-| Aviso y textos, botones y fotos de Inicio, Visítanos, Vida de iglesia, Recursos y Actividades, horarios, actividades, sermones, ministerios, recursos | Community manager | Panel `/admin` |
-| Textos doctrinales y confesionales (Quiénes somos, Qué creemos, Culto y sacramentos) | Equipo técnico, con aprobación del Consistorio | Pull Request con revisión obligatoria (`CODEOWNERS`) |
+| Aviso y textos, botones y fotos de Inicio, Visítanos, Vida de iglesia, Recursos, Actividades y Quiénes somos (incluidos los oficiales), horarios, actividades, sermones, ministerios, recursos | Community manager | Panel `/admin` |
+| Textos de Qué creemos y Culto y sacramentos, mientras pasan al panel | Equipo técnico | Pull Request |
 
-Los textos doctrinales quedan **fuera del panel a propósito**: su modificación es una decisión del gobierno de la
-iglesia, no una tarea de difusión. `.github/CODEOWNERS` lo formaliza (requiere activar «Require review from Code Owners»
-en la protección de `main`; los nombres de equipo son de ejemplo hasta crear la organización):
+**Decisión de Daniel (dic. 2026):** el community manager (Jota) es dueño de la app y puede publicar contenido, también
+el doctrinal, sin pedir aprobación previa al Consistorio. Por eso las páginas doctrinales pasan al panel una por una
+(Quiénes somos ya está). El esquema original, con revisión del Consistorio, queda escrito como referencia en
+`.github/CODEOWNERS` para cuando exista la organización; si algún día se quiere volver a exigir, habría que apuntarlo a
+los archivos de `src/content/ajustes/` y activar el flujo editorial (ver la nota al final):
 
 | Ruta | Revisores |
 | --- | --- |
@@ -228,7 +230,7 @@ el plan pagado de Workers parte en USD 5/mes.
 | Redes sociales | URLs reales de YouTube, Instagram y Facebook (*por definir*). Mientras tanto quedan vacías y el sitio no las muestra |
 | Teléfono | ¿Se publica un teléfono de contacto? |
 | Logos | Los archivos «SVG» entregados contienen imágenes PNG incrustadas; conviene obtener los vectoriales originales |
-| Oficiales | Falta la foto de Mauricio Jaque (hoy se muestran sus iniciales). Basta guardarla como `src/assets/oficiales/mauricio-jaque.jpg` (cuadrada, busto) |
+| Oficiales | Falta la foto de Mauricio Jaque (hoy se muestran sus iniciales). Se sube desde el panel: "Página Quiénes somos", sección "Nuestros oficiales" (cuadrada, busto) |
 | Recursos | PDFs autorizados de la Confesión y los Catecismos de Westminster; validar lecturas recomendadas |
 | Política de privacidad | Publicada en el lanzamiento (dic. 2026) sin el aviso de borrador, por decisión de Daniel. Sigue pendiente la revisión del Consistorio y, idealmente, asesoría legal (#40) |
 | Fotos de menores | Se retiraron las fotos con niños pequeños reconocibles (actividad frente a la congregación, Escuela Dominical y Evangelismo) hasta tener la autorización de sus padres. Siguen la de Pastoral juvenil (adolescentes) y la del coro (una guagua en brazos) |

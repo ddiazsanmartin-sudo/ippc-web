@@ -242,6 +242,106 @@ const paginaActividades = defineCollection({
     }),
 });
 
+/** Hito de una línea de tiempo (historia, obra misionera y raíces). */
+const hito = z.object({ marca: textoCorto(12), titulo: textoCorto(80), texto: textoCorto(900) });
+/**
+ * Párrafo con formato mínimo (**negrita** y *cursiva*, ver src/lib/formato.ts) y una cita bíblica opcional,
+ * que la página muestra entre paréntesis antes del punto final.
+ */
+const parrafo = z.object({ texto: textoCorto(900), cita: textoCorto(80).optional() });
+
+/** Textos, fotos y oficiales de Quiénes somos (src/content/ajustes/quienes-somos.yaml). */
+const quienesSomos = defineCollection({
+  loader: singleton('quienes-somos'),
+  schema: ({ image }) =>
+    z.object({
+      encabezado: z.object({
+        antetitulo: textoCorto(40),
+        titulo: textoCorto(80),
+        bajada: textoCorto(240),
+        imagen: image(),
+        alt: textoCorto(200),
+      }),
+      identidad: z.object({ menu, ...seccion, parrafos: z.array(parrafo).min(1).max(8) }),
+      mision: z.object({
+        menu,
+        ...seccion,
+        puntos: z
+          .array(z.object({ icono, titulo: textoCorto(60), texto: textoCorto(200) }))
+          .min(1)
+          .max(6),
+      }),
+      vision: z.object({ antetitulo: textoCorto(40), texto: textoCorto(600), lema: textoCorto(120) }),
+      historia: z.object({
+        menu,
+        ...seccion,
+        bajada: textoCorto(300),
+        hitos: z.array(hito).min(1).max(30),
+        cierre: textoCorto(600),
+        imagen: image(),
+        alt: textoCorto(200),
+        ministerio: z.object({
+          titulo: textoCorto(80),
+          puntos: z
+            .array(z.object({ verbo: textoCorto(30), texto: textoCorto(120) }))
+            .min(1)
+            .max(6),
+        }),
+      }),
+      obra_misionera: z.object({
+        menu,
+        titulo: textoCorto(80),
+        proyectos: z
+          .array(z.object({ hitos: z.array(hito).min(1).max(10) }))
+          .min(1)
+          .max(6),
+      }),
+      raices: z.object({
+        menu,
+        ...seccion,
+        bajada: textoCorto(300),
+        hitos: z.array(hito).min(1).max(15),
+        imagen: image(),
+        alt: textoCorto(200),
+        pie: textoCorto(300),
+      }),
+      gobierno: z.object({
+        menu,
+        ...seccion,
+        parrafos: z.array(parrafo).min(1).max(6),
+        tribunales_titulo: textoCorto(80),
+        tribunales: z
+          .array(z.object({ nombre: textoCorto(40), texto: textoCorto(160) }))
+          .min(1)
+          .max(6),
+      }),
+      oficiales: z.object({
+        menu,
+        ...seccion,
+        grupos: z
+          .array(
+            z.object({
+              titulo: textoCorto(60),
+              oficiales: z
+                .array(
+                  z.object({
+                    nombre: textoCorto(60),
+                    cargo: textoCorto(60),
+                    funcion: textoCorto(60).optional(),
+                    // Sin foto se muestran las iniciales.
+                    foto: image().optional(),
+                  }),
+                )
+                .min(1)
+                .max(20),
+            }),
+          )
+          .min(1)
+          .max(4),
+      }),
+    }),
+});
+
 const actividades = defineCollection({
   loader: folderPerEntry('./src/content/actividades'),
   schema: ({ image }) =>
@@ -317,6 +417,7 @@ export const collections = {
   vidaDeIglesia,
   paginaRecursos,
   paginaActividades,
+  quienesSomos,
   actividades,
   ministerios,
   sermones,

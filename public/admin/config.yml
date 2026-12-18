@@ -3,8 +3,8 @@
 # - Cada cambio guardado aquí es un commit en GitHub → CI valida → se publica solo.
 # - Los nombres de campos y límites DEBEN coincidir con src/content.config.ts:
 #   si algo no cuadra, el build falla y el sitio publicado no cambia.
-# - Los textos doctrinales (Qué creemos, Quiénes somos…) NO se editan aquí a propósito:
-#   se modifican vía Pull Request con revisión (ver docs/ARQUITECTURA.md § Gobernanza).
+# - Desde dic. 2026 las páginas doctrinales también pasan al panel (Quiénes somos ya está): el CM es dueño
+#   de la app y publica sin aprobación previa del Consistorio (ver docs/ARQUITECTURA.md § Gobernanza).
 
 backend:
   name: github
@@ -508,6 +508,278 @@ singletons:
           maxlength: 40,
           hint: 'Se muestra al final, con la cantidad entre paréntesis, por ejemplo "Actividades anteriores (3)".',
         }
+
+  - name: quienes-somos
+    label: Página Quiénes somos
+    icon: groups
+    file: src/content/ajustes/quienes-somos.yaml
+    fields:
+      - name: encabezado
+        label: Encabezado (arriba de todo)
+        widget: object
+        fields:
+          - *antetitulo
+          - *titulo
+          - { name: bajada, label: Bajada, widget: text, maxlength: 240, hint: 'Texto bajo el título' }
+          - {
+              name: imagen,
+              label: Foto de fondo,
+              widget: image,
+              media_folder: '',
+              public_folder: '',
+              accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+              hint: 'Horizontal, idealmente 1600 px de ancho o más',
+            }
+          - *alt
+      - name: identidad
+        label: Sección "Nuestra identidad"
+        widget: object
+        collapsed: true
+        hint: 'El primer párrafo se muestra más grande. Los logos de la iglesia y de la denominación son fijos.'
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - name: parrafos
+            label: Párrafos
+            label_singular: Párrafo
+            widget: list
+            min: 1
+            max: 8
+            summary: '{{fields.texto}}'
+            fields: &parrafo
+              - {
+                  name: texto,
+                  label: Texto,
+                  widget: text,
+                  maxlength: 900,
+                  hint: 'Para destacar palabras, enciérralas entre dos asteriscos: **así** (negrita). Entre un asterisco: *así* (cursiva).',
+                }
+              - {
+                  name: cita,
+                  label: Cita bíblica (opcional),
+                  widget: string,
+                  required: false,
+                  maxlength: 80,
+                  hint: 'Sin paréntesis, por ejemplo: Hechos 20:17; Tito 1:5-9. Se muestra entre paréntesis antes del punto final del párrafo.',
+                }
+      - name: mision
+        label: Sección "Nuestra misión"
+        widget: object
+        collapsed: true
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - name: puntos
+            label: Tarjetas
+            label_singular: Tarjeta
+            widget: list
+            min: 1
+            max: 6
+            summary: '{{fields.titulo}}'
+            hint: 'Se numeran solas (01, 02, ...) en el orden de la lista.'
+            fields:
+              - *icono
+              - { name: titulo, label: Título, widget: string, maxlength: 60 }
+              - { name: texto, label: Texto, widget: text, maxlength: 200 }
+      - name: vision
+        label: Sección "Nuestra visión" (bajo la misión)
+        widget: object
+        collapsed: true
+        fields:
+          - *antetitulo
+          - {
+              name: texto,
+              label: Texto,
+              widget: text,
+              maxlength: 600,
+              hint: 'Para destacar palabras, enciérralas entre dos asteriscos: **así** (negrita). Entre un asterisco: *así* (cursiva).',
+            }
+          - { name: lema, label: Lema en latín, widget: string, maxlength: 120 }
+      - name: historia
+        label: Sección "Nuestra historia"
+        widget: object
+        collapsed: true
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - { name: bajada, label: Bajada, widget: text, maxlength: 300, hint: 'Texto bajo el título' }
+          - name: hitos
+            label: Línea de tiempo
+            label_singular: Hito
+            widget: list
+            min: 1
+            max: 30
+            summary: '{{fields.marca}}: {{fields.titulo}}'
+            hint: 'En orden cronológico. Arrástralos desde la barra gris para cambiar el orden.'
+            fields: &hito
+              - { name: marca, label: Año o lugar, widget: string, maxlength: 12, hint: 'Por ejemplo: 2009, 1940-1982 o Ginebra' }
+              - { name: titulo, label: Título, widget: string, maxlength: 80 }
+              - { name: texto, label: Texto, widget: text, maxlength: 900 }
+          - {
+              name: cierre,
+              label: Texto final,
+              widget: text,
+              maxlength: 600,
+              hint: 'Para destacar palabras, enciérralas entre dos asteriscos: **así** (negrita). Entre un asterisco: *así* (cursiva).',
+            }
+          - {
+              name: imagen,
+              label: Foto al costado,
+              widget: image,
+              media_folder: '',
+              public_folder: '',
+              accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+              hint: 'Horizontal',
+            }
+          - *alt
+          - name: ministerio
+            label: Recuadro "Un ministerio en tres dimensiones" (bajo la foto)
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: string, maxlength: 80 }
+              - name: puntos
+                label: Puntos
+                label_singular: Punto
+                widget: list
+                min: 1
+                max: 6
+                summary: '{{fields.verbo}}'
+                fields:
+                  - {
+                      name: verbo,
+                      label: Palabra destacada,
+                      widget: string,
+                      maxlength: 30,
+                      hint: 'Se muestra en negrita, por ejemplo: Enseña',
+                    }
+                  - { name: texto, label: Texto, widget: string, maxlength: 120 }
+      - name: obra_misionera
+        label: Sección "Obra misionera" (dentro de la historia)
+        widget: object
+        collapsed: true
+        fields:
+          - *menu
+          - *titulo
+          - name: proyectos
+            label: Proyectos
+            label_singular: Proyecto
+            widget: list
+            min: 1
+            max: 6
+            hint: 'Cada proyecto tiene su propia línea de tiempo.'
+            fields:
+              - name: hitos
+                label: Línea de tiempo
+                label_singular: Hito
+                widget: list
+                min: 1
+                max: 10
+                summary: '{{fields.marca}}: {{fields.titulo}}'
+                fields: *hito
+      - name: raices
+        label: Sección "Nuestras raíces"
+        widget: object
+        collapsed: true
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - { name: bajada, label: Bajada, widget: text, maxlength: 300, hint: 'Texto bajo el título' }
+          - name: hitos
+            label: Línea de tiempo
+            label_singular: Hito
+            widget: list
+            min: 1
+            max: 15
+            summary: '{{fields.marca}}: {{fields.titulo}}'
+            fields: *hito
+          - {
+              name: imagen,
+              label: Imagen al costado,
+              widget: image,
+              media_folder: '',
+              public_folder: '',
+              accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+              hint: 'Vertical. Hoy es la cruz celta tallada en madera.',
+            }
+          - *alt
+          - { name: pie, label: Texto bajo la imagen, widget: text, maxlength: 300 }
+      - name: gobierno
+        label: Sección "Nuestro gobierno"
+        widget: object
+        collapsed: true
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - name: parrafos
+            label: Párrafos
+            label_singular: Párrafo
+            widget: list
+            min: 1
+            max: 6
+            summary: '{{fields.texto}}'
+            fields: *parrafo
+          - { name: tribunales_titulo, label: Título de los tribunales, widget: string, maxlength: 80 }
+          - name: tribunales
+            label: Tribunales eclesiásticos
+            label_singular: Tribunal
+            widget: list
+            min: 1
+            max: 6
+            summary: '{{fields.nombre}}'
+            hint: 'Del más local al más amplio: se dibujan como una escalera.'
+            fields:
+              - { name: nombre, label: Nombre, widget: string, maxlength: 40 }
+              - { name: texto, label: Texto, widget: string, maxlength: 160 }
+      - name: oficiales
+        label: Sección "Nuestros oficiales"
+        widget: object
+        collapsed: true
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - name: grupos
+            label: Grupos
+            label_singular: Grupo
+            widget: list
+            min: 1
+            max: 4
+            summary: '{{fields.titulo}}'
+            fields:
+              - { name: titulo, label: Nombre del grupo, widget: string, maxlength: 60, hint: 'Por ejemplo: Presbíteros' }
+              - name: oficiales
+                label: Oficiales
+                label_singular: Oficial
+                widget: list
+                min: 1
+                max: 20
+                summary: '{{fields.nombre}}'
+                fields:
+                  - { name: nombre, label: Nombre, widget: string, maxlength: 60 }
+                  - { name: cargo, label: Cargo, widget: string, maxlength: 60, hint: 'Por ejemplo: Presbítero gobernante' }
+                  - {
+                      name: funcion,
+                      label: Función (opcional),
+                      widget: string,
+                      required: false,
+                      maxlength: 60,
+                      hint: 'Por ejemplo: Presidente del Consistorio',
+                    }
+                  - {
+                      name: foto,
+                      label: Foto (opcional),
+                      widget: image,
+                      required: false,
+                      media_folder: '',
+                      public_folder: '',
+                      accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+                      hint: 'Cuadrada, de busto. Sin foto se muestran las iniciales.',
+                    }
 
   - name: sitio
     label: Datos generales y horarios
