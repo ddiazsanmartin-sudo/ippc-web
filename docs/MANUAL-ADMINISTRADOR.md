@@ -62,7 +62,14 @@ en la flecha de cada una para abrirla.
 | **Próximas actividades** | Antetítulo, título y botón | Las 6 próximas actividades salen solas de la colección "Actividades" |
 | **Galería de fotos** | Las 4 fotos del final de la página y sus descripciones | Siempre son 4, en este orden: la 1.ª y la 2.ª horizontales, la 3.ª vertical y la 4.ª horizontal |
 
-### 2.4 Datos generales y horarios
+### 2.4 Página Recursos
+
+| Sección | Qué puedes cambiar | Consejo |
+| --- | --- | --- |
+| **Encabezado** | Antetítulo, título, bajada y foto de fondo | Siempre completa la "Descripción de la foto" |
+| **Sermones, Documentos, Lecturas recomendadas y Redes sociales** | En cada una: el nombre corto en el menú de la página, el antetítulo y el título. En Documentos, también el texto; en Sermones, el texto del enlace a YouTube; en Redes sociales, la descripción de cada red | Los sermones, documentos y libros se agregan en sus colecciones ("Sermones" y "Recursos y lecturas"). Los enlaces de las redes se cambian en "Datos generales y horarios" |
+
+### 2.5 Datos generales y horarios
 
 Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **horarios de culto**.
 
@@ -71,7 +78,7 @@ Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **ho
 - Las redes sociales deben empezar con `https://`.
 - Latitud y longitud son para el mapa: en Google Maps, haz clic derecho sobre el templo y copia los números.
 
-### 2.5 Actividades
+### 2.6 Actividades
 
 El calendario congregacional. Las tres próximas aparecen en la portada.
 
@@ -82,7 +89,7 @@ El calendario congregacional. Las tres próximas aparecen en la portada.
 
 Las actividades que ya pasaron **se ocultan solas**; no necesitas borrarlas.
 
-### 2.6 Sermones
+### 2.7 Sermones
 
 Cada sermón enlaza a su video de YouTube. El más reciente aparece en la portada.
 
@@ -93,12 +100,12 @@ Cada sermón enlaza a su video de YouTube. El más reciente aparece en la portad
 3. Si el enlace es corto (`https://youtu.be/AbCdEfGhIjK`), el código es lo que va después de la última `/`.
 4. Pega solo esos 11 caracteres en el campo **«Código del video de YouTube»**.
 
-### 2.7 Ministerios y pastorales
+### 2.8 Ministerios y pastorales
 
 Las tarjetas de la página «Vida de iglesia». Cada una lleva nombre, descripción breve, horario opcional y una foto con su
 descripción. El campo **Orden** define la posición (1 aparece primero).
 
-### 2.8 Recursos y lecturas
+### 2.9 Recursos y lecturas
 
 Documentos, enlaces y libros de la página «Recursos». Puedes subir un **PDF** o poner un enlace externo (`https://`).
 Si no hay ninguno, el sitio mostrará «disponible próximamente».

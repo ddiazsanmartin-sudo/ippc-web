@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import biblia from '@/assets/fotos/biblia-abierta.jpg';
 import Icon, { type IconName } from '@/components/Icon.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import SectionHead from '@/components/SectionHead.astro';
@@ -9,9 +8,12 @@ import SubNav from '@/components/SubNav.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { inventado, marca } from '@/lib/maqueta';
 import { formatCalendarDate } from '@/lib/dates';
-import { getSitio } from '@/lib/content';
+import { getPaginaRecursos, getSitio } from '@/lib/content';
 
+// Textos y foto: src/content/ajustes/recursos.yaml (panel: "Página Recursos").
+// Sermones, documentos y lecturas: sus colecciones. Enlaces de redes: sitio.yaml.
 const sitio = await getSitio();
+const pagina = await getPaginaRecursos();
 const sermones = (await getCollection('sermones')).sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
 const [destacado, ...anteriores] = sermones;
 const recursos = (await getCollection('recursos')).sort((a, b) => a.data.orden - b.data.orden);
@@ -20,9 +22,9 @@ const libros = recursos.filter((r) => r.data.tipo === 'Libro');
 
 const redes = (
   [
-    ['youtube', 'YouTube', 'Sermones y cultos grabados', sitio.redes.youtube],
-    ['instagram', 'Instagram', 'Avisos y vida de la congregación', sitio.redes.instagram],
-    ['facebook', 'Facebook', 'Noticias y actividades', sitio.redes.facebook],
+    ['youtube', 'YouTube', pagina.redes.youtube, sitio.redes.youtube],
+    ['instagram', 'Instagram', pagina.redes.instagram, sitio.redes.instagram],
+    ['facebook', 'Facebook', pagina.redes.facebook, sitio.redes.facebook],
   ] as [IconName, string, string, string | undefined][]
 ).filter(([, , , url]) => !!url);
 ---
@@ -32,26 +34,26 @@ const redes = (
   description="Sermones, Confesión de Fe y Catecismos de Westminster, artículos y lecturas recomendadas para profundizar en la fe reformada."
 >
   <PageHeader
-    eyebrow="Recursos"
-    title="Para conocer más de nuestra fe"
-    lead="Sermones, documentos confesionales y lecturas recomendadas para crecer en el conocimiento de Dios."
-    image={biblia}
-    alt="Biblia abierta sobre la mesa de la comunión."
+    eyebrow={pagina.encabezado.antetitulo}
+    title={pagina.encabezado.titulo}
+    lead={pagina.encabezado.bajada}
+    image={pagina.encabezado.imagen}
+    alt={pagina.encabezado.alt}
   />
 
   <SubNav
     items={[
-      { href: '#sermones', label: 'Sermones' },
-      { href: '#documentos', label: 'Documentos' },
-      { href: '#lecturas', label: 'Lecturas' },
-      { href: '#redes', label: 'Redes sociales' },
+      { href: '#sermones', label: pagina.sermones.menu },
+      { href: '#documentos', label: pagina.documentos.menu },
+      { href: '#lecturas', label: pagina.lecturas.menu },
+      { href: '#redes', label: pagina.redes.menu },
     ]}
   />
 
   {destacado && (
     <section class="section" aria-labelledby="sermones">
       <div class="container">
-        <SectionHead eyebrow="Predicación" title="Sermones" id="sermones" />
+        <SectionHead eyebrow={pagina.sermones.antetitulo} title={pagina.sermones.titulo} id="sermones" />
         <div class="sermons">
           <SermonPlayer sermon={destacado} />
           <ol class="sermon-list" role="list">
@@ -73,7 +75,7 @@ const redes = (
             {sitio.redes.youtube && (
               <li>
                 <a href={sitio.redes.youtube} rel="noopener noreferrer" target="_blank" class="sermon-list__more">
-                  <Icon name="youtube" /> Ver todos en YouTube
+                  <Icon name="youtube" /> {pagina.sermones.enlace_youtube}
                 </a>
               </li>
             )}
@@ -85,8 +87,8 @@ const redes = (
 
   <section class="section section--cream" aria-labelledby="documentos">
     <div class="container">
-      <SectionHead eyebrow="Confesión y catecismos" title="Documentos" id="documentos">
-        <p>Las confesiones están siempre subordinadas a la Escritura, la cual es nuestra única regla infalible de fe y conducta.</p>
+      <SectionHead eyebrow={pagina.documentos.antetitulo} title={pagina.documentos.titulo} id="documentos">
+        <p>{pagina.documentos.texto}</p>
       </SectionHead>
       <ul class="resources" role="list">
         {documentos.map((r) => (
@@ -113,7 +115,7 @@ const redes = (
 
   <section class="section" aria-labelledby="lecturas">
     <div class="container">
-      <SectionHead eyebrow="Para profundizar" title="Lecturas recomendadas" id="lecturas" />
+      <SectionHead eyebrow={pagina.lecturas.antetitulo} title={pagina.lecturas.titulo} id="lecturas" />
       <ul class="books" role="list">
         {libros.map((r) => (
           <li class={marca(inventado.recursos.has(r.id))}>
@@ -132,7 +134,7 @@ const redes = (
   {redes.length > 0 && (
     <section class="section section--navy section--tight" aria-labelledby="redes">
       <div class="container">
-        <SectionHead eyebrow="Síguenos" title="Redes sociales" id="redes" center />
+        <SectionHead eyebrow={pagina.redes.antetitulo} title={pagina.redes.titulo} id="redes" center />
         <ul class:list={['social', marca(inventado.redes)]} role="list">
           {redes.map(([icon, nombre, texto, url]) => (
             <li>

@@ -400,6 +400,75 @@ singletons:
             }
           - *alt
 
+  - name: pagina-recursos
+    label: Página Recursos
+    icon: library_books
+    file: src/content/ajustes/recursos.yaml
+    fields:
+      - name: encabezado
+        label: Encabezado (arriba de todo)
+        widget: object
+        fields:
+          - *antetitulo
+          - *titulo
+          - { name: bajada, label: Bajada, widget: text, maxlength: 240, hint: 'Texto bajo el título' }
+          - {
+              name: imagen,
+              label: Foto de fondo,
+              widget: image,
+              media_folder: '',
+              public_folder: '',
+              accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+              hint: 'Horizontal, idealmente 1600 px de ancho o más',
+            }
+          - *alt
+      - name: sermones
+        label: Sección "Sermones"
+        widget: object
+        collapsed: true
+        hint: 'Los sermones se agregan en la colección "Sermones". El enlace a YouTube viene de "Datos generales y horarios".'
+        fields:
+          - &menu
+            name: menu
+            label: Nombre en el menú de la página
+            widget: string
+            maxlength: 24
+            hint: 'Nombre corto en la barra de enlaces bajo el encabezado'
+          - *antetitulo
+          - *titulo
+          - { name: enlace_youtube, label: Texto del enlace a YouTube, widget: string, maxlength: 40 }
+      - name: documentos
+        label: Sección "Documentos"
+        widget: object
+        collapsed: true
+        hint: 'Los documentos (confesiones, catecismos, artículos y enlaces) se agregan en la colección "Recursos y lecturas".'
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - { name: texto, label: Texto, widget: text, maxlength: 240 }
+      - name: lecturas
+        label: Sección "Lecturas recomendadas"
+        widget: object
+        collapsed: true
+        hint: 'Los libros se agregan en la colección "Recursos y lecturas", con tipo "Libro".'
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+      - name: redes
+        label: Sección "Redes sociales"
+        widget: object
+        collapsed: true
+        hint: 'Los enlaces de cada red se cambian en "Datos generales y horarios". Si una red no tiene enlace, no se muestra.'
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - { name: youtube, label: Descripción de YouTube, widget: string, maxlength: 60 }
+          - { name: instagram, label: Descripción de Instagram, widget: string, maxlength: 60 }
+          - { name: facebook, label: Descripción de Facebook, widget: string, maxlength: 60 }
+
   - name: sitio
     label: Datos generales y horarios
     icon: settings

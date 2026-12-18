@@ -1,0 +1,27 @@
+encabezado:
+  antetitulo: Recursos
+  titulo: Para conocer más de nuestra fe
+  bajada: Sermones, documentos confesionales y lecturas recomendadas para crecer en el conocimiento de Dios.
+  imagen: recursos-encabezado.jpg
+  alt: Biblia abierta sobre la mesa de la comunión.
+sermones:
+  menu: Sermones
+  antetitulo: Predicación
+  titulo: Sermones
+  enlace_youtube: Ver todos en YouTube
+documentos:
+  menu: Documentos
+  antetitulo: Confesión y catecismos
+  titulo: Documentos
+  texto: Las confesiones están siempre subordinadas a la Escritura, la cual es nuestra única regla infalible de fe y conducta.
+lecturas:
+  menu: Lecturas
+  antetitulo: Para profundizar
+  titulo: Lecturas recomendadas
+redes:
+  menu: Redes sociales
+  antetitulo: Síguenos
+  titulo: Redes sociales
+  youtube: Sermones y cultos grabados
+  instagram: Avisos y vida de la congregación
+  facebook: Noticias y actividades

@@ -192,6 +192,36 @@ const vidaDeIglesia = defineCollection({
     }),
 });
 
+/**
+ * Textos y foto de la página Recursos (src/content/ajustes/recursos.yaml). Los sermones, documentos y
+ * lecturas salen de sus colecciones; los enlaces de redes sociales, de `sitio`.
+ * `menu` es el nombre corto de cada sección en el menú interno de la página.
+ */
+const menu = textoCorto(24);
+const paginaRecursos = defineCollection({
+  loader: singleton('recursos'),
+  schema: ({ image }) =>
+    z.object({
+      encabezado: z.object({
+        antetitulo: textoCorto(40),
+        titulo: textoCorto(80),
+        bajada: textoCorto(240),
+        imagen: image(),
+        alt: textoCorto(200),
+      }),
+      sermones: z.object({ menu, ...seccion, enlace_youtube: textoCorto(40) }),
+      documentos: z.object({ menu, ...seccion, texto: textoCorto(240) }),
+      lecturas: z.object({ menu, ...seccion }),
+      redes: z.object({
+        menu,
+        ...seccion,
+        youtube: textoCorto(60),
+        instagram: textoCorto(60),
+        facebook: textoCorto(60),
+      }),
+    }),
+});
+
 const actividades = defineCollection({
   loader: folderPerEntry('./src/content/actividades'),
   schema: ({ image }) =>
@@ -260,4 +290,4 @@ const recursos = defineCollection({
   }),
 });
 
-export const collections = { sitio, inicio, visitanos, vidaDeIglesia, actividades, ministerios, sermones, recursos };
+export const collections = { sitio, inicio, visitanos, vidaDeIglesia, paginaRecursos, actividades, ministerios, sermones, recursos };
