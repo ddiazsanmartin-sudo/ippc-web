@@ -43,11 +43,11 @@ const redes = (
 
   <SubNav
     items={[
-      { href: '#sermones', label: pagina.sermones.menu },
-      { href: '#documentos', label: pagina.documentos.menu },
-      { href: '#lecturas', label: pagina.lecturas.menu },
-      { href: '#redes', label: pagina.redes.menu },
-    ]}
+      destacado && { href: '#sermones' as const, label: pagina.sermones.menu },
+      { href: '#documentos' as const, label: pagina.documentos.menu },
+      { href: '#lecturas' as const, label: pagina.lecturas.menu },
+      redes.length > 0 && { href: '#redes' as const, label: pagina.redes.menu },
+    ].filter((item) => !!item)}
   />
 
   {destacado && (

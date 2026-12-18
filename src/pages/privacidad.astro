@@ -18,11 +18,6 @@ const actualizado = '26 de octubre de 2026';
         <p class="lead">Última actualización: {actualizado}.</p>
       </SectionHead>
 
-      <p class="draft" role="note">
-        <strong>Borrador para revisión.</strong> Este texto fue preparado conforme a la Ley N° 19.628 y a la Ley N° 21.719 sobre protección
-        de datos personales, y debe ser revisado por el Consistorio y, idealmente, por un asesor legal antes de publicarse.
-      </p>
-
       <h2>1. Responsable</h2>
       <p>
         {sitio.nombre}, con domicilio en {sitio.direccion.calle}, {sitio.direccion.comuna}, {sitio.direccion.ciudad}. Contacto para asuntos
@@ -93,12 +88,5 @@ const actualizado = '26 de octubre de 2026';
   .legal h2 {
     font-size: var(--step-2);
     margin-top: 2.25rem;
-  }
-  .draft {
-    padding: 1rem 1.25rem;
-    border-radius: var(--radius-sm);
-    background: #fff6d6;
-    border-left: 4px solid var(--gold-500);
-    font-size: 0.95rem;
   }
 </style>

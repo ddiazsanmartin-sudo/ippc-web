@@ -6,6 +6,7 @@ import PageHeader from '@/components/PageHeader.astro';
 import ScheduleCards from '@/components/ScheduleCards.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { FORMULARIO_CONTACTO } from '@/lib/contact/activo';
 import { inventado, marca } from '@/lib/maqueta';
 import { getSitio, getVisitanos } from '@/lib/content';
 
@@ -72,7 +73,7 @@ const { encabezado, horarios, que_esperar, como_llegar, contacto } = pagina;
   </section>
 
   <section class="section section--soft" aria-labelledby="contacto">
-    <div class="container contact">
+    <div class:list={FORMULARIO_CONTACTO ? ['container', 'contact'] : ['container--narrow']}>
       <div>
         <SectionHead eyebrow={contacto.antetitulo} title={contacto.titulo} id="contacto">
           <p class="lead">
@@ -98,9 +99,11 @@ const { encabezado, horarios, que_esperar, como_llegar, contacto } = pagina;
           </li>
         </ul>
       </div>
-      <div class="card contact__form">
-        <ContactForm email={sitio.contacto.email} />
-      </div>
+      {FORMULARIO_CONTACTO && (
+        <div class="card contact__form">
+          <ContactForm email={sitio.contacto.email} />
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>

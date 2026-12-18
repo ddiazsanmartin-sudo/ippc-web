@@ -17,9 +17,9 @@ contacto:
   email: consistorio.ippc@gmail.com
   telefono: ''
 redes:
-  youtube: https://www.youtube.com/
-  instagram: https://www.instagram.com/
-  facebook: https://www.facebook.com/
+  youtube: ''
+  instagram: ''
+  facebook: ''
 horarios:
   - nombre: Culto Público
     dia: Domingo

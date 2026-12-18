@@ -115,12 +115,12 @@ describe('configuración del panel (Sveltia CMS)', () => {
       expect(existsSync(join(root, c.folder))).toBe(true);
       const declared = new Set(fieldPaths(c.fields));
       const ext = c.extension ?? 'yaml';
+      // Sin archivos ocultos (.gitkeep). Una colección puede estar vacía: sermones y actividades parten así
+      // desde el lanzamiento, y el build valida con el esquema cada entrada nueva que cree el panel.
+      const entries = readdirSync(join(root, c.folder)).filter((f) => !f.startsWith('.'));
       const files = c.path
-        ? readdirSync(join(root, c.folder)).map((d) => join(c.folder, d, `index.${ext}`))
-        : readdirSync(join(root, c.folder))
-            .filter((f) => f.endsWith(`.${ext}`))
-            .map((f) => join(c.folder, f));
-      expect(files.length).toBeGreaterThan(0);
+        ? entries.map((d) => join(c.folder, d, `index.${ext}`))
+        : entries.filter((f) => f.endsWith(`.${ext}`)).map((f) => join(c.folder, f));
       for (const file of files) {
         for (const key of keyPaths(YAML.parse(read(file)))) expect(declared, `clave «${key}» de ${file}`).toContain(key);
       }
