@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '@/assets/marca/logo-horizontal.png';
-import { isActive, mainNav, visitLink } from '@/lib/navigation';
+import { isActive, mainNav, rutaLimpia, visitLink } from '@/lib/navigation';
 import Icon from './Icon.astro';
 
-const path = Astro.url.pathname;
+const path = rutaLimpia(Astro.url.pathname);
 ---
 
 <header class="site-header" data-header>

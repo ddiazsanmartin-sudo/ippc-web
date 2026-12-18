@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { formatCalendarDate, formatTime, splitByTime } from '@/lib/dates';
 import { serializeJsonLd } from '@/lib/json-ld';
 import { renderPlainText } from '@/lib/contact/mailer';
+import { isActive, rutaLimpia } from '@/lib/navigation';
 
 describe('serializeJsonLd', () => {
   it('impide cerrar la etiqueta <script> desde contenido del CMS', () => {
@@ -64,5 +65,19 @@ describe('renderPlainText', () => {
     expect(txt).toContain('Referencia: ref-123');
     expect(txt).toContain('<b>hola</b>'); // se envía literal como texto, nunca se interpreta como HTML
     expect(txt).toContain('Teléfono: —');
+  });
+});
+
+describe('rutas limpias (build con archivos .html)', () => {
+  it('quita .html e index para la URL canónica', () => {
+    expect(rutaLimpia('/index.html')).toBe('/');
+    expect(rutaLimpia('/visitanos.html')).toBe('/visitanos');
+    expect(rutaLimpia('/visitanos')).toBe('/visitanos');
+    expect(rutaLimpia('/')).toBe('/');
+  });
+
+  it('el menú marca la página actual aunque el build entregue la ruta del archivo', () => {
+    expect(isActive('/visitanos', rutaLimpia('/visitanos.html'))).toBe(true);
+    expect(isActive('/recursos', rutaLimpia('/visitanos.html'))).toBe(false);
   });
 });

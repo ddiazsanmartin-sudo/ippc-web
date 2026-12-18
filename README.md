@@ -178,7 +178,7 @@ dependencias la primera vez, crea `.env` desde `.env.example` y abre el sitio en
 - Sitio: `https://www.pactodecristo.cl` (Worker `ippc-web`; `routes` con `custom_domain` en `wrangler.jsonc`, Cloudflare
   crea el registro DNS y el certificado al publicar).
 - `pactodecristo.cl` sin www: Worker `infra/redireccion/` (301 a la misma ruta en www). Publicar:
-  `cd infra/redireccion && npx wrangler deploy`.
+  `cd infra/redireccion && npx wrangler deploy --config wrangler.jsonc`.
 - Publicar el sitio a mano, mientras no esté activa la publicación automática (#32):
   `SITE_URL=https://www.pactodecristo.cl npm run build && npx wrangler deploy`. El build exige `PUBLIC_TURNSTILE_SITE_KEY`
   y `TURNSTILE_SECRET_KEY`; con el formulario apagado bastan las claves de prueba de Turnstile.
