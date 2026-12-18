@@ -23,7 +23,7 @@ personales del formulario, disponibilidad y reputación de la iglesia.
 | S1 | Suplantación | Panel | Acceso al panel con credenciales robadas | Autenticación delegada en GitHub con 2FA obligatorio en la organización; Cloudflare Access (OTP/SSO) delante de `/admin` | Configuración GitHub / Cloudflare (Fase 2) |
 | S2 | Suplantación | Formulario | Bots que se hacen pasar por personas | Turnstile verificado en servidor, honeypot, tiempo mínimo de llenado | `src/lib/contact/turnstile.ts`, `src/lib/contact/schema.ts` |
 | S3 | Suplantación | Formulario | Token Turnstile resuelto en un sitio clonado o en otro formulario | Se exige `hostname` y `action` del token (con claves reales) | `src/pages/api/contacto.ts`, `src/lib/contact/turnstile.ts` |
-| S4 | Suplantación | OAuth | Robo de token OAuth desde un dominio ajeno | `ALLOWED_DOMAINS` en `sveltia-cms-auth` | Worker OAuth (Fase 2) |
+| S4 | Suplantación | OAuth | Robo de token OAuth desde un dominio ajeno | `ALLOWED_DOMAINS` en `sveltia-cms-auth`; permiso `public_repo` (un token filtrado no abre los repos privados de quien entra) | `infra/sveltia-cms-auth/`, `public/admin/config.yml` (tests en `tests/auth.test.ts`) |
 | T1 | Manipulación | Sitio publicado | Publicar contenido roto o malicioso | Esquemas Zod en cada build; CI bloquea el despliegue si falla | `src/content.config.ts`, CI (`npm run verify`) |
 | T2 | Manipulación | Páginas | XSS por enlaces `javascript:` cargados en el panel | Solo URLs `https://` (o rutas internas) en todos los campos de enlace | `src/content.config.ts` (`httpsUrl`), `public/admin/config.yml` (`pattern`) |
 | T3 | Manipulación | Páginas | XSS por cierre de `<script>` en JSON-LD | Serialización con escape de `<`, `>`, `&`, U+2028/U+2029 | `src/lib/json-ld.ts` (+ test) |
@@ -219,7 +219,9 @@ E2E):
       verificación de `hostname` y `action`.
 - [ ] Regla de rate limiting en el WAF para `/api/contacto` (por ejemplo, 5 solicitudes por minuto por IP).
 - [ ] Cloudflare Access delante de `/admin/*`.
-- [ ] Worker `sveltia-cms-auth` con `ALLOWED_DOMAINS` y `backend.base_url` en `public/admin/config.yml`.
+- [x] Worker `sveltia-cms-auth` con `ALLOWED_DOMAINS` y `backend.base_url` en `public/admin/config.yml` (dic. 2026; faltan las
+      credenciales de la OAuth App).
+- [ ] Cloudflare: "Always Use HTTPS" activo para que `http://www` redirija a `https`.
 - [ ] Organización GitHub con 2FA obligatorio, protección de `main`, `CODEOWNERS`.
 - [ ] GitHub Actions fijadas por SHA; secrets `CLOUDFLARE_API_TOKEN` (permisos mínimos: Workers) y
       `CLOUDFLARE_ACCOUNT_ID`, variable `PUBLIC_TURNSTILE_SITE_KEY` y environment `production` con aprobación.
@@ -227,6 +229,6 @@ E2E):
 - [ ] Resend con dominio verificado (SPF, DKIM, DMARC) y secretos cargados con `wrangler secret put`.
 - [ ] Revisar la CSP de `/admin` en staging con el login real de GitHub.
 - [ ] Enviar el dominio a la lista HSTS preload (hstspreload.org) una vez estable HTTPS en todos los subdominios.
-- [ ] `public/.well-known/security.txt` y `public/robots.txt` con el dominio y el contacto reales.
+- [x] `public/.well-known/security.txt` y `public/robots.txt` con el dominio y el contacto reales.
 - [ ] Revisión de la política de privacidad (`src/pages/privacidad.astro`) por el Consistorio y asesoría legal.
 - [ ] Reemplazar contenido de ejemplo (sermones, actividades, redes, coordenadas).

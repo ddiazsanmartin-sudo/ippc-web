@@ -5,4 +5,6 @@ node_modules/
 package-lock.json
 public/admin/app/
 src/content/**/*.yaml
+# Copia sin cambios del Worker oficial de Sveltia (se mantiene idéntica para poder compararla).
+infra/sveltia-cms-auth/index.js
 *.md

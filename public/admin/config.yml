@@ -10,7 +10,10 @@ backend:
   name: github
   repo: ddiazsanmartin-sudo/ippc-web
   branch: main
-  base_url: https://auth.pactodecristo.cl # Worker OAuth (sveltia-cms-auth) — TODO al desplegar
+  base_url: https://auth.pactodecristo.cl # Worker OAuth: infra/sveltia-cms-auth
+  # El repositorio es público: basta el permiso public_repo, que no da acceso a los repos privados de quien entra.
+  # Si el repositorio pasa a ser privado, cambiar a repo.
+  auth_scope: public_repo
   # Solo OAuth de GitHub (con 2FA obligatoria en la organización). Se desactiva el ingreso con
   # tokens personales: son de larga duración y fáciles de filtrar por un usuario no técnico.
   auth_methods: [oauth]
