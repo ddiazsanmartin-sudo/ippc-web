@@ -1,0 +1,11 @@
+// Redirige pactodecristo.cl (sin www) a https://www.pactodecristo.cl. No usa secretos.
+// Publicar desde esta carpeta: `npx wrangler deploy`. Cloudflare crea el registro DNS y el certificado.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "ippc-redireccion",
+  "main": "index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "pactodecristo.cl", "custom_domain": true }],
+}

@@ -3,22 +3,17 @@
  * («Contenido pagina web ippc.docx») ni de sus materiales: datos de ejemplo y textos redactados
  * por el desarrollador. Se muestran en rojo para revisarlos con la iglesia.
  *
- * Antes de producción: reemplazar el contenido real y poner MARCAR_INVENTADO = false
- * (o vaciar estos registros a medida que se valide cada texto).
+ * Apagado en el lanzamiento (dic. 2026): Daniel aprobó los textos redactados tal cual y se borraron los
+ * sermones y actividades de ejemplo. El registro queda como referencia de qué textos conviene que la iglesia
+ * revise y corrija desde el panel. Para volver a ver las marcas en una revisión: MARCAR_INVENTADO = true.
  */
-export const MARCAR_INVENTADO = true;
+export const MARCAR_INVENTADO = false;
 
 export const inventado = {
   /** Actividades de ejemplo (ids = carpetas de src/content/actividades). */
-  actividades: new Set([
-    'culto-reforma-2026',
-    'estudio-confesion-westminster',
-    'reunion-pastoral-mujeres-noviembre',
-    'culto-de-navidad-2026',
-    'retiro-jovenes-2026',
-  ]),
+  actividades: new Set<string>(),
   /** Sermones de ejemplo (video de relleno). */
-  sermones: new Set(['2026-10-25-el-cordero-nos-pastorea', '2026-10-18-sola-scriptura', '2026-10-11-pacto-de-gracia']),
+  sermones: new Set<string>(),
   /** Recursos inventados por completo (lecturas recomendadas). */
   recursos: new Set(['institucion-religion-cristiana', 'conociendo-a-dios']),
   /** Recursos cuyo título viene del documento pero la descripción es redactada. */
@@ -39,8 +34,8 @@ export const inventado = {
   aviso: true,
   /** Descripciones de horarios inventadas (por posición en sitio.yaml). */
   horariosDescripcion: new Set([1]),
-  /** Redes sociales: enlaces genéricos a completar. */
-  redes: true,
+  /** Redes sociales: sin enlaces hasta tener los reales (vacíos se ocultan). */
+  redes: false,
   /** Inicio: título de la sección de horarios, textos de los tres oficios y título del último sermón. */
   inicioHorariosTitulo: true,
   inicioOficiosTexto: true,

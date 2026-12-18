@@ -8,7 +8,8 @@ con panel de administración para el community manager.
 - **Panel:** Sveltia CMS (SPA) que guarda el contenido como archivos YAML en el repositorio Git. Cada cambio es un commit
   validado por CI antes de publicarse.
 
-> Estado: **Fase 0 — maqueta en revisión.** Dominio, organización de GitHub y redes sociales reales: *por definir*
+> Estado: **publicado en https://www.pactodecristo.cl (dic. 2026).** Pendientes: formulario de contacto (#33), panel
+> desde internet (#35), publicación automática (#32), organización de GitHub (#29) y redes sociales reales
 > (ver [docs/ARQUITECTURA.md § Pendientes](docs/ARQUITECTURA.md#pendientes--decisiones-del-cliente)).
 
 ## Documentación
@@ -149,11 +150,12 @@ reales, sí.
 | `codeql.yml` | Semanal y en PR | CodeQL `security-extended` |
 | `dependabot.yml` | Semanal | npm (agrupado: Astro / herramientas) y GitHub Actions |
 
-## Contenido de ejemplo
+## Contenido al lanzamiento
 
-Para la maqueta se cargaron datos de ejemplo que deben reemplazarse antes de publicar: sermones con
-`youtube_id: XXXXXXXXXXX`, actividades de noviembre–diciembre 2026, lecturas recomendadas y enlaces genéricos de redes
-sociales. El correo (`consistorio.ippc@gmail.com`) y las coordenadas del mapa (`-33.5230223, -70.7559147`) ya son los reales.
+Al publicar (dic. 2026) se borraron los sermones y actividades de ejemplo: la portada, Recursos y Actividades muestran
+un aviso (o esconden la sección) hasta que el CM cargue los reales desde el panel. Los enlaces de redes sociales
+quedaron vacíos y no se muestran hasta tener los reales. Los textos redactados por el desarrollador se aprobaron tal
+cual. Las fotos con niños pequeños reconocibles se retiraron hasta tener la autorización de sus padres.
 
 ### Marcas rojas de maqueta
 
@@ -163,12 +165,24 @@ presentar la maqueta sin rojo.
 
 - Registro central: `src/lib/maqueta.ts` (qué actividades, sermones, recursos y campos son inventados).
 - Textos redactados dentro de las páginas: componente `<Inventado>` y props `titleInventado` / `leadInventado`.
-- **Antes de producción:** reemplazar el contenido y poner `MARCAR_INVENTADO = false` en `src/lib/maqueta.ts`.
+- **Apagadas en el lanzamiento** (`MARCAR_INVENTADO = false`). El registro queda como referencia de qué textos conviene
+  que la iglesia revise; para verlos marcados en una revisión, poner `true`.
 
 ### Lanzador para Windows
 
 `INICIAR-MAQUETA.cmd` (no forma parte de este repositorio: vive en el equipo donde se creó la maqueta, en la carpeta superior): doble clic → usa Node 24 portable solo en esa ventana, instala
 dependencias la primera vez, crea `.env` desde `.env.example` y abre el sitio en el navegador.
+
+### Producción
+
+- Sitio: `https://www.pactodecristo.cl` (Worker `ippc-web`; `routes` con `custom_domain` en `wrangler.jsonc`, Cloudflare
+  crea el registro DNS y el certificado al publicar).
+- `pactodecristo.cl` sin www: Worker `infra/redireccion/` (301 a la misma ruta en www). Publicar:
+  `cd infra/redireccion && npx wrangler deploy`.
+- Publicar el sitio a mano, mientras no esté activa la publicación automática (#32):
+  `SITE_URL=https://www.pactodecristo.cl npm run build && npx wrangler deploy`. El build exige `PUBLIC_TURNSTILE_SITE_KEY`
+  y `TURNSTILE_SECRET_KEY`; con el formulario apagado bastan las claves de prueba de Turnstile.
+- Formulario de contacto apagado (`src/lib/contact/activo.ts`) hasta completar #33.
 
 ### Borrador publicado (revisión con clave)
 

@@ -7,7 +7,7 @@ No necesitas saber programar.
 
 ## 1. Entrar al panel
 
-1. Abre en tu navegador: **https://[dominio del sitio]/admin/** (dominio *por definir*).
+1. Abre en tu navegador: **https://www.pactodecristo.cl/admin/**.
 2. Si aparece una pantalla de Cloudflare pidiendo tu correo, escríbelo y copia el código que te llegará por correo.
 3. Presiona **«Iniciar sesión con GitHub»** y entra con tu cuenta de GitHub (con verificación en dos pasos activada).
 4. Verás el menú del panel a la izquierda.
@@ -51,7 +51,7 @@ en la flecha de cada una para abrirla.
 | **Horarios** | Antetítulo y título | Los horarios se cambian en "Datos generales y horarios" |
 | **Qué esperar** | Antetítulo, título y las tarjetas (ícono, título y texto) | Entre 1 y 6 tarjetas. Arrástralas desde la barra gris para cambiar el orden. El ícono se elige de una lista |
 | **Cómo llegar** | Antetítulo y título | La dirección y el mapa se cambian en "Datos generales y horarios" |
-| **Escríbenos** | Antetítulo, título y texto | El correo se cambia en "Datos generales y horarios". El aviso de privacidad y el formulario son fijos |
+| **Escríbenos** | Antetítulo, título y texto | El correo se cambia en "Datos generales y horarios". El aviso de privacidad es fijo. El formulario de contacto está apagado por ahora: se muestra solo el correo |
 
 ### 2.3 Página Vida de iglesia
 
@@ -75,12 +75,13 @@ Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **ho
 
 - La hora se escribe en formato 24 horas: `11:00`, `20:30`.
 - El **primer horario** de la lista es el culto principal: aparece destacado en la portada.
-- Las redes sociales deben empezar con `https://`.
+- Las redes sociales deben empezar con `https://`. Una red sin enlace no se muestra en el sitio (así partieron todas al lanzar).
 - Latitud y longitud son para el mapa: en Google Maps, haz clic derecho sobre el templo y copia los números.
 
 ### 2.6 Actividades
 
-El calendario congregacional. Las tres próximas aparecen en la portada.
+El calendario congregacional. Las tres próximas aparecen en la portada. Al lanzar el sitio la lista partió vacía: mientras no
+haya actividades próximas, el sitio muestra un aviso que invita a los cultos.
 
 1. Entra a **Actividades → Nueva actividad**.
 2. Completa título, fecha y hora de inicio (y de término si corresponde), categoría, lugar y un resumen corto.
@@ -91,7 +92,8 @@ Las actividades que ya pasaron **se ocultan solas**; no necesitas borrarlas.
 
 ### 2.7 Sermones
 
-Cada sermón enlaza a su video de YouTube. El más reciente aparece en la portada.
+Cada sermón enlaza a su video de YouTube. El más reciente aparece en la portada. Al lanzar el sitio la lista partió vacía:
+mientras no haya sermones, esa sección no se muestra (ni en la portada ni en Recursos).
 
 **Cómo obtener el código del video:**
 
@@ -169,6 +171,6 @@ Para ocultar el aviso de la barra superior, desmarca **«Mostrar aviso»** en P�
 | Guardé hace más de 10 minutos y el sitio no cambió | Probablemente un dato no pasó la revisión. Contacta al equipo técnico indicando qué editaste. |
 | Subí una foto equivocada | Reemplázala en la misma entrada y guarda. |
 | Veo un error en un texto doctrinal | Avisa al equipo técnico; ese contenido se corrige con aprobación del Consistorio. |
-| El formulario de contacto no llega | Avisa al equipo técnico. |
+| No aparece el formulario de contacto | Está apagado a propósito hasta configurar el envío de correos. Mientras tanto, el sitio muestra el correo. |
 
 **Contacto del equipo técnico:** *por definir* (nombre, correo y teléfono).

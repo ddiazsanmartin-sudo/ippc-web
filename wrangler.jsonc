@@ -13,6 +13,9 @@
   // en producción, por el dominio propio. Evita una segunda dirección pública del mismo sitio.
   "workers_dev": false,
   "preview_urls": false,
+  // Producción. Al publicar, Cloudflare crea el registro DNS y el certificado de www.pactodecristo.cl.
+  // El dominio sin www lo atiende infra/redireccion, que redirige aquí.
+  "routes": [{ "pattern": "www.pactodecristo.cl", "custom_domain": true }],
   "observability": {
     "enabled": true,
   },
