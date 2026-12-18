@@ -222,6 +222,26 @@ const paginaRecursos = defineCollection({
     }),
 });
 
+/**
+ * Textos y foto de la página Actividades (src/content/ajustes/actividades.yaml). Las actividades salen de la
+ * colección `actividades`.
+ */
+const paginaActividades = defineCollection({
+  loader: singleton('actividades'),
+  schema: ({ image }) =>
+    z.object({
+      encabezado: z.object({
+        antetitulo: textoCorto(40),
+        titulo: textoCorto(80),
+        bajada: textoCorto(240),
+        imagen: image(),
+        alt: textoCorto(200),
+      }),
+      sin_actividades: textoCorto(200),
+      anteriores: textoCorto(40),
+    }),
+});
+
 const actividades = defineCollection({
   loader: folderPerEntry('./src/content/actividades'),
   schema: ({ image }) =>
@@ -290,4 +310,15 @@ const recursos = defineCollection({
   }),
 });
 
-export const collections = { sitio, inicio, visitanos, vidaDeIglesia, paginaRecursos, actividades, ministerios, sermones, recursos };
+export const collections = {
+  sitio,
+  inicio,
+  visitanos,
+  vidaDeIglesia,
+  paginaRecursos,
+  paginaActividades,
+  actividades,
+  ministerios,
+  sermones,
+  recursos,
+};

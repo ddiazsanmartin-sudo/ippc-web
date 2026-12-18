@@ -1,11 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
-import bendicion from '@/assets/fotos/bendicion-final.jpg';
 import EventCard from '@/components/EventCard.astro';
 import HidePastEvents from '@/components/HidePastEvents.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPaginaActividades } from '@/lib/content';
 import { formatMonthYear, splitByTime, TIME_ZONE } from '@/lib/dates';
+import { inventado } from '@/lib/maqueta';
+
+// Textos y foto: src/content/ajustes/actividades.yaml (panel: "Página Actividades").
+// Las actividades: colección "Actividades".
+const { encabezado, sin_actividades, anteriores } = await getPaginaActividades();
 
 const { upcoming, past } = splitByTime(await getCollection('actividades'));
 
@@ -38,12 +43,12 @@ const eventsJsonLd = {
   jsonLd={eventsJsonLd}
 >
   <PageHeader
-    eyebrow="Calendario congregacional"
-    title="Actividades"
-    lead="Cultos especiales, estudios, pastorales y encuentros de la congregación. ¡Todos están invitados!"
-    leadInventado
-    image={bendicion}
-    alt="Los pastores dan la bendición desde el púlpito, junto a la mesa de la Cena del Señor."
+    eyebrow={encabezado.antetitulo}
+    title={encabezado.titulo}
+    lead={encabezado.bajada}
+    leadInventado={inventado.actividadesBajada}
+    image={encabezado.imagen}
+    alt={encabezado.alt}
   />
 
   <section class="section">
@@ -61,12 +66,14 @@ const eventsJsonLd = {
         </section>
       ))}
       <p class="empty" data-event-empty hidden={upcoming.length > 0}>
-        No hay actividades próximas publicadas. Te esperamos en nuestros cultos regulares.
+        {sin_actividades}
       </p>
 
       {past.length > 0 && (
         <details class="past">
-          <summary>Actividades anteriores ({past.length})</summary>
+          <summary>
+            {anteriores} ({past.length})
+          </summary>
           <div class="month__list">
             {past.slice(0, 10).map((e) => (
               <EventCard event={e} headingLevel="h3" />

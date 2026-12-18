@@ -166,7 +166,7 @@ servidor de build (cubierto por tests).
 
 | Contenido | Quién lo edita | Cómo |
 | --- | --- | --- |
-| Aviso y textos, botones y fotos de Inicio, Visítanos, Vida de iglesia y Recursos, horarios, actividades, sermones, ministerios, recursos | Community manager | Panel `/admin` |
+| Aviso y textos, botones y fotos de Inicio, Visítanos, Vida de iglesia, Recursos y Actividades, horarios, actividades, sermones, ministerios, recursos | Community manager | Panel `/admin` |
 | Textos doctrinales y confesionales (Quiénes somos, Qué creemos, Culto y sacramentos) | Equipo técnico, con aprobación del Consistorio | Pull Request con revisión obligatoria (`CODEOWNERS`) |
 
 Los textos doctrinales quedan **fuera del panel a propósito**: su modificación es una decisión del gobierno de la

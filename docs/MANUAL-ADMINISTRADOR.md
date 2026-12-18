@@ -69,7 +69,15 @@ en la flecha de cada una para abrirla.
 | **Encabezado** | Antetítulo, título, bajada y foto de fondo | Siempre completa la "Descripción de la foto" |
 | **Sermones, Documentos, Lecturas recomendadas y Redes sociales** | En cada una: el nombre corto en el menú de la página, el antetítulo y el título. En Documentos, también el texto; en Sermones, el texto del enlace a YouTube; en Redes sociales, la descripción de cada red | Los sermones, documentos y libros se agregan en sus colecciones ("Sermones" y "Recursos y lecturas"). Los enlaces de las redes se cambian en "Datos generales y horarios" |
 
-### 2.5 Datos generales y horarios
+### 2.5 Página Actividades
+
+| Sección | Qué puedes cambiar | Consejo |
+| --- | --- | --- |
+| **Encabezado** | Antetítulo, título, bajada y foto de fondo | Siempre completa la "Descripción de la foto" |
+| **Aviso sin actividades** | El texto que aparece cuando no hay actividades próximas | Las actividades se agregan en la colección "Actividades" |
+| **Actividades pasadas** | El título de la lista desplegable del final | El sitio agrega solo la cantidad entre paréntesis |
+
+### 2.6 Datos generales y horarios
 
 Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **horarios de culto**.
 
@@ -78,7 +86,7 @@ Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **ho
 - Las redes sociales deben empezar con `https://`. Una red sin enlace no se muestra en el sitio (así partieron todas al lanzar).
 - Latitud y longitud son para el mapa: en Google Maps, haz clic derecho sobre el templo y copia los números.
 
-### 2.6 Actividades
+### 2.7 Actividades
 
 El calendario congregacional. Las tres próximas aparecen en la portada. Al lanzar el sitio la lista partió vacía: mientras no
 haya actividades próximas, el sitio muestra un aviso que invita a los cultos.
@@ -90,7 +98,7 @@ haya actividades próximas, el sitio muestra un aviso que invita a los cultos.
 
 Las actividades que ya pasaron **se ocultan solas**; no necesitas borrarlas.
 
-### 2.7 Sermones
+### 2.8 Sermones
 
 Cada sermón enlaza a su video de YouTube. El más reciente aparece en la portada. Al lanzar el sitio la lista partió vacía:
 mientras no haya sermones, esa sección no se muestra (ni en la portada ni en Recursos).
@@ -102,12 +110,12 @@ mientras no haya sermones, esa sección no se muestra (ni en la portada ni en Re
 3. Si el enlace es corto (`https://youtu.be/AbCdEfGhIjK`), el código es lo que va después de la última `/`.
 4. Pega solo esos 11 caracteres en el campo **«Código del video de YouTube»**.
 
-### 2.8 Ministerios y pastorales
+### 2.9 Ministerios y pastorales
 
 Las tarjetas de la página «Vida de iglesia». Cada una lleva nombre, descripción breve, horario opcional y una foto con su
 descripción. El campo **Orden** define la posición (1 aparece primero).
 
-### 2.9 Recursos y lecturas
+### 2.10 Recursos y lecturas
 
 Documentos, enlaces y libros de la página «Recursos». Puedes subir un **PDF** o poner un enlace externo (`https://`).
 Si no hay ninguno, el sitio mostrará «disponible próximamente».

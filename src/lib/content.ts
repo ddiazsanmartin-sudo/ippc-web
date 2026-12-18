@@ -44,6 +44,15 @@ export async function getPaginaRecursos(): Promise<PaginaRecursos> {
   return entry.data;
 }
 
+export type PaginaActividades = CollectionEntry<'paginaActividades'>['data'];
+
+/** Textos y foto de la página Actividades (src/content/ajustes/actividades.yaml). */
+export async function getPaginaActividades(): Promise<PaginaActividades> {
+  const entry = await getEntry('paginaActividades', 'actividades');
+  if (!entry) throw new Error('Falta src/content/ajustes/actividades.yaml');
+  return entry.data;
+}
+
 /** El primer horario es el culto principal (el esquema exige al menos uno). */
 export function cultoPrincipal(sitio: Sitio): Sitio['horarios'][number] {
   const [culto] = sitio.horarios;
