@@ -1,0 +1,11 @@
+---
+/** Texto del panel con formato mínimo (**negrita**, *cursiva*): ver src/lib/formato.ts. Nunca inserta HTML. */
+import { segmentos } from '@/lib/formato';
+
+interface Props {
+  texto: string;
+}
+const { texto } = Astro.props;
+---
+
+{segmentos(texto).map((s) => (s.estilo === 'negrita' ? <strong>{s.texto}</strong> : s.estilo === 'cursiva' ? <em>{s.texto}</em> : s.texto))}

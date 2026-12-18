@@ -48,6 +48,10 @@ export const inventado = {
   visitanosContacto: true,
   /** Actividades: bajada del encabezado. */
   actividadesBajada: true,
+  /** Quiénes somos: títulos de Misión y de Gobierno, y textos de tribunales redactados (por posición). */
+  quienesMisionTitulo: true,
+  quienesGobiernoTitulo: true,
+  quienesTribunales: new Set([2]),
 } as const;
 
 /** Clase CSS para marcar un elemento como inventado (o nada si la marca está desactivada). */

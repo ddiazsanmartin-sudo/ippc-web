@@ -53,6 +53,15 @@ export async function getPaginaActividades(): Promise<PaginaActividades> {
   return entry.data;
 }
 
+export type QuienesSomos = CollectionEntry<'quienesSomos'>['data'];
+
+/** Textos, fotos y oficiales de Quiénes somos (src/content/ajustes/quienes-somos.yaml). */
+export async function getQuienesSomos(): Promise<QuienesSomos> {
+  const entry = await getEntry('quienesSomos', 'quienes-somos');
+  if (!entry) throw new Error('Falta src/content/ajustes/quienes-somos.yaml');
+  return entry.data;
+}
+
 /** El primer horario es el culto principal (el esquema exige al menos uno). */
 export function cultoPrincipal(sitio: Sitio): Sitio['horarios'][number] {
   const [culto] = sitio.horarios;

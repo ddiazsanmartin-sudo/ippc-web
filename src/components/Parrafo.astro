@@ -1,0 +1,19 @@
+---
+/**
+ * Párrafo editable desde el panel: texto con formato mínimo (ver src/lib/formato.ts) y una cita bíblica
+ * opcional, que se muestra entre paréntesis antes del punto final.
+ */
+import Formato from './Formato.astro';
+import { separarPuntoFinal } from '@/lib/formato';
+
+interface Props {
+  texto: string;
+  cita?: string | undefined;
+  class?: string | undefined;
+}
+const { texto, cita, class: clase } = Astro.props;
+const [cuerpo, punto] = cita ? separarPuntoFinal(texto) : [texto, ''];
+// El contenido va en una sola expresión: si cada parte fuera en su línea, el salto se volvería un espacio antes del punto.
+---
+
+<p class={clase}>{[<Formato texto={cuerpo} />, cita && ' ', cita && <span class="ref">({cita})</span>, punto]}</p>

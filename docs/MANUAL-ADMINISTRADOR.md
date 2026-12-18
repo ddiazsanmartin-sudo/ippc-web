@@ -76,7 +76,27 @@ en la flecha de cada una para abrirla.
 | **Aviso sin actividades** | El texto que aparece cuando no hay actividades próximas | Las actividades se agregan en la colección "Actividades" |
 | **Actividades pasadas** | El título de la lista desplegable del final | El sitio agrega solo la cantidad entre paréntesis |
 
-### 2.6 Datos generales y horarios
+### 2.6 Página Quiénes somos
+
+| Sección | Qué puedes cambiar | Consejo |
+| --- | --- | --- |
+| **Encabezado** | Antetítulo, título, bajada y foto de fondo | Siempre completa la "Descripción de la foto" |
+| **Nuestra identidad** | Nombre en el menú de la página, antetítulo, título y párrafos | El primer párrafo se muestra más grande. Los logos son fijos |
+| **Nuestra misión** y **Nuestra visión** | Las tarjetas de la misión (ícono, título y texto), el texto de la visión y el lema en latín | Las tarjetas se numeran solas en el orden de la lista |
+| **Nuestra historia** | Bajada, línea de tiempo, texto final, foto al costado y el recuadro "Un ministerio en tres dimensiones" | Cada hito tiene un año o lugar, un título y un texto |
+| **Obra misionera** | Los proyectos, cada uno con su línea de tiempo | |
+| **Nuestras raíces** | Bajada, línea de tiempo, imagen al costado y su texto | |
+| **Nuestro gobierno** | Párrafos y los tribunales eclesiásticos | Los tribunales van del más local al más amplio |
+| **Nuestros oficiales** | Grupos (Presbíteros, Diáconos) y, en cada uno, nombre, cargo, función y foto de cada oficial | La foto es opcional: sin foto se muestran las iniciales. Usa fotos cuadradas, de busto |
+
+**Negrita y cursiva.** En los párrafos, la visión y el texto final de la historia puedes destacar palabras:
+entre dos asteriscos se ven en negrita (`**Iglesia Presbiteriana**`) y entre un asterisco, en cursiva
+(`*centrada en Cristo*`).
+
+**Citas bíblicas.** En los párrafos de Identidad y Gobierno, escribe la cita en su propio campo y sin paréntesis
+(por ejemplo `Hechos 20:17; Tito 1:5-9`). El sitio la pone entre paréntesis antes del punto final del párrafo.
+
+### 2.7 Datos generales y horarios
 
 Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **horarios de culto**.
 
@@ -85,7 +105,7 @@ Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **ho
 - Las redes sociales deben empezar con `https://`. Una red sin enlace no se muestra en el sitio (así partieron todas al lanzar).
 - Latitud y longitud son para el mapa: en Google Maps, haz clic derecho sobre el templo y copia los números.
 
-### 2.7 Actividades
+### 2.8 Actividades
 
 El calendario congregacional. Las tres próximas aparecen en la portada. Al lanzar el sitio la lista partió vacía: mientras no
 haya actividades próximas, el sitio muestra un aviso que invita a los cultos.
@@ -97,7 +117,7 @@ haya actividades próximas, el sitio muestra un aviso que invita a los cultos.
 
 Las actividades que ya pasaron **se ocultan solas**; no necesitas borrarlas.
 
-### 2.8 Sermones
+### 2.9 Sermones
 
 Cada sermón enlaza a su video de YouTube. El más reciente aparece en la portada. Al lanzar el sitio la lista partió vacía:
 mientras no haya sermones, esa sección no se muestra (ni en la portada ni en Recursos).
@@ -109,12 +129,12 @@ mientras no haya sermones, esa sección no se muestra (ni en la portada ni en Re
 3. Si el enlace es corto (`https://youtu.be/AbCdEfGhIjK`), el código es lo que va después de la última `/`.
 4. Pega solo esos 11 caracteres en el campo **«Código del video de YouTube»**.
 
-### 2.9 Ministerios y pastorales
+### 2.10 Ministerios y pastorales
 
 Las tarjetas de la página «Vida de iglesia». Cada una lleva nombre, descripción breve, horario opcional y una foto con su
 descripción. El campo **Orden** define la posición (1 aparece primero).
 
-### 2.10 Recursos y lecturas
+### 2.11 Recursos y lecturas
 
 Documentos, enlaces y libros de la página «Recursos». Puedes subir un **PDF** o poner un enlace externo (`https://`).
 Si no hay ninguno, el sitio mostrará «disponible próximamente».
@@ -123,9 +143,8 @@ Si no hay ninguno, el sitio mostrará «disponible próximamente».
 
 ## 3. Qué NO se edita desde el panel (y por qué)
 
-Los textos de **Quiénes somos**, **Qué creemos** y **Culto y sacramentos** expresan la doctrina y la identidad de la
-iglesia. Por decisión de diseño no están en el panel: cualquier cambio lo aprueba el Consistorio y lo realiza el equipo
-técnico. Si detectas un error en esas páginas, avísale al equipo técnico (§7).
+Los textos de **Qué creemos** y **Culto y sacramentos** todavía no están en el panel: se están sumando, igual que
+ya se hizo con **Quiénes somos**. Mientras tanto, si quieres cambiar algo en esas páginas, avísale al equipo técnico (§7).
 
 ---
 
