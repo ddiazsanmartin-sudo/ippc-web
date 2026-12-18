@@ -183,6 +183,9 @@ dependencias la primera vez, crea `.env` desde `.env.example` y abre el sitio en
   `SITE_URL=https://www.pactodecristo.cl npm run build && npx wrangler deploy`. El build exige `PUBLIC_TURNSTILE_SITE_KEY`
   y `TURNSTILE_SECRET_KEY`; con el formulario apagado bastan las claves de prueba de Turnstile.
 - Formulario de contacto apagado (`src/lib/contact/activo.ts`) hasta completar #33.
+- Inicio de sesión del panel: Worker `infra/sveltia-cms-auth/` en `auth.pactodecristo.cl` (copia sin cambios del Worker
+  oficial de Sveltia, con `ALLOWED_DOMAINS=www.pactodecristo.cl`). Credenciales de la OAuth App con
+  `wrangler secret put` (ver su `wrangler.jsonc`). El panel pide solo el permiso `public_repo`.
 
 ### Borrador publicado (revisión con clave)
 

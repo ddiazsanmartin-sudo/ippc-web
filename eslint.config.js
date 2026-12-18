@@ -8,7 +8,16 @@ import tseslint from 'typescript-eslint';
 // `defineConfig` de ESLint reemplaza a `tseslint.config`, obsoleto desde typescript-eslint 8.75.
 export default defineConfig(
   {
-    ignores: ['dist/', '.astro/', '.wrangler/', 'node_modules/', 'public/admin/app/', 'worker-configuration.d.ts'],
+    ignores: [
+      '.claude/worktrees/',
+      'dist/',
+      '.astro/',
+      '.wrangler/',
+      'node_modules/',
+      'public/admin/app/',
+      'worker-configuration.d.ts',
+      'infra/sveltia-cms-auth/index.js',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.strict,

@@ -8,9 +8,8 @@ No necesitas saber programar.
 ## 1. Entrar al panel
 
 1. Abre en tu navegador: **https://www.pactodecristo.cl/admin/**.
-2. Si aparece una pantalla de Cloudflare pidiendo tu correo, escríbelo y copia el código que te llegará por correo.
-3. Presiona **«Iniciar sesión con GitHub»** y entra con tu cuenta de GitHub (con verificación en dos pasos activada).
-4. Verás el menú del panel a la izquierda.
+2. Presiona **"Iniciar sesión con GitHub"** y entra con tu cuenta de GitHub (con verificación en dos pasos activada).
+3. Verás el menú del panel a la izquierda.
 
 > Usa siempre tu propia cuenta. No compartas contraseñas ni códigos.
 

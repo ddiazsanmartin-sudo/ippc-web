@@ -1,0 +1,21 @@
+// Inicio de sesión del panel (Sveltia CMS) con GitHub: intercambio OAuth en https://auth.pactodecristo.cl.
+// index.js es copia sin cambios de src/index.js de https://github.com/sveltia/sveltia-cms-auth (licencia MIT, LICENSE.txt),
+// commit 9b51c2d61a35fac2e432cda4414ea4d9159f06ea. Para actualizar: reemplazar index.js por una versión revisada.
+//
+// Credenciales de la OAuth App de GitHub (nunca aquí; las carga Daniel desde esta carpeta):
+//   npx wrangler secret put GITHUB_CLIENT_ID --config wrangler.jsonc
+//   npx wrangler secret put GITHUB_CLIENT_SECRET --config wrangler.jsonc
+// Publicar desde esta carpeta: `npx wrangler deploy --config wrangler.jsonc`.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "sveltia-cms-auth",
+  "main": "index.js",
+  "compatibility_date": "2026-11-11",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "auth.pactodecristo.cl", "custom_domain": true }],
+  "vars": {
+    // Solo el panel del sitio puede usar este Worker (el resto recibe UNSUPPORTED_DOMAIN).
+    "ALLOWED_DOMAINS": "www.pactodecristo.cl",
+  },
+}
