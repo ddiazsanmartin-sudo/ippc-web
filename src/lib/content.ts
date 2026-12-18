@@ -62,6 +62,15 @@ export async function getQuienesSomos(): Promise<QuienesSomos> {
   return entry.data;
 }
 
+export type QueCreemos = CollectionEntry<'queCreemos'>['data'];
+
+/** Textos e ilustraciones de Qué creemos (src/content/ajustes/que-creemos.yaml). */
+export async function getQueCreemos(): Promise<QueCreemos> {
+  const entry = await getEntry('queCreemos', 'que-creemos');
+  if (!entry) throw new Error('Falta src/content/ajustes/que-creemos.yaml');
+  return entry.data;
+}
+
 /** El primer horario es el culto principal (el esquema exige al menos uno). */
 export function cultoPrincipal(sitio: Sitio): Sitio['horarios'][number] {
   const [culto] = sitio.horarios;

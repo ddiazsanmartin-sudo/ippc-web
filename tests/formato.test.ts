@@ -17,6 +17,16 @@ describe('formato mínimo de los textos del panel', () => {
     expect(segmentos('un * suelto y ** otro')).toEqual([{ texto: 'un * suelto y ** otro' }]);
   });
 
+  it('marca solas las palabras griegas con lang="el"', () => {
+    expect(segmentos('El término *catholicós* (καθολικός) significa')).toEqual([
+      { texto: 'El término ' },
+      { texto: 'catholicós', estilo: 'cursiva' },
+      { texto: ' (' },
+      { texto: 'καθολικός', lang: 'el' },
+      { texto: ') significa' },
+    ]);
+  });
+
   it('separa el punto final para poner la cita antes', () => {
     expect(separarPuntoFinal('para el pueblo de Dios.')).toEqual(['para el pueblo de Dios', '.']);
     expect(separarPuntoFinal('sin punto')).toEqual(['sin punto', '']);

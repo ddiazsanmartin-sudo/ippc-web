@@ -1,73 +1,17 @@
 ---
 import { Image } from 'astro:assets';
-import bibliaFoto from '@/assets/fotos/biblia-abierta.jpg';
-import bibliaIlus from '@/assets/ilustraciones/biblia-abierta.png';
-import crismon from '@/assets/ilustraciones/crismon.png';
-import westminster from '@/assets/ilustraciones/westminster.png';
+import Formato from '@/components/Formato.astro';
 import Icon from '@/components/Icon.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import SubNav from '@/components/SubNav.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { marca } from '@/lib/maqueta';
+import { inventado, marca } from '@/lib/maqueta';
+import { getQueCreemos } from '@/lib/content';
 
-const escritura = [
-  {
-    titulo: 'Inspiración plenaria y verbal',
-    texto: 'Dios inspiró no solo las ideas, sino las palabras mismas de la Escritura, en todos sus libros.',
-  },
-  { titulo: 'Inerrancia', texto: 'La Escritura, en sus escritos originales, no contiene error alguno.' },
-  {
-    titulo: 'Suficiencia y claridad',
-    texto:
-      'Contiene todo lo necesario para la fe y la vida cristiana, y su mensaje central puede ser comprendido por todo creyente que la lea con fe y humildad.',
-  },
-  { titulo: 'Canon cerrado', texto: 'Los 66 libros del Antiguo y Nuevo Testamento son la revelación completa que Dios nos ha dado.' },
-];
-
-const pactos = [
-  {
-    nombre: 'Pacto de Redención',
-    texto: 'El acuerdo eterno entre las personas de la Trinidad para llevar a cabo la salvación de un pueblo.',
-  },
-  {
-    nombre: 'Pacto de Obras',
-    texto: 'La relación original de Dios con Adán, en la cual la vida fue prometida a cambio de obediencia perfecta.',
-  },
-  {
-    nombre: 'Pacto de Gracia',
-    texto:
-      'La promesa de Dios, después de la caída, de salvar a su pueblo por pura gracia mediante la fe en Cristo: el hilo conductor que une la Escritura de Génesis a Apocalipsis.',
-  },
-];
-
-const gracia = [
-  {
-    nombre: 'Depravación total',
-    texto:
-      'El pecado ha afectado cada parte del ser humano, de modo que, por nosotros mismos, somos incapaces de buscar a Dios o salvarnos.',
-  },
-  {
-    nombre: 'Elección incondicional',
-    texto: 'Dios, por su sola voluntad y misericordia, escogió desde la eternidad a quienes serían salvos, no por mérito alguno en ellos.',
-  },
-  { nombre: 'Redención particular', texto: 'Cristo murió eficazmente para asegurar la salvación de aquellos que el Padre le dio.' },
-  {
-    nombre: 'Llamado eficaz',
-    texto: 'El Espíritu Santo llama y regenera a los elegidos, haciendo que respondan al evangelio con fe genuina.',
-  },
-  {
-    nombre: 'Perseverancia de los santos',
-    texto: 'Aquellos a quienes Dios ha salvado son guardados por su poder y perseverarán en la fe hasta el fin.',
-  },
-];
-
-const confesiones = [
-  { nombre: 'Confesión de Fe de Westminster (1788)', texto: 'Fiel resumen sistemático de la doctrina bíblica.' },
-  { nombre: 'Catecismo Mayor de Westminster', texto: 'Exposición amplia de la fe para la enseñanza pública.', inv: true },
-  { nombre: 'Catecismo Menor de Westminster', texto: 'Instrucción esencial para niños y nuevos creyentes.', inv: true },
-  { nombre: 'Otros catecismos y confesiones', texto: 'Documentos históricos de la fe reformada.', inv: true },
-];
+// Textos e imágenes: src/content/ajustes/que-creemos.yaml (panel: "Página Qué creemos").
+const { encabezado, escritura, pacto, gracia, confesiones, catolicidad } = await getQueCreemos();
+const romanos = ['I', 'II', 'III'];
 ---
 
 <BaseLayout
@@ -75,22 +19,22 @@ const confesiones = [
   description="Sola Scriptura, teología reformada y pactual, doctrinas de la gracia, Confesión de Fe de Westminster y los credos históricos de la Iglesia."
 >
   <PageHeader
-    eyebrow="Qué creemos"
-    title="La fe que confesamos"
-    titleInventado
-    leadInventado
-    lead="La Escritura es nuestra única regla infalible de fe y conducta. Con la Iglesia de todos los tiempos, confesamos lo que ella enseña."
-    image={bibliaFoto}
-    alt="Biblia abierta sobre la mesa de la comunión."
+    eyebrow={encabezado.antetitulo}
+    title={encabezado.titulo}
+    titleInventado={inventado.queCreemosTitulo}
+    leadInventado={inventado.queCreemosBajada}
+    lead={encabezado.bajada}
+    image={encabezado.imagen}
+    alt={encabezado.alt}
   />
 
   <SubNav
     items={[
-      { href: '#escritura', label: 'La Escritura' },
-      { href: '#pacto', label: 'Teología pactual' },
-      { href: '#gracia', label: 'Doctrinas de la gracia' },
-      { href: '#confesiones', label: 'Confesionalidad' },
-      { href: '#catolicidad', label: 'Catolicidad' },
+      { href: '#escritura', label: escritura.menu },
+      { href: '#pacto', label: pacto.menu },
+      { href: '#gracia', label: gracia.menu },
+      { href: '#confesiones', label: confesiones.menu },
+      { href: '#catolicidad', label: catolicidad.menu },
     ]}
   />
 
@@ -98,21 +42,18 @@ const confesiones = [
   <section class="section">
     <div class="container split">
       <div>
-        <SectionHead eyebrow="Nuestra autoridad" title="La Escritura" id="escritura">
-          <p class="lead">
-            Creemos que la Biblia, el Antiguo y el Nuevo Testamento, es la Palabra de Dios escrita, y por tanto nuestra autoridad final y
-            suficiente en todo asunto de fe y de vida.
-          </p>
+        <SectionHead eyebrow={escritura.antetitulo} title={escritura.titulo} id="escritura">
+          <p class="lead">{escritura.bajada}</p>
         </SectionHead>
         <p class="latin">
-          <span lang="la">Sola Scriptura</span>
+          <span lang="la">{escritura.lema}</span>
         </p>
       </div>
-      <Image src={bibliaIlus} alt="Ilustración de una Biblia abierta." width={520} height={389} class="illustration split__img" />
+      <Image src={escritura.imagen} alt={escritura.alt} width={520} height={389} class="illustration split__img" />
     </div>
     <div class="container">
       <div class="grid grid--4 attributes">
-        {escritura.map((a) => (
+        {escritura.atributos.map((a) => (
           <article class="card">
             <Icon name="check" size={22} class="attributes__icon" />
             <h3>{a.titulo}</h3>
@@ -126,38 +67,31 @@ const confesiones = [
   <!-- 3.2 Teología pactual -->
   <section class="section section--navy">
     <div class="container">
-      <SectionHead eyebrow="Nuestra teología" title="Reformada y pactual" id="pacto" center>
-        <p class="lead">
-          Entendemos toda la Escritura a la luz del pacto que Dios ha establecido con su pueblo. Este pacto se despliega en tres
-          dimensiones:
-        </p>
+      <SectionHead eyebrow={pacto.antetitulo} title={pacto.titulo} id="pacto" center>
+        <p class="lead">{pacto.bajada}</p>
       </SectionHead>
       <ol class="covenants" role="list">
-        {pactos.map((p, i) => (
+        {pacto.pactos.map((p, i) => (
           <li class:list={['covenants__item', { 'covenants__item--grace': i === 2 }]}>
-            <span class="covenants__num">{['I', 'II', 'III'][i]}</span>
+            <span class="covenants__num">{romanos[i]}</span>
             <h3>{p.nombre}</h3>
             <p>{p.texto}</p>
           </li>
         ))}
       </ol>
       <blockquote class="covenant-quote">
-        <p>«Yo seré tu Dios y tú serás mi pueblo».</p>
+        <p>{pacto.cita}</p>
       </blockquote>
-      <p class="covenant-note">
-        Creemos en la unidad orgánica de toda la Escritura: el Antiguo Testamento no es un libro aparte, sino la preparación del mismo
-        evangelio que se revela plenamente en el Nuevo, con Cristo como centro de todo el pacto redentor — desde la promesa a Abraham,
-        pasando por la ley y los profetas, hasta su cumplimiento en la cruz y la resurrección.
-      </p>
+      <p class="covenant-note">{pacto.nota}</p>
     </div>
   </section>
 
   <!-- 3.3 Doctrinas de la gracia -->
   <section class="section">
     <div class="container">
-      <SectionHead eyebrow="Doctrinas de la gracia" title="La salvación es, de principio a fin, obra de Dios" id="gracia" center />
+      <SectionHead eyebrow={gracia.antetitulo} title={gracia.titulo} id="gracia" center />
       <ol class="doctrines" role="list">
-        {gracia.map((d, i) => (
+        {gracia.doctrinas.map((d, i) => (
           <li>
             <span class="doctrines__num">{i + 1}</span>
             <div>
@@ -174,35 +108,28 @@ const confesiones = [
   <section class="section section--cream">
     <div class="container split split--reverse">
       <div>
-        <SectionHead eyebrow="Nuestra confesionalidad" title="Testigos fieles de la Escritura" id="confesiones">
-          <p>Como iglesia confesional, recibimos y enseñamos:</p>
+        <SectionHead eyebrow={confesiones.antetitulo} title={confesiones.titulo} id="confesiones">
+          <p>{confesiones.texto}</p>
         </SectionHead>
         <ul class="docs" role="list">
-          {confesiones.map((c) => (
+          {confesiones.documentos.map((c, i) => (
             <li>
               <Icon name="scroll" size={22} />
               <div>
                 <strong>{c.nombre}</strong>
-                <span class={marca('inv' in c)}>{c.texto}</span>
+                <span class={marca(inventado.queCreemosDocumentos.has(i))}>{c.texto}</span>
               </div>
             </li>
           ))}
         </ul>
         <p class="note">
-          Sostenemos estos documentos no como una autoridad paralela a la Escritura, sino como <strong>testigos fieles de ella</strong>: las
-          confesiones están siempre subordinadas a la Escritura, nuestra única regla infalible de fe y conducta.
+          <Formato texto={confesiones.nota} />
         </p>
-        <a class="link-arrow" href="/recursos#documentos">
-          Ver documentos <Icon name="arrowRight" />
+        <a class="link-arrow" href={confesiones.boton.enlace}>
+          {confesiones.boton.texto} <Icon name="arrowRight" />
         </a>
       </div>
-      <Image
-        src={westminster}
-        alt="Ilustración de la Abadía de Westminster, donde se redactó la Confesión de Fe (1646)."
-        width={300}
-        height={463}
-        class="illustration split__img split__img--small"
-      />
+      <Image src={confesiones.imagen} alt={confesiones.alt} width={300} height={463} class="illustration split__img split__img--small" />
     </div>
   </section>
 
@@ -210,34 +137,21 @@ const confesiones = [
   <section class="section">
     <div class="container split">
       <div>
-        <SectionHead eyebrow="Nuestra catolicidad" title="Una, santa, católica y apostólica" id="catolicidad" />
-        <p class="lead">
-          Creemos en la Iglesia universal, no limitada a nuestra denominación ni a nuestro tiempo. No somos sectarios: reconocemos como
-          hermanos en la fe a todos los que confiesan a Jesucristo como Señor y Salvador dentro de la ortodoxia cristiana histórica.
-        </p>
-        <p>Confesamos junto con la iglesia de todos los tiempos los credos históricos que expresan las verdades centrales del evangelio:</p>
+        <SectionHead eyebrow={catolicidad.antetitulo} title={catolicidad.titulo} id="catolicidad" />
+        <p class="lead">{catolicidad.bajada}</p>
+        <p>{catolicidad.texto}</p>
         <div class="creeds">
-          <div class="creeds__item">
-            <Icon name="scroll" /> El Credo de los Apóstoles
-          </div>
-          <div class="creeds__item">
-            <Icon name="scroll" /> El Credo Niceno-Constantinopolitano
-          </div>
+          {catolicidad.credos.map((c) => (
+            <div class="creeds__item">
+              <Icon name="scroll" /> {c.nombre}
+            </div>
+          ))}
         </div>
       </div>
       <figure class="catholic">
-        <Image
-          src={crismon}
-          alt="Crismón: las letras griegas Ji y Ro, con Alfa y Omega."
-          width={320}
-          height={410}
-          class="illustration catholic__img"
-        />
+        <Image src={catolicidad.imagen} alt={catolicidad.alt} width={320} height={410} class="illustration catholic__img" />
         <figcaption>
-          El término griego <em>catholicós</em> (<span lang="el">καθολικός</span>) significa “en su totalidad”, “según el todo” o “en
-          general”, de allí el significado “universal”. La palabra <em>católica</em> hace referencia a la iglesia de todos los tiempos y en
-          todos los lugares que han abrazado el único y verdadero evangelio. Los atributos de la Iglesia son: una, santa, católica y
-          apostólica.
+          <Formato texto={catolicidad.pie} />
         </figcaption>
       </figure>
     </div>

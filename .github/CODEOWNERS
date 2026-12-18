@@ -6,7 +6,8 @@
 #
 # *                                     @ORGANIZACION/equipo-tecnico
 # /src/content/                         @ORGANIZACION/comunicaciones @ORGANIZACION/equipo-tecnico
-# /src/pages/que-creemos.astro          @ORGANIZACION/consistorio
-# /src/pages/quienes-somos.astro        @ORGANIZACION/consistorio
-# /src/pages/culto-y-sacramentos.astro  @ORGANIZACION/consistorio
+# Textos doctrinales (hoy los publica el CM sin aprobación previa; ver docs/ARQUITECTURA.md § Gobernanza):
+# /src/content/ajustes/quienes-somos.yaml        @ORGANIZACION/consistorio
+# /src/content/ajustes/que-creemos.yaml          @ORGANIZACION/consistorio
+# /src/content/ajustes/culto-y-sacramentos.yaml  @ORGANIZACION/consistorio
 # /src/pages/privacidad.astro           @ORGANIZACION/consistorio @ORGANIZACION/equipo-tecnico

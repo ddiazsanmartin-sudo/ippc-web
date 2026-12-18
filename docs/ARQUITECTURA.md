@@ -166,25 +166,26 @@ servidor de build (cubierto por tests).
 
 | Contenido | Quién lo edita | Cómo |
 | --- | --- | --- |
-| Aviso y textos, botones y fotos de Inicio, Visítanos, Vida de iglesia, Recursos, Actividades y Quiénes somos (incluidos los oficiales), horarios, actividades, sermones, ministerios, recursos | Community manager | Panel `/admin` |
-| Textos de Qué creemos y Culto y sacramentos, mientras pasan al panel | Equipo técnico | Pull Request |
+| Textos, botones y fotos de Inicio, Quiénes somos (incluidos los oficiales), Qué creemos, Vida de iglesia, Actividades, Recursos y Visítanos; aviso, datos generales, horarios, actividades, sermones, ministerios y recursos | Community manager (Jota) | Panel `/admin` |
+| Culto y sacramentos, mientras pasa al panel | Equipo técnico | Pull Request |
+| Política de privacidad, logos, menú y pie de página, código y configuración | Equipo técnico | Pull Request |
 
-**Decisión de Daniel (dic. 2026):** el community manager (Jota) es dueño de la app y puede publicar contenido, también
-el doctrinal, sin pedir aprobación previa al Consistorio. Por eso las páginas doctrinales pasan al panel una por una
-(Quiénes somos ya está). El esquema original, con revisión del Consistorio, queda escrito como referencia en
-`.github/CODEOWNERS` para cuando exista la organización; si algún día se quiere volver a exigir, habría que apuntarlo a
-los archivos de `src/content/ajustes/` y activar el flujo editorial (ver la nota al final):
+**Textos doctrinales y confesionales.** Quiénes somos, Qué creemos y Culto y sacramentos se editan en el panel, igual
+que el resto del contenido. Lo decidió Daniel (16 y 18 de diciembre de 2026): el community manager (Jota) es dueño de la
+app y puede publicar contenido, también el doctrinal, sin aprobación previa del Consistorio.
 
-| Ruta | Revisores |
-| --- | --- |
-| `src/content/` | Comunicaciones + equipo técnico |
-| `src/pages/que-creemos.astro`, `quienes-somos.astro`, `culto-y-sacramentos.astro` | Consistorio |
-| `src/pages/privacidad.astro` | Consistorio + equipo técnico |
-| `public/_headers`, `public/admin/`, `astro.config.mjs`, `wrangler.jsonc`, `.github/`, `src/lib/contact/` | Equipo técnico |
+**Revisión y red de seguridad.** Desde el 18 de diciembre de 2026, `main` tiene una protección liviana: no exige Pull
+Request ni revisión, pero prohíbe el force push y borrar la rama. Los commits del panel van directo a `main`, y
+`.github/CODEOWNERS` solo pide revisión en los Pull Requests que alguien abra. La red de seguridad está en la
+publicación: `deploy.yml` corre `npm run verify` (esquemas del contenido, tipos, tests y build) antes de publicar, y si
+algo no cumple, el sitio publicado no cambia.
 
-Nota: los commits que hace el panel van directo a `main`; si se exige revisión también para `src/content/`, hay que
-activar el flujo editorial de Sveltia, `publish_mode: editorial_workflow` (borrador → revisión → publicación mediante
-Pull Requests), para que esos cambios también pasen por revisión.
+**Si la iglesia quiere volver a exigir aprobación en lo doctrinal**, el camino es la organización de GitHub (#29), donde
+`CODEOWNERS` puede exigir la revisión de un equipo del Consistorio sobre `src/content/ajustes/quienes-somos.yaml`,
+`que-creemos.yaml` y `culto-y-sacramentos.yaml` (el esquema de referencia está comentado en ese archivo), o el flujo
+editorial de Sveltia (`publish_mode: editorial_workflow`), en que cada cambio del panel queda como borrador y se publica
+mediante un Pull Request. Como el panel publica directo en `main`, exigir revisión ahí obliga a activar también el flujo
+editorial.
 
 ## 8. Costos
 

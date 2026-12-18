@@ -1,0 +1,84 @@
+encabezado:
+  antetitulo: Qué creemos
+  titulo: La fe que confesamos
+  bajada: La Escritura es nuestra única regla infalible de fe y conducta. Con la Iglesia de todos los tiempos, confesamos lo que ella enseña.
+  imagen: que-creemos-encabezado.jpg
+  alt: Biblia abierta sobre la mesa de la comunión.
+escritura:
+  menu: La Escritura
+  antetitulo: Nuestra autoridad
+  titulo: La Escritura
+  bajada: Creemos que la Biblia, el Antiguo y el Nuevo Testamento, es la Palabra de Dios escrita, y por tanto nuestra autoridad final y suficiente en todo asunto de fe y de vida.
+  lema: Sola Scriptura
+  imagen: que-creemos-escritura.png
+  alt: Ilustración de una Biblia abierta.
+  atributos:
+    - titulo: Inspiración plenaria y verbal
+      texto: Dios inspiró no solo las ideas, sino las palabras mismas de la Escritura, en todos sus libros.
+    - titulo: Inerrancia
+      texto: La Escritura, en sus escritos originales, no contiene error alguno.
+    - titulo: Suficiencia y claridad
+      texto: Contiene todo lo necesario para la fe y la vida cristiana, y su mensaje central puede ser comprendido por todo creyente que la lea con fe y humildad.
+    - titulo: Canon cerrado
+      texto: Los 66 libros del Antiguo y Nuevo Testamento son la revelación completa que Dios nos ha dado.
+pacto:
+  menu: Teología pactual
+  antetitulo: Nuestra teología
+  titulo: Reformada y pactual
+  bajada: 'Entendemos toda la Escritura a la luz del pacto que Dios ha establecido con su pueblo. Este pacto se despliega en tres dimensiones:'
+  pactos:
+    - nombre: Pacto de Redención
+      texto: El acuerdo eterno entre las personas de la Trinidad para llevar a cabo la salvación de un pueblo.
+    - nombre: Pacto de Obras
+      texto: La relación original de Dios con Adán, en la cual la vida fue prometida a cambio de obediencia perfecta.
+    - nombre: Pacto de Gracia
+      texto: 'La promesa de Dios, después de la caída, de salvar a su pueblo por pura gracia mediante la fe en Cristo: el hilo conductor que une la Escritura de Génesis a Apocalipsis.'
+  cita: «Yo seré tu Dios y tú serás mi pueblo».
+  nota: 'Creemos en la unidad orgánica de toda la Escritura: el Antiguo Testamento no es un libro aparte, sino la preparación del mismo evangelio que se revela plenamente en el Nuevo, con Cristo como centro de todo el pacto redentor — desde la promesa a Abraham, pasando por la ley y los profetas, hasta su cumplimiento en la cruz y la resurrección.'
+gracia:
+  menu: Doctrinas de la gracia
+  antetitulo: Doctrinas de la gracia
+  titulo: La salvación es, de principio a fin, obra de Dios
+  doctrinas:
+    - nombre: Depravación total
+      texto: El pecado ha afectado cada parte del ser humano, de modo que, por nosotros mismos, somos incapaces de buscar a Dios o salvarnos.
+    - nombre: Elección incondicional
+      texto: Dios, por su sola voluntad y misericordia, escogió desde la eternidad a quienes serían salvos, no por mérito alguno en ellos.
+    - nombre: Redención particular
+      texto: Cristo murió eficazmente para asegurar la salvación de aquellos que el Padre le dio.
+    - nombre: Llamado eficaz
+      texto: El Espíritu Santo llama y regenera a los elegidos, haciendo que respondan al evangelio con fe genuina.
+    - nombre: Perseverancia de los santos
+      texto: Aquellos a quienes Dios ha salvado son guardados por su poder y perseverarán en la fe hasta el fin.
+confesiones:
+  menu: Confesionalidad
+  antetitulo: Nuestra confesionalidad
+  titulo: Testigos fieles de la Escritura
+  texto: 'Como iglesia confesional, recibimos y enseñamos:'
+  documentos:
+    - nombre: Confesión de Fe de Westminster (1788)
+      texto: Fiel resumen sistemático de la doctrina bíblica.
+    - nombre: Catecismo Mayor de Westminster
+      texto: Exposición amplia de la fe para la enseñanza pública.
+    - nombre: Catecismo Menor de Westminster
+      texto: Instrucción esencial para niños y nuevos creyentes.
+    - nombre: Otros catecismos y confesiones
+      texto: Documentos históricos de la fe reformada.
+  nota: 'Sostenemos estos documentos no como una autoridad paralela a la Escritura, sino como **testigos fieles de ella**: las confesiones están siempre subordinadas a la Escritura, nuestra única regla infalible de fe y conducta.'
+  boton:
+    texto: Ver documentos
+    enlace: /recursos#documentos
+  imagen: que-creemos-westminster.png
+  alt: Ilustración de la Abadía de Westminster, donde se redactó la Confesión de Fe (1646).
+catolicidad:
+  menu: Catolicidad
+  antetitulo: Nuestra catolicidad
+  titulo: Una, santa, católica y apostólica
+  bajada: 'Creemos en la Iglesia universal, no limitada a nuestra denominación ni a nuestro tiempo. No somos sectarios: reconocemos como hermanos en la fe a todos los que confiesan a Jesucristo como Señor y Salvador dentro de la ortodoxia cristiana histórica.'
+  texto: 'Confesamos junto con la iglesia de todos los tiempos los credos históricos que expresan las verdades centrales del evangelio:'
+  credos:
+    - nombre: El Credo de los Apóstoles
+    - nombre: El Credo Niceno-Constantinopolitano
+  imagen: que-creemos-crismon.png
+  alt: 'Crismón: las letras griegas Ji y Ro, con Alfa y Omega.'
+  pie: 'El término griego *catholicós* (καθολικός) significa “en su totalidad”, “según el todo” o “en general”, de allí el significado “universal”. La palabra *católica* hace referencia a la iglesia de todos los tiempos y en todos los lugares que han abrazado el único y verdadero evangelio. Los atributos de la Iglesia son: una, santa, católica y apostólica.'
