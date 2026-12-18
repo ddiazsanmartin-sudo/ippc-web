@@ -1,0 +1,25 @@
+encabezado:
+  antetitulo: Vida de iglesia
+  titulo: Una familia pactual que crece junta
+  bajada: 'Nuestra vida como comunidad de fe no se limita al culto dominical: crecemos juntos en la Palabra, la oración y el cuidado mutuo.'
+  imagen: vida-encabezado.jpg
+  alt: Niños y maestras en una actividad de la Escuela Dominical.
+ministerios:
+  antetitulo: Ministerios y pastorales
+  titulo: Hay un lugar para ti
+  texto: Desde los más pequeños hasta los mayores, cada miembro de la familia de la fe tiene un espacio para aprender, servir y crecer.
+actividades:
+  antetitulo: Calendario congregacional
+  titulo: Próximas actividades
+  boton:
+    texto: Ver todas
+    enlace: /actividades
+galeria:
+  - imagen: vida-galeria-1.jpg
+    alt: La congregación de pie recibiendo la bendición al final del culto.
+  - imagen: vida-galeria-2.jpg
+    alt: El coro de la iglesia cantando junto a la mesa de la comunión.
+  - imagen: vida-galeria-3.jpg
+    alt: Hermanos arrodillados en oración.
+  - imagen: vida-galeria-4.jpg
+    alt: Niños de la iglesia reunidos frente a la congregación.

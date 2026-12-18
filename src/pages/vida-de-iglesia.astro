@@ -1,11 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import coro from '@/assets/fotos/coro.jpg';
-import bendicion from '@/assets/fotos/culto-bendicion.jpg';
-import escuela from '@/assets/fotos/escuela-dominical-2.jpg';
-import ninos from '@/assets/fotos/ninos.jpg';
-import oracion from '@/assets/fotos/oracion.jpg';
 import EventCard from '@/components/EventCard.astro';
 import HidePastEvents from '@/components/HidePastEvents.astro';
 import Icon from '@/components/Icon.astro';
@@ -14,9 +9,20 @@ import SectionHead from '@/components/SectionHead.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { inventado, marca } from '@/lib/maqueta';
 import { splitByTime } from '@/lib/dates';
+import { getVidaDeIglesia } from '@/lib/content';
 
+// Textos y fotos: src/content/ajustes/vida-de-iglesia.yaml (panel: "Página Vida de iglesia").
+// Tarjetas: colección "Ministerios y pastorales". Actividades: colección "Actividades".
+const { encabezado, ministerios: seccionMinisterios, actividades, galeria } = await getVidaDeIglesia();
 const ministerios = (await getCollection('ministerios')).sort((a, b) => a.data.orden - b.data.orden);
 const { upcoming } = splitByTime(await getCollection('actividades'));
+// Tamaño de cada foto de la galería según su columna (la 3.ª es vertical).
+const tamanos = [
+  { width: 800, height: 450 },
+  { width: 800, height: 450 },
+  { width: 450, height: 800 },
+  { width: 800, height: 600 },
+] as const;
 ---
 
 <BaseLayout
@@ -24,19 +30,22 @@ const { upcoming } = splitByTime(await getCollection('actividades'));
   description="Escuela dominical, catecismo, estudios bíblicos, pastorales (juvenil, mujeres, hombres, reunión en casa) y evangelismo."
 >
   <PageHeader
-    eyebrow="Vida de iglesia"
-    title="Una familia pactual que crece junta"
-    lead="Nuestra vida como comunidad de fe no se limita al culto dominical: crecemos juntos en la Palabra, la oración y el cuidado mutuo."
-    image={escuela}
-    alt="Niños y maestras en una actividad de la Escuela Dominical."
+    eyebrow={encabezado.antetitulo}
+    title={encabezado.titulo}
+    lead={encabezado.bajada}
+    image={encabezado.imagen}
+    alt={encabezado.alt}
   />
 
   <section class="section">
     <div class="container">
-      <SectionHead eyebrow="Ministerios y pastorales" title="Hay un lugar para ti" center titleInventado>
-        <p class={`lead ${marca(true) ?? ''}`}>
-          Desde los más pequeños hasta los mayores, cada miembro de la familia de la fe tiene un espacio para aprender, servir y crecer.
-        </p>
+      <SectionHead
+        eyebrow={seccionMinisterios.antetitulo}
+        title={seccionMinisterios.titulo}
+        center
+        titleInventado={inventado.vidaMinisteriosTitulo}
+      >
+        <p class={`lead ${marca(inventado.vidaMinisteriosTexto) ?? ''}`}>{seccionMinisterios.texto}</p>
       </SectionHead>
       <ul class="ministries" role="list">
         {ministerios.map((m) => (
@@ -62,9 +71,10 @@ const { upcoming } = splitByTime(await getCollection('actividades'));
   <section class="section section--cream" aria-labelledby="proximas">
     <div class="container">
       <div class="split-head">
-        <SectionHead eyebrow="Calendario congregacional" title="Próximas actividades" id="proximas" />
-        <a class="btn btn--outline btn--sm" href="/actividades">
-          <Icon name="calendar" /> Ver todas
+        <SectionHead eyebrow={actividades.antetitulo} title={actividades.titulo} id="proximas" />
+        <a class="btn btn--outline btn--sm" href={actividades.boton.enlace}>
+          <Icon name="calendar" />
+          {actividades.boton.texto}
         </a>
       </div>
       {upcoming.length > 0 && (
@@ -81,10 +91,9 @@ const { upcoming } = splitByTime(await getCollection('actividades'));
   </section>
 
   <section class="gallery" aria-label="Galería de la congregación">
-    <Image src={bendicion} alt="La congregación de pie recibiendo la bendición al final del culto." width={800} height={450} />
-    <Image src={coro} alt="El coro de la iglesia cantando junto a la mesa de la comunión." width={800} height={450} />
-    <Image src={oracion} alt="Hermanos arrodillados en oración." width={450} height={800} />
-    <Image src={ninos} alt="Niños de la iglesia reunidos frente a la congregación." width={800} height={600} />
+    {galeria.map((f, i) => (
+      <Image src={f.imagen} alt={f.alt} {...tamanos[i]} />
+    ))}
   </section>
 
   <HidePastEvents />
