@@ -41,7 +41,7 @@ personales del formulario, disponibilidad y reputación de la iglesia.
 | I6 | Divulgación | Secretos | Secretos en el repositorio | `.env`, `.dev.vars*` y `dist/` ignorados; secretos con `wrangler secret put` | `.gitignore`, `wrangler.jsonc` |
 | D1 | Denegación | Formulario | Inundación de envíos | Regla de rate limiting en el WAF; Turnstile; tamaño máximo 16 KB | Cloudflare WAF (Fase 2), `src/lib/contact/handler.ts` |
 | D2 | Denegación | Sitio | Picos de tráfico | Todo estático desde el CDN | Cloudflare |
-| E1 | Elevación | Repositorio | Commit directo con permisos excesivos | Protección de `main`, mínimo privilegio, revisión obligatoria en textos doctrinales (`CODEOWNERS`) | Configuración GitHub (Fase 1) |
+| E1 | Elevación | Repositorio | Commit directo con permisos excesivos | Pocas personas con escritura (Daniel, Elías y el CM), `main` sin force push ni borrado, y `deploy.yml` que no publica si `npm run verify` falla. Desde el 18-dic-2026 `main` no exige PR (protección liviana, #34) | Configuración GitHub |
 | E2 | Elevación | Navegador | Clickjacking del sitio o del panel | `frame-ancestors 'none'` + `X-Frame-Options: DENY` | `public/_headers` |
 | E3 | Elevación | Navegador | Iframes de terceros con acceso excesivo | `sandbox` en iframes de YouTube y del mapa | `src/components/SermonPlayer.astro`, `src/components/MapEmbed.astro` |
 | E4 | Elevación | Formulario | CSRF desde otro origen | Verificación de `Origin` + `security.checkOrigin` de Astro; sin CORS | `src/lib/contact/handler.ts`, `astro.config.mjs` |
@@ -178,8 +178,16 @@ Astro las re-codifica a AVIF/WebP, lo que también descarta metadatos de imágen
 
 ### 3.9 GitHub
 
-2FA obligatorio en la organización, protección de `main` (CI verde requerido), mínimo privilegio (el community manager
-con permiso de escritura solo al repositorio del sitio), revisión obligatoria vía `CODEOWNERS` para textos doctrinales.
+2FA obligatorio para quienes tienen escritura y mínimo privilegio (el community manager con permiso de escritura solo al
+repositorio del sitio).
+
+**Protección liviana de `main` (decisión de Daniel, 18-dic-2026, #34).** El panel guarda con commits directos a `main`
+y el CM ("Jota") publica sin aprobación previa, así que `main` ya no exige Pull Request ni el check de CI: con esas
+reglas, GitHub rechazaba los commits del panel. Se mantiene: no se permite force push ni borrar la rama (el historial no
+se puede reescribir), la CI corre en cada push y `deploy.yml` ejecuta `npm run verify` antes de publicar, de modo que un
+commit que rompa el sitio no llega a producción. Los cambios de código siguen yendo por Pull Request, por convención,
+con Elías de revisor. Si más adelante se quiere exigir revisión solo en código o en textos doctrinales, el camino es la
+organización de GitHub (#29), donde se puede eximir al CM de la regla.
 
 ### 3.10 Privacidad
 
@@ -222,10 +230,11 @@ E2E):
 - [x] Worker `sveltia-cms-auth` con `ALLOWED_DOMAINS` y `backend.base_url` en `public/admin/config.yml` (dic. 2026; faltan las
       credenciales de la OAuth App).
 - [ ] Cloudflare: "Always Use HTTPS" activo para que `http://www` redirija a `https`.
-- [ ] Organización GitHub con 2FA obligatorio, protección de `main`, `CODEOWNERS`.
+- [x] Protección de `main`: liviana desde el 18-dic-2026 (sin force push ni borrado; ver §3.9).
+- [ ] Organización GitHub con 2FA obligatorio (#29).
 - [ ] GitHub Actions fijadas por SHA; secrets `CLOUDFLARE_API_TOKEN` (permisos mínimos: Workers) y
       `CLOUDFLARE_ACCOUNT_ID`, variable `PUBLIC_TURNSTILE_SITE_KEY` y environment `production` con aprobación.
-- [ ] Nombres reales de equipos en `.github/CODEOWNERS` y «Require review from Code Owners» activo.
+- [ ] Nombres reales de equipos en `.github/CODEOWNERS` (cuando exista la organización).
 - [ ] Resend con dominio verificado (SPF, DKIM, DMARC) y secretos cargados con `wrangler secret put`.
 - [ ] Revisar la CSP de `/admin` en staging con el login real de GitHub.
 - [ ] Enviar el dominio a la lista HSTS preload (hstspreload.org) una vez estable HTTPS en todos los subdominios.
