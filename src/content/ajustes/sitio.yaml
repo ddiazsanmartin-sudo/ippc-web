@@ -5,7 +5,6 @@ descripcion: Iglesia reformada, confesional y presbiteriana en Maipú, Santiago 
 denominacion:
   nombre: Iglesia Presbiteriana en América, Chile
   sigla: IPaCh
-  url: ''
 direccion:
   calle: Alberto Llona 456
   comuna: Maipú
@@ -15,11 +14,10 @@ direccion:
   lng: -70.7559147
 contacto:
   email: consistorio.ippc@gmail.com
-  telefono: ''
 redes:
-  youtube: ''
-  instagram: ''
-  facebook: ''
+  youtube: https://youtube.com/@pactodecristo?si=5RmZMAmlSqQoD5vB
+  instagram: https://www.instagram.com/pactodecristo?hvrq=MWVpaWQ5bGMwcXpzZQ==
+  facebook: https://www.facebook.com/share/1DvFMsZEhL/
 horarios:
   - nombre: Culto Público
     dia: Domingo
