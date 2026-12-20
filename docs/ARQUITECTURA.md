@@ -166,9 +166,8 @@ servidor de build (cubierto por tests).
 
 | Contenido | Quién lo edita | Cómo |
 | --- | --- | --- |
-| Textos, botones y fotos de Inicio, Quiénes somos (incluidos los oficiales), Qué creemos, Vida de iglesia, Actividades, Recursos y Visítanos; aviso, datos generales, horarios, actividades, sermones, ministerios y recursos | Community manager (Jota) | Panel `/admin` |
-| Culto y sacramentos, mientras pasa al panel | Equipo técnico | Pull Request |
-| Política de privacidad, logos, menú y pie de página, código y configuración | Equipo técnico | Pull Request |
+| Textos, botones y fotos de Inicio, Quiénes somos (incluidos los oficiales), Qué creemos, Culto y sacramentos, Vida de iglesia, Actividades, Recursos y Visítanos; aviso, datos generales, horarios, actividades, sermones, ministerios y recursos | Community manager (Jota) | Panel `/admin` |
+| Política de privacidad, logos, estructura del menú y del pie de página, descripciones para buscadores, código y configuración | Equipo técnico | Pull Request |
 
 **Textos doctrinales y confesionales.** Quiénes somos, Qué creemos y Culto y sacramentos se editan en el panel, igual
 que el resto del contenido. Lo decidió Daniel (16 y 18 de diciembre de 2026): el community manager (Jota) es dueño de la

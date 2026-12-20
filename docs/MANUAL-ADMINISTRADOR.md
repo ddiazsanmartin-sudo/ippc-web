@@ -109,7 +109,19 @@ entre dos asteriscos se ven en negrita (`**Iglesia Presbiteriana**`) y entre un 
 
 Negrita y cursiva funcionan igual que en Quiénes somos: `**así**` y `*así*`.
 
-### 2.8 Datos generales y horarios
+### 2.8 Página Culto y sacramentos
+
+| Sección | Qué puedes cambiar | Consejo |
+| --- | --- | --- |
+| **Encabezado** | Antetítulo, título y foto de fondo | Bajo el título se muestran solos el día, la hora y la dirección del culto principal (se cambian en "Datos generales y horarios") |
+| **Nuestro culto** | Nombre en el menú de la página, antetítulo, título, bajada, ilustración y las tarjetas (ícono, título y texto) | Marca como "Destacada" solo una tarjeta, la primera: va en azul oscuro y más ancha |
+| **Banda de fotos** | Las tres fotos y su descripción | Siempre son tres: la primera va más ancha y las otras dos son verticales |
+| **Sacramentos** | Antetítulo, título, bajada y, en Bautismo y en Cena del Señor, título, párrafos, nota destacada e ilustración | La nota es opcional: si queda vacía, no se muestra |
+| **Invitación final** | Título, texto y botón | Antes del texto se muestran solos el nombre, el día y la hora del culto principal |
+
+Negrita, cursiva y citas bíblicas funcionan igual que en Quiénes somos.
+
+### 2.9 Datos generales y horarios
 
 Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **horarios de culto**.
 
@@ -118,7 +130,7 @@ Nombre de la iglesia, lema, dirección, correo, teléfono, redes sociales y **ho
 - Las redes sociales deben empezar con `https://`. Una red sin enlace no se muestra en el sitio (así partieron todas al lanzar).
 - Latitud y longitud son para el mapa: en Google Maps, haz clic derecho sobre el templo y copia los números.
 
-### 2.9 Actividades
+### 2.10 Actividades
 
 El calendario congregacional. Las tres próximas aparecen en la portada. Al lanzar el sitio la lista partió vacía: mientras no
 haya actividades próximas, el sitio muestra un aviso que invita a los cultos.
@@ -130,7 +142,7 @@ haya actividades próximas, el sitio muestra un aviso que invita a los cultos.
 
 Las actividades que ya pasaron **se ocultan solas**; no necesitas borrarlas.
 
-### 2.10 Sermones
+### 2.11 Sermones
 
 Cada sermón enlaza a su video de YouTube. El más reciente aparece en la portada. Al lanzar el sitio la lista partió vacía:
 mientras no haya sermones, esa sección no se muestra (ni en la portada ni en Recursos).
@@ -142,12 +154,12 @@ mientras no haya sermones, esa sección no se muestra (ni en la portada ni en Re
 3. Si el enlace es corto (`https://youtu.be/AbCdEfGhIjK`), el código es lo que va después de la última `/`.
 4. Pega solo esos 11 caracteres en el campo **«Código del video de YouTube»**.
 
-### 2.11 Ministerios y pastorales
+### 2.12 Ministerios y pastorales
 
 Las tarjetas de la página «Vida de iglesia». Cada una lleva nombre, descripción breve, horario opcional y una foto con su
 descripción. El campo **Orden** define la posición (1 aparece primero).
 
-### 2.12 Recursos y lecturas
+### 2.13 Recursos y lecturas
 
 Documentos, enlaces y libros de la página «Recursos». Puedes subir un **PDF** o poner un enlace externo (`https://`).
 Si no hay ninguno, el sitio mostrará «disponible próximamente».
@@ -156,8 +168,16 @@ Si no hay ninguno, el sitio mostrará «disponible próximamente».
 
 ## 3. Qué NO se edita desde el panel (y por qué)
 
-Los textos de **Culto y sacramentos** todavía no están en el panel: se están sumando, igual que ya se hizo con
-**Quiénes somos** y **Qué creemos**. Mientras tanto, si quieres cambiar algo en esa página, avísale al equipo técnico (§7).
+Todas las páginas del sitio tienen sus textos y fotos en el panel, incluidas las doctrinales. Quedan fuera solo piezas que
+casi nunca cambian y que son parte del diseño o tienen implicancias legales:
+
+- **Logos** de la iglesia y de la denominación.
+- **Menú principal** (las páginas y su orden). El pie de página sí se actualiza solo con lo que pongas en "Datos generales y
+  horarios" (nombre, lema, horarios, dirección, correo y redes).
+- **Política de privacidad**: es un texto legal; un cambio ahí lo revisa el equipo técnico.
+- **Descripción de cada página para buscadores** (el texto que muestra Google bajo el título), colores, tipografía y diseño.
+
+Si necesitas cambiar algo de esto, avísale al equipo técnico (§7).
 
 ---
 

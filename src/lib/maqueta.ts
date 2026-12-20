@@ -56,6 +56,8 @@ export const inventado = {
   queCreemosTitulo: true,
   queCreemosBajada: true,
   queCreemosDocumentos: new Set([1, 2, 3]),
+  /** Culto y sacramentos: bajada de la sección de sacramentos. */
+  cultoSacramentosBajada: true,
 } as const;
 
 /** Clase CSS para marcar un elemento como inventado (o nada si la marca está desactivada). */

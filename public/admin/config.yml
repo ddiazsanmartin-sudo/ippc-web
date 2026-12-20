@@ -3,8 +3,8 @@
 # - Cada cambio guardado aquí es un commit en GitHub → CI valida → se publica solo.
 # - Los nombres de campos y límites DEBEN coincidir con src/content.config.ts:
 #   si algo no cuadra, el build falla y el sitio publicado no cambia.
-# - Desde dic. 2026 las páginas doctrinales también pasan al panel (Quiénes somos y Qué creemos ya están): el CM es dueño
-#   de la app y publica sin aprobación previa del Consistorio (ver docs/ARQUITECTURA.md § Gobernanza).
+# - Desde dic. 2026 las páginas doctrinales (Quiénes somos, Qué creemos, Culto y sacramentos) también están en el panel:
+#   el CM es dueño de la app y publica sin aprobación previa del Consistorio (ver docs/ARQUITECTURA.md § Gobernanza).
 
 backend:
   name: github
@@ -914,6 +914,122 @@ singletons:
               maxlength: 800,
               hint: 'Para destacar palabras: **negrita** o *cursiva*. Las palabras en griego se marcan solas para los lectores de pantalla.',
             }
+
+  - name: culto-y-sacramentos
+    label: Página Culto y sacramentos
+    icon: church
+    file: src/content/ajustes/culto-y-sacramentos.yaml
+    fields:
+      - name: encabezado
+        label: Encabezado (arriba de todo)
+        widget: object
+        hint: 'Bajo el título se muestran solos el día, la hora y la dirección del culto principal (vienen de "Datos generales y horarios").'
+        fields:
+          - *antetitulo
+          - *titulo
+          - {
+              name: imagen,
+              label: Foto de fondo,
+              widget: image,
+              media_folder: '',
+              public_folder: '',
+              accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+              hint: 'Horizontal, idealmente 1600 px de ancho o más. Se muestra la parte de abajo de la foto.',
+            }
+          - *alt
+      - name: culto
+        label: Sección "Nuestro culto"
+        widget: object
+        collapsed: true
+        fields:
+          - *menu
+          - *antetitulo
+          - *titulo
+          - { name: bajada, label: Bajada, widget: text, maxlength: 400, hint: 'Texto bajo el título' }
+          - *ilustracion
+          - *alt
+          - { name: intro, label: Texto antes de las tarjetas, widget: string, maxlength: 80 }
+          - name: elementos
+            label: Tarjetas
+            label_singular: Tarjeta
+            widget: list
+            min: 1
+            max: 8
+            summary: '{{fields.titulo}}'
+            fields:
+              - *icono
+              - { name: titulo, label: Título, widget: string, maxlength: 60 }
+              - { name: texto, label: Texto, widget: text, maxlength: 200 }
+              - {
+                  name: destacado,
+                  label: Destacada,
+                  widget: boolean,
+                  default: false,
+                  hint: 'Va en azul oscuro y ocupa dos columnas. Conviene que sea solo una, la primera.',
+                }
+      - name: fotos
+        label: Banda de fotos
+        label_singular: Foto
+        widget: list
+        collapsed: true
+        min: 3
+        max: 3
+        summary: '{{fields.alt}}'
+        hint: 'Siempre son tres, una al lado de la otra: la primera va más ancha (horizontal) y las otras dos son verticales.'
+        fields:
+          - {
+              name: imagen,
+              label: Foto,
+              widget: image,
+              media_folder: '',
+              public_folder: '',
+              accept: 'image/jpeg,image/png,image/webp,image/heic,image/avif',
+              hint: 'Una foto del culto. La página la recorta para que calce en la banda.',
+            }
+          - *alt
+      - name: sacramentos
+        label: Sección "Sacramentos"
+        widget: object
+        collapsed: true
+        fields:
+          - *antetitulo
+          - *titulo
+          - { name: bajada, label: Bajada, widget: text, maxlength: 300, hint: 'Texto bajo el título' }
+          - name: bautismo
+            label: Bautismo
+            widget: object
+            collapsed: true
+            fields: &sacramento
+              - *menu
+              - { name: titulo, label: Título, widget: string, maxlength: 60 }
+              - name: parrafos
+                label: Párrafos
+                label_singular: Párrafo
+                widget: list
+                min: 1
+                max: 6
+                summary: '{{fields.texto}}'
+                fields: *parrafo
+              - {
+                  name: nota,
+                  label: Nota destacada (opcional),
+                  widget: string,
+                  required: false,
+                  maxlength: 200,
+                  hint: 'Una frase corta que va al final, con una línea dorada al costado. Si queda vacía, no se muestra.',
+                }
+              - *ilustracion
+              - *alt
+          - { name: cena, label: Cena del Señor, widget: object, collapsed: true, fields: *sacramento }
+      - name: invitacion
+        label: Invitación final
+        widget: object
+        collapsed: true
+        hint: 'Antes del texto se muestran solos el nombre, el día y la hora del culto principal (vienen de "Datos generales y horarios").'
+        fields:
+          - { name: titulo, label: Título, widget: string, maxlength: 80 }
+          - { name: texto, label: Texto, widget: string, maxlength: 160 }
+          - { name: boton, label: Botón, widget: object, fields: *boton }
 
   - name: sitio
     label: Datos generales y horarios

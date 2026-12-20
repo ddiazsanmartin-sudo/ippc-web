@@ -405,6 +405,41 @@ const queCreemos = defineCollection({
     }),
 });
 
+/** Culto y sacramentos (src/content/ajustes/culto-y-sacramentos.yaml). La bajada del encabezado y la invitación final
+ * se arman con el culto principal y la dirección de `sitio`. */
+const cultoYSacramentos = defineCollection({
+  loader: singleton('culto-y-sacramentos'),
+  schema: ({ image }) => {
+    const sacramento = z.object({
+      menu,
+      titulo: textoCorto(60),
+      parrafos: z.array(parrafo).min(1).max(6),
+      nota: textoCorto(200).optional(),
+      imagen: image(),
+      alt: textoCorto(200),
+    });
+    return z.object({
+      encabezado: z.object({ antetitulo: textoCorto(40), titulo: textoCorto(80), imagen: image(), alt: textoCorto(200) }),
+      culto: z.object({
+        menu,
+        ...seccion,
+        bajada: textoCorto(400),
+        imagen: image(),
+        alt: textoCorto(200),
+        intro: textoCorto(80),
+        elementos: z
+          .array(z.object({ icono, titulo: textoCorto(60), texto: textoCorto(200), destacado: z.boolean().default(false) }))
+          .min(1)
+          .max(8),
+      }),
+      // Exactamente 3: la banda de fotos tiene una horizontal ancha y dos verticales.
+      fotos: z.array(z.object({ imagen: image(), alt: textoCorto(200) })).length(3),
+      sacramentos: z.object({ ...seccion, bajada: textoCorto(300), bautismo: sacramento, cena: sacramento }),
+      invitacion: z.object({ titulo: textoCorto(80), texto: textoCorto(160), boton }),
+    });
+  },
+});
+
 const actividades = defineCollection({
   loader: folderPerEntry('./src/content/actividades'),
   schema: ({ image }) =>
@@ -482,6 +517,7 @@ export const collections = {
   paginaActividades,
   quienesSomos,
   queCreemos,
+  cultoYSacramentos,
   actividades,
   ministerios,
   sermones,
