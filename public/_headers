@@ -16,7 +16,12 @@
 # Panel de administración (Sveltia CMS): CSP propia y más acotada a lo que el panel necesita.
 # Habla directamente con la API de GitHub; el único servidor propio es el Worker de OAuth.
 # 'wasm-unsafe-eval' solo permite WebAssembly (conversión HEIC/WebP al subir fotos), no eval() de JS.
+# COOP: el inicio de sesión abre una ventana en auth.pactodecristo.cl que devuelve la sesión al panel con
+# window.opener. Con "same-origin" (regla general) el navegador corta ese vínculo y el login queda en blanco;
+# "same-origin-allow-popups" lo mantiene solo para las ventanas que abre el propio panel.
 /admin/*
+  ! Cross-Origin-Opener-Policy
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
   Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://avatars.githubusercontent.com https://raw.githubusercontent.com; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com https://auth.pactodecristo.cl; frame-src blob:; worker-src 'self' blob:; manifest-src 'self' blob:; form-action 'none'; base-uri 'none'
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store

@@ -65,7 +65,9 @@ personales del formulario, disponibilidad y reputación de la iglesia.
   *topics* deshabilitados).
 - **Panel `/admin`:** CSP propia en `public/_headers` con `default-src 'none'` y solo lo que la SPA necesita:
   `script-src 'self'`, `font-src 'self' data:`, `connect-src` a `api.github.com`, `www.githubstatus.com` (aviso de
-  caídas de GitHub) y al Worker OAuth; imágenes de GitHub; `form-action 'none'`, `base-uri 'none'`,
+  caídas de GitHub) y al Worker OAuth; imágenes de GitHub; `form-action 'none'`, `base-uri 'none'`;
+  `Cross-Origin-Opener-Policy: same-origin-allow-popups` (con `same-origin` el navegador corta el vínculo con la ventana
+  de inicio de sesión y el login queda en blanco),
   `X-Robots-Tag: noindex`, `Cache-Control: no-store`. La consulta de «nueva versión disponible» que Sveltia hace a
   `unpkg.com` queda **bloqueada a propósito**: las versiones las controlan el lockfile y Dependabot. `style-src` incluye
   `'unsafe-inline'` porque Sveltia lo requiere según su guía de CSP; el riesgo queda acotado por `script-src 'self'`.
