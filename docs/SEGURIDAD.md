@@ -240,9 +240,12 @@ E2E):
 - [x] Protección de `main`: liviana desde el 18-dic-2026 (sin force push ni borrado; ver §3.9).
 - [ ] Organización GitHub con 2FA obligatorio (#29).
 - [x] GitHub Actions fijadas por SHA (dic. 2026).
-- [ ] Publicación automática (#32): secrets `CLOUDFLARE_API_TOKEN` (plantilla "Edit Cloudflare Workers", cuenta y
-      zona propias) y `CLOUDFLARE_ACCOUNT_ID` en el environment `production` (solo `main`, sin aprobación previa porque
-      el CM publica directo, ver #34), variables `PUBLIC_TURNSTILE_SITE_KEY` y `DEPLOY_ENABLED=true`.
+- [x] Publicación automática (#32, activa desde el 20-dic-2026): secrets `CLOUDFLARE_API_TOKEN` (plantilla "Edit
+      Cloudflare Workers", cuenta y zona propias) y `CLOUDFLARE_ACCOUNT_ID` en el environment `production` (solo
+      `main`, sin aprobación previa porque el CM publica directo, ver #34), variables `PUBLIC_TURNSTILE_SITE_KEY` y
+      `DEPLOY_ENABLED=true`.
+- [ ] Recortar el token de Cloudflare a lo que usa `wrangler deploy`: la plantilla trae permisos de KV, R2, Pages y
+      otros servicios que el sitio no usa. Editar el token no cambia su valor (no hay que recargarlo en GitHub).
 - [ ] Nombres reales de equipos en `.github/CODEOWNERS` (cuando exista la organización).
 - [ ] Resend con dominio verificado (SPF, DKIM, DMARC) y secretos cargados con `wrangler secret put`.
 - [ ] Revisar la CSP de `/admin` en staging con el login real de GitHub.
