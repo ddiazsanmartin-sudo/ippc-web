@@ -167,11 +167,12 @@ Astro las re-codifica a AVIF/WebP, lo que también descarta metadatos de imágen
 - Dependabot (`.github/dependabot.yml`): actualizaciones semanales de npm (agrupadas: Astro / herramientas) y de
   GitHub Actions.
 - CodeQL (`.github/workflows/codeql.yml`): consultas `security-extended`, semanal y en cada PR.
-- Las GitHub Actions van fijadas por SHA de commit, con la versión en un comentario (`# v4.4.0`) para que
-  Dependabot proponga las actualizaciones (dic. 2026).
+- Las GitHub Actions van fijadas por SHA de commit, con la versión en un comentario (por ejemplo `# v7.0.1`) para
+  que Dependabot proponga las actualizaciones (dic. 2026).
 - Publicación (`deploy.yml`): el token de Cloudflare y el ID de cuenta son secretos del environment `production`,
   que solo acepta despliegues desde `main`. El token sale de la plantilla "Edit Cloudflare Workers", limitado a la
-  cuenta de Daniel y a la zona `pactodecristo.cl`.
+  cuenta de Daniel y a la zona `pactodecristo.cl`. Ese job no usa caché de npm (instala siempre desde el registro,
+  contra el lockfile), como recomienda `actions/setup-node` para los workflows que publican.
 
 ### 3.8 Secretos
 
