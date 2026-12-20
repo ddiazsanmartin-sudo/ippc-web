@@ -1,11 +1,11 @@
 aviso:
   activo: true
-  texto: 'Domingo 20 de Diciembre: Asamblea Ordinaria Informativa'
+  texto: 'Domingo 20 de diciembre: Asamblea Ordinaria Informativa'
   enlace: /actividades
 portada:
   antetitulo: Iglesia Presbiteriana · Maipú, Santiago
-  imagen: portada.jpg
-  alt: La congregación reunida en el culto dominical escuchando la predicación de la Palabra.
+  imagen: Cruz, púlpito y Biblia abierta.webp
+  alt: Biblia, cruz y predicador de fondo
   boton_principal:
     texto: Planifica tu visita
     enlace: /visitanos
