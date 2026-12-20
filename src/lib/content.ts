@@ -71,6 +71,15 @@ export async function getQueCreemos(): Promise<QueCreemos> {
   return entry.data;
 }
 
+export type CultoYSacramentos = CollectionEntry<'cultoYSacramentos'>['data'];
+
+/** Textos e imágenes de Culto y sacramentos (src/content/ajustes/culto-y-sacramentos.yaml). */
+export async function getCultoYSacramentos(): Promise<CultoYSacramentos> {
+  const entry = await getEntry('cultoYSacramentos', 'culto-y-sacramentos');
+  if (!entry) throw new Error('Falta src/content/ajustes/culto-y-sacramentos.yaml');
+  return entry.data;
+}
+
 /** El primer horario es el culto principal (el esquema exige al menos uno). */
 export function cultoPrincipal(sitio: Sitio): Sitio['horarios'][number] {
   const [culto] = sitio.horarios;

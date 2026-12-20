@@ -1,0 +1,68 @@
+encabezado:
+  antetitulo: Culto y sacramentos
+  titulo: Adoramos a Dios como Él lo ha ordenado
+  imagen: culto-y-sacramentos-encabezado.jpg
+  alt: La congregación reunida escuchando la predicación.
+culto:
+  menu: Nuestro culto
+  antetitulo: Principio Regulador del Culto
+  titulo: Nuestro culto
+  bajada: 'Nuestro culto se organiza conforme al Principio Regulador: adoramos a Dios según lo que Él mismo ha ordenado en su Palabra, no según nuestras propias preferencias o invenciones.'
+  imagen: culto-y-sacramentos-pulpito.png
+  alt: Ilustración de un púlpito de madera con una cruz celta.
+  intro: 'Nuestro servicio dominical incluye:'
+  elementos:
+    - icono: book
+      titulo: Predicación expositiva
+      texto: La Palabra de Dios, explicada fielmente texto por texto, ocupa el lugar central de nuestro culto.
+      destacado: true
+    - icono: scroll
+      titulo: Lectura pública de la Escritura
+      texto: Parte esencial de la adoración congregacional.
+      destacado: false
+    - icono: hands
+      titulo: Oración pastoral
+      texto: La congregación es guiada a presentar sus necesidades y acción de gracias delante de Dios.
+      destacado: false
+    - icono: music
+      titulo: Canto congregacional
+      texto: Expresamos en voz unida la fe y la gratitud del pueblo de Dios.
+      destacado: false
+    - icono: droplet
+      titulo: Sacramentos
+      texto: El bautismo y la Cena del Señor, administrados como Cristo los instituyó.
+      destacado: false
+fotos:
+  - imagen: culto-y-sacramentos-foto-1.jpg
+    alt: El pastor en el púlpito, con el pan y la copa sobre la mesa de la comunión.
+  - imagen: culto-y-sacramentos-foto-2.jpg
+    alt: Pan, copas, jarro y Biblia abierta junto a la cruz celta de la iglesia.
+  - imagen: culto-y-sacramentos-foto-3.jpg
+    alt: Los oficiales impartiendo la bendición al final del culto.
+sacramentos:
+  antetitulo: Sacramentos
+  titulo: Dos sacramentos instituidos por Cristo
+  bajada: Medios de gracia mediante los cuales el Señor confirma sus promesas y fortalece la fe de su pueblo.
+  bautismo:
+    menu: Bautismo
+    titulo: Bautismo
+    parrafos:
+      - texto: 'El bautismo es **señal y sello del pacto de gracia**: representa visiblemente el lavamiento de nuestros pecados y nuestra unión con Cristo en su muerte y resurrección.'
+      - texto: Es administrado tanto a creyentes adultos que profesan su fe en Cristo como a los hijos de creyentes, quienes son incluidos en el pacto junto a sus padres — así como en el Antiguo Testamento la señal del pacto (la circuncisión) era aplicada a los hijos de la comunidad del pacto.
+    imagen: culto-y-sacramentos-bautismo.png
+    alt: Ilustración de una pila bautismal.
+  cena:
+    menu: Cena del Señor
+    titulo: Cena del Señor
+    parrafos:
+      - texto: En la Cena del Señor celebramos la **presencia real y espiritual de Cristo**, quien se entregó por nosotros. No es un simple memorial vacío, ni creemos que el pan y el vino se transformen físicamente en su cuerpo y sangre.
+      - texto: Confesamos que, por la fe y la obra del Espíritu Santo, tenemos verdadera comunión con Cristo al participar de ella. Es un medio de gracia mediante el cual el Señor alimenta y fortalece la fe de su pueblo.
+    nota: No practicamos la paidocomunión.
+    imagen: culto-y-sacramentos-cena.png
+    alt: Ilustración de un cáliz, pan y uvas.
+invitacion:
+  titulo: ¿Quieres participar de un culto?
+  texto: No necesitas saber nada de antemano.
+  boton:
+    texto: Planifica tu visita
+    enlace: /visitanos
