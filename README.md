@@ -146,7 +146,7 @@ reales, sí.
 | Workflow | Disparador | Pasos |
 | --- | --- | --- |
 | `ci.yml` | Pull requests y push a `main` | `npm ci` → `npm audit --audit-level=high` → lint → formato → `astro check` → tests → build |
-| `deploy.yml` | Push a `main`, cron diario `0 7 * * *` UTC (04:00 en horario de verano de Chile, 03:00 en invierno), manual | `npm ci` → lint → tests → build → `npx wrangler deploy` (secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; variable `PUBLIC_TURNSTILE_SITE_KEY`; environment `production`). Si algo falla, no se publica |
+| `deploy.yml` | Push a `main`, cron diario `0 7 * * *` UTC (04:00 en horario de verano de Chile, 03:00 en invierno), manual | `npm ci` → lint → tests → build → `npx wrangler deploy` (secrets `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` en el environment `production`, que solo acepta `main`; variables `PUBLIC_TURNSTILE_SITE_KEY` y `DEPLOY_ENABLED=true`, sin esta última no corre). Si algo falla, no se publica |
 | `codeql.yml` | Semanal y en PR | CodeQL `security-extended` |
 | `dependabot.yml` | Semanal | npm (agrupado: Astro / herramientas) y GitHub Actions |
 

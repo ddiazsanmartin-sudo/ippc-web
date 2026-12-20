@@ -167,7 +167,11 @@ Astro las re-codifica a AVIF/WebP, lo que también descarta metadatos de imágen
 - Dependabot (`.github/dependabot.yml`): actualizaciones semanales de npm (agrupadas: Astro / herramientas) y de
   GitHub Actions.
 - CodeQL (`.github/workflows/codeql.yml`): consultas `security-extended`, semanal y en cada PR.
-- Antes de producción: fijar las GitHub Actions por SHA de commit (hoy van por etiqueta `@v4`/`@v3`).
+- Las GitHub Actions van fijadas por SHA de commit, con la versión en un comentario (`# v4.4.0`) para que
+  Dependabot proponga las actualizaciones (dic. 2026).
+- Publicación (`deploy.yml`): el token de Cloudflare y el ID de cuenta son secretos del environment `production`,
+  que solo acepta despliegues desde `main`. El token sale de la plantilla "Edit Cloudflare Workers", limitado a la
+  cuenta de Daniel y a la zona `pactodecristo.cl`.
 
 ### 3.8 Secretos
 
@@ -234,8 +238,10 @@ E2E):
 - [ ] Cloudflare: "Always Use HTTPS" activo para que `http://www` redirija a `https`.
 - [x] Protección de `main`: liviana desde el 18-dic-2026 (sin force push ni borrado; ver §3.9).
 - [ ] Organización GitHub con 2FA obligatorio (#29).
-- [ ] GitHub Actions fijadas por SHA; secrets `CLOUDFLARE_API_TOKEN` (permisos mínimos: Workers) y
-      `CLOUDFLARE_ACCOUNT_ID`, variable `PUBLIC_TURNSTILE_SITE_KEY` y environment `production` con aprobación.
+- [x] GitHub Actions fijadas por SHA (dic. 2026).
+- [ ] Publicación automática (#32): secrets `CLOUDFLARE_API_TOKEN` (plantilla "Edit Cloudflare Workers", cuenta y
+      zona propias) y `CLOUDFLARE_ACCOUNT_ID` en el environment `production` (solo `main`, sin aprobación previa porque
+      el CM publica directo, ver #34), variables `PUBLIC_TURNSTILE_SITE_KEY` y `DEPLOY_ENABLED=true`.
 - [ ] Nombres reales de equipos en `.github/CODEOWNERS` (cuando exista la organización).
 - [ ] Resend con dominio verificado (SPF, DKIM, DMARC) y secretos cargados con `wrangler secret put`.
 - [ ] Revisar la CSP de `/admin` en staging con el login real de GitHub.
