@@ -216,7 +216,7 @@ el plan pagado de Workers parte en USD 5/mes.
 | Fase | Alcance | Estado |
 | --- | --- | --- |
 | **0 · Maqueta local** | Sitio completo, panel en modo local, formulario con claves de prueba, tests, CSP, workflows de CI/CD, Dependabot, CodeQL y `CODEOWNERS` escritos; repositorio público en GitHub; borrador publicado con clave | **Hecho** (oct. 2026) |
-| **1 · Infraestructura base** | Organización y repositorio en GitHub (2FA obligatorio, protección de `main`); proyecto en Cloudflare; compra del dominio `.cl` y DNS en Cloudflare; secretos con `wrangler secret put` y `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID` en GitHub; primer despliegue por `deploy.yml` | **En curso.** Hecho (dic. 2026): cuenta de Cloudflare de Daniel, dominio con DNS en Cloudflare, sitio publicado a mano en `www.pactodecristo.cl` y redirección desde el dominio sin www. Faltan la organización de GitHub (#29) y la publicación automática (#32) |
+| **1 · Infraestructura base** | Organización y repositorio en GitHub (2FA obligatorio, protección de `main`); proyecto en Cloudflare; compra del dominio `.cl` y DNS en Cloudflare; secretos con `wrangler secret put` y `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID` en GitHub; primer despliegue por `deploy.yml` | **En curso.** Hecho (dic. 2026): cuenta de Cloudflare de Daniel, dominio con DNS en Cloudflare, sitio en `www.pactodecristo.cl`, redirección desde el dominio sin www y publicación automática desde `main` con `deploy.yml` (#32, 20-dic-2026). Falta la organización de GitHub (#29) |
 | **2 · Panel y formulario en producción** | Worker OAuth `sveltia-cms-auth` con `ALLOWED_DOMAINS`; GitHub OAuth App; Cloudflare Access delante de `/admin`; claves reales de Turnstile; Resend con dominio verificado (SPF/DKIM); regla WAF de rate limiting para `/api/contacto` | Por iniciar |
 | **3 · Contenido y operación** | Contenido real (sermones, actividades, redes), PDFs de Westminster, analítica sin cookies, envío a HSTS preload, revisión legal de la política de privacidad | Por iniciar |
 
@@ -227,10 +227,10 @@ el plan pagado de Workers parte en USD 5/mes.
 | Dominio | **Definido:** `pactodecristo.cl`, a nombre de Daniel en NIC Chile (vence el 17-nov-2028), DNS en Cloudflare. El sitio vive en `www.pactodecristo.cl` y el dominio sin www redirige ahí. Pendiente: traspasar la titularidad a la iglesia cuando tenga personalidad jurídica (#31) |
 | GitHub | Crear la organización de la iglesia y traspasarle este repositorio (hoy público en `ddiazsanmartin-sudo/ippc-web`) |
 | Correo | Se publica `consistorio.ippc@gmail.com` (pedido del Consistorio, dic. 2026), que también recibe el formulario de contacto. Cuando exista el dominio, evaluar una casilla `@pactodecristo.cl` reenviada a ese Gmail. El contacto de seguridad (`security.txt`) sigue siendo `ip.pactodecristo@gmail.com` |
-| Redes sociales | URLs reales de YouTube, Instagram y Facebook (*por definir*). Mientras tanto quedan vacías y el sitio no las muestra |
+| Redes sociales | **Definido:** YouTube, Instagram y Facebook cargados desde el panel (20-dic-2026) |
 | Teléfono | ¿Se publica un teléfono de contacto? |
 | Logos | Los archivos «SVG» entregados contienen imágenes PNG incrustadas; conviene obtener los vectoriales originales |
-| Oficiales | Falta la foto de Mauricio Jaque (hoy se muestran sus iniciales). Se sube desde el panel: "Página Quiénes somos", sección "Nuestros oficiales" (cuadrada, busto) |
+| Oficiales | **Completo:** la foto de Mauricio Jaque se subió desde el panel (20-dic-2026). Los cambios de fotos se hacen ahí: "Página Quiénes somos", sección "Nuestros oficiales" (cuadrada, busto) |
 | Recursos | PDFs autorizados de la Confesión y los Catecismos de Westminster; validar lecturas recomendadas |
 | Política de privacidad | Publicada en el lanzamiento (dic. 2026) sin el aviso de borrador, por decisión de Daniel. Sigue pendiente la revisión del Consistorio y, idealmente, asesoría legal (#40) |
 | Fotos de menores | Se retiraron las fotos con niños pequeños reconocibles (actividad frente a la congregación, Escuela Dominical y Evangelismo) hasta tener la autorización de sus padres. Siguen la de Pastoral juvenil (adolescentes) y la del coro (una guagua en brazos) |
