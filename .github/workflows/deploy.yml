@@ -5,9 +5,14 @@
 # - Manualmente desde la pestaña Actions.
 # Si la verificación falla, NO se despliega: el sitio publicado queda como estaba.
 #
-# APAGADO hasta configurar el despliegue: requiere los secretos CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID,
-# las variables PUBLIC_TURNSTILE_SITE_KEY y DEPLOY_ENABLED=true, y los secretos del Worker
-# (TURNSTILE_SECRET_KEY, RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL).
+# Solo corre si la variable del repo DEPLOY_ENABLED vale 'true' (para apagarlo, borrarla o cambiarla).
+# Requiere:
+# - Secretos CLOUDFLARE_API_TOKEN (plantilla "Edit Cloudflare Workers", limitada a la cuenta y a la zona
+#   pactodecristo.cl) y CLOUDFLARE_ACCOUNT_ID, guardados en el environment `production`, que solo acepta
+#   despliegues desde main: una rama cualquiera no puede leer el token.
+# - Variable del repo PUBLIC_TURNSTILE_SITE_KEY. Mientras el formulario siga apagado (src/lib/contact/activo.ts)
+#   basta la clave de prueba; al activarlo hacen falta la real y los secretos del Worker
+#   (TURNSTILE_SECRET_KEY, RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL), ver #33.
 name: Deploy
 
 on:
@@ -34,11 +39,11 @@ jobs:
       name: production
       url: https://www.pactodecristo.cl
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version-file: .nvmrc
           cache: npm
