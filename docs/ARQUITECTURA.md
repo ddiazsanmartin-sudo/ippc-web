@@ -234,4 +234,4 @@ el plan pagado de Workers parte en USD 5/mes.
 | Recursos | PDFs autorizados de la Confesión y los Catecismos de Westminster; validar lecturas recomendadas |
 | Política de privacidad | Publicada en el lanzamiento (dic. 2026) sin el aviso de borrador, por decisión de Daniel. Sigue pendiente la revisión del Consistorio y, idealmente, asesoría legal (#40) |
 | Fotos de menores | Se retiraron las fotos con niños pequeños reconocibles (actividad frente a la congregación, Escuela Dominical y Evangelismo) hasta tener la autorización de sus padres. Siguen la de Pastoral juvenil (adolescentes) y la del coro (una guagua en brazos) |
-| Equipo editorial | Quiénes tendrán acceso al panel y quién aprueba cambios doctrinales (`CODEOWNERS`) |
+| Equipo editorial | **Definido** (Daniel, dic. 2026): el CM ("Jota") edita todo el contenido desde el panel, incluidos los textos doctrinales, y publica sin aprobación previa (ver §7). Falta darle acceso al repositorio (#36). Si la iglesia quiere volver a exigir aprobación en lo doctrinal, el camino es la organización de GitHub (#29) |
