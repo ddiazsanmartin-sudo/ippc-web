@@ -24,7 +24,7 @@
     "@astrojs/cloudflare": "14.4.11",
     "@astrojs/sitemap": "3.7.8",
     "astro": "7.5.1",
-    "wrangler": "4.171.0"
+    "wrangler": "4.176.0"
   },
   "allowScripts": {
     "workerd@1.20261201.1": true,
